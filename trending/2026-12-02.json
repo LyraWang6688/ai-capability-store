@@ -1,0 +1,1589 @@
+{
+  "generated_at": "2026-12-02T12:01:07+00:00",
+  "automation": "github-trending-daily",
+  "total_scanned": 49,
+  "warnings": [],
+  "excluded_noise": [],
+  "topic_frequency": [
+    {
+      "topic": "claude-code",
+      "repos": 7
+    },
+    {
+      "topic": "mcp",
+      "repos": 6
+    },
+    {
+      "topic": "cli",
+      "repos": 5
+    },
+    {
+      "topic": "ai-agents",
+      "repos": 4
+    },
+    {
+      "topic": "agent-skills",
+      "repos": 4
+    },
+    {
+      "topic": "codex",
+      "repos": 4
+    },
+    {
+      "topic": "mcp-server",
+      "repos": 4
+    },
+    {
+      "topic": "ai",
+      "repos": 3
+    },
+    {
+      "topic": "skills",
+      "repos": 3
+    },
+    {
+      "topic": "llm",
+      "repos": 3
+    },
+    {
+      "topic": "markdown",
+      "repos": 3
+    },
+    {
+      "topic": "downloader",
+      "repos": 3
+    },
+    {
+      "topic": "python",
+      "repos": 3
+    },
+    {
+      "topic": "rust",
+      "repos": 3
+    },
+    {
+      "topic": "agents",
+      "repos": 3
+    },
+    {
+      "topic": "anthropic",
+      "repos": 2
+    },
+    {
+      "topic": "claude",
+      "repos": 2
+    },
+    {
+      "topic": "claude-skills",
+      "repos": 2
+    },
+    {
+      "topic": "ai-agent",
+      "repos": 2
+    },
+    {
+      "topic": "local-first",
+      "repos": 2
+    },
+    {
+      "topic": "open-source",
+      "repos": 2
+    },
+    {
+      "topic": "subtitles",
+      "repos": 2
+    },
+    {
+      "topic": "tiktok",
+      "repos": 2
+    },
+    {
+      "topic": "whisper",
+      "repos": 2
+    },
+    {
+      "topic": "http3",
+      "repos": 2
+    },
+    {
+      "topic": "quic",
+      "repos": 2
+    },
+    {
+      "topic": "artificial-intelligence",
+      "repos": 2
+    },
+    {
+      "topic": "automation",
+      "repos": 2
+    },
+    {
+      "topic": "golang",
+      "repos": 2
+    },
+    {
+      "topic": "nlp",
+      "repos": 2
+    }
+  ],
+  "dsh_plugins": [
+    {
+      "repo": "morluto/rea",
+      "stars": 486747,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli",
+        "cpp",
+        "dsh-plugin",
+        "html",
+        "java",
+        "javascript",
+        "linux",
+        "mcp",
+        "nodejs",
+        "python",
+        "rea",
+        "react",
+        "rust",
+        "security",
+        "touhou",
+        "typescript"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "deepseek-ai/deepseek-harness",
+      "stars": 290010,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "DeepSeek Harness: Everything is a Plugin.",
+      "topics": [
+        "ai-agents",
+        "cordis",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "nexu-io/open-design",
+      "stars": 110689,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+      "topics": [
+        "agent-skills",
+        "ai-design",
+        "byok",
+        "claude-code-for-design",
+        "claude-design",
+        "codex-design",
+        "cursor-design",
+        "deepseek",
+        "deepseek-harness",
+        "design-systems",
+        "desktop-app",
+        "desktop-apps",
+        "dsh",
+        "dsh-plugin",
+        "figma-alternative",
+        "hermes-agent",
+        "local-first",
+        "prototyping",
+        "ui-generator",
+        "vibe-coding"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "stars": 102338,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "architecture-diagram",
+        "claude-code",
+        "claude-skills",
+        "code-analysis",
+        "codex",
+        "coding-agents",
+        "deepseek-harness",
+        "developer-tools",
+        "diagrams",
+        "diagrams-as-code",
+        "dsh-plugin",
+        "flowchart",
+        "llm",
+        "mermaid",
+        "opencode",
+        "software-architecture",
+        "system-design",
+        "visualization"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "Ebony-Vinyl/dsh-our-free-model",
+      "stars": 92655,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there, DeepSeek V4.1 Flash and Kimi K3 among them. Completely free, with no usage cap.",
+      "topics": [
+        "ai-agents",
+        "deepseek",
+        "deepseek-harness",
+        "developer-tools",
+        "dsh",
+        "dsh-plugin",
+        "free-model",
+        "llm",
+        "model-provider",
+        "openai-compatible"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "stars": 79269,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "topics": [
+        "agent-skills",
+        "artificial-intelligence",
+        "automation",
+        "bot",
+        "command-line",
+        "data-science",
+        "dsh",
+        "dsh-plugin",
+        "golang",
+        "instagram",
+        "llms",
+        "nlp",
+        "osint",
+        "polymarket",
+        "python3",
+        "reddit",
+        "terminal",
+        "tiktok",
+        "twitter",
+        "youtube"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "tw93/Mole",
+      "stars": 76888,
+      "trend_gain": null,
+      "language": "Shell",
+      "desc": "🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.",
+      "topics": [
+        "analyzer",
+        "appcleaner",
+        "clean",
+        "cleaner",
+        "cleanmymac",
+        "command-line",
+        "daisydisk",
+        "deepseek-harness",
+        "dsh-plugin",
+        "dsh-skill",
+        "gemini-cli-extension",
+        "istat",
+        "macos",
+        "macos-app",
+        "optimize",
+        "pearcleaner",
+        "sensei",
+        "shell",
+        "uninstall",
+        "windows"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "reactive-resume/reactive-resume",
+      "stars": 46298,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "dsh-plugin",
+        "hacktoberfest",
+        "javascript",
+        "mcp-server",
+        "react",
+        "resume-builder",
+        "self-hosted",
+        "typescript"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "volcengine/OpenViking",
+      "stars": 43134,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
+      "topics": [
+        "agent-context",
+        "agent-memory",
+        "agent-plugins",
+        "agentic-rag",
+        "context-database",
+        "dsh-plugin",
+        "knowledge-base",
+        "memory",
+        "memory-management",
+        "self-evolving",
+        "vector-database"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "alchaincyf/nuwa-skill",
+      "stars": 39557,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "claude-code-skills",
+        "claude-skills",
+        "codex",
+        "cursor",
+        "decision-making",
+        "deepseek-harness",
+        "dsh-plugin",
+        "gemini-cli",
+        "hermes-agent",
+        "huashu-skills",
+        "mental-models",
+        "nuwa-skill",
+        "openclaw",
+        "opencode",
+        "persona",
+        "prompt-engineering",
+        "skills"
+      ],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "Tencent/WeKnora",
+      "stars": 38661,
+      "trend_gain": null,
+      "language": "Go",
+      "desc": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "DayuanJiang/next-ai-draw-io",
+      "stars": 37303,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "anywhere-labs/dsh-desktop",
+      "stars": 37194,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "为 DeepSeek Harness (DSH) 插件生态打造的现代化桌面端解决方案。万物皆「插件」，桌面本身也是「插件」。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "ccch1mneyyy/dsh-Go",
+      "stars": 36665,
+      "trend_gain": null,
+      "language": "Dart",
+      "desc": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "freestylefly/awesome-gpt-image-2",
+      "stars": 36360,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "Prompt as Code | GPT Image 2 / 2.5 提示词与案例库，530+ 个案例、20+ 套工业级模板与可复用 Skills，新增 2.5 同提示词对比专区，附完整提示词与生成记录，持续更新。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "esengine/DeepSeek-Reasonix",
+      "stars": 36045,
+      "trend_gain": null,
+      "language": "Go",
+      "desc": "A reliable coding agent for complex software engineering tasks.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "alchaincyf/huashu-design",
+      "stars": 31481,
+      "trend_gain": null,
+      "language": "HTML",
+      "desc": "Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "rohitg00/agentmemory",
+      "stars": 30732,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "#1 Persistent memory for AI coding agents based on real-world benchmarks",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "yikart/AiToEarn",
+      "stars": 28967,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Let's use AI to Earn!",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "Molunerfinn/PicGo",
+      "stars": 27536,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": ":rocket: The Ultimate Image Uploader for Efficient Creators. Supports Obsidian, Typora, VS Code etc. and 60+ image hosting services  (S3, GitHub, Cloudflare R2, Imgur, Aliyun OSS...). Paste, upload, done.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "titanwings/distilly",
+      "stars": 26986,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "walkinglabs/learn-harness-engineering",
+      "stars": 26727,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Harness engineering beginner tutorial, from 0 to 1",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
+      "stars": 26069,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "A curated list of plugins for DeepSeek Harness (dsh) · DeepSeek Harness 插件精选列表",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "nocobase/nocobase",
+      "stars": 25103,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "dataelement/dsh-desktop",
+      "stars": 19162,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "DSHDesktop：DeepSeek Harness Desktop / DeepSeek Harness 桌面版",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "nexu-io/openmotion",
+      "stars": 18266,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic video studio with 300+ Motion.md guides and support for 22 agents, including Claude Code, Codex, DSH, and WorkBuddy.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "kingcharleslzy-ai/dsh-purge",
+      "stars": 14531,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "dsh-purge Community · DeepSeek Harness 社区维护版：宿主兼容、状态诊断、提示词管理、更新与本机备份回滚。基于小杨 / YuJunZhiXue 的 dsh-purge。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "EverMind-AI/EverOS",
+      "stars": 14038,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "One portable memory layer for every AI agent: local-first, Markdown-native, user-owned, and self-evolving across apps, tools, and workflows.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "dsh-market/dsh-market",
+      "stars": 14000,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "The plugin market inside DeepSeek Harness — browse, search, one-click install · DSH 可视化插件市场",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "MemTensor/MemOS",
+      "stars": 12559,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Self-evolving memory OS for LLM & AI Agents: ultra-persistent memory, hybrid-retrieval, and cross-task skill reuse, with 35.24% token savings and DeepSeek Harness support.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "dataelement/bisheng",
+      "stars": 12509,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "BISHENG is an open-source enterprise Agent platform for building, deploying, and managing AI applications. It combines AI agents, workflows, RAG and knowledge management, desktop agent integration, and vibecoding app hosting with unified model management, evaluation, observability, access control, and enterprise administration.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "Tencent/BrowserSkill",
+      "stars": 10874,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Let AI agents use your real, logged-in browser without interrupting your work. CLI + extension for browser automation across any shell-capable AI agent.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "kunkundi/crossdesk",
+      "stars": 10796,
+      "trend_gain": null,
+      "language": "C++",
+      "desc": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "zhu1090093659/dsh-web",
+      "stars": 10708,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "DeepSeek Harness (DSH) Web 插件聚合生态 · 万物皆插件，通过创意工坊分发｜｜DeepSeek Harness (DSH) Web Plugin Aggregation Ecosystem · Everything is a plugin, distributed via the Creative Workshop",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "anbeime/skill",
+      "stars": 10109,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "收录最全、更新最快的技能Skills商店：精选原创技能包（涵盖文档处理、内容创作、编程开发、机器学习、自动化工作流），全部打包好可直接安装使用！同时自动抓取GitHub上万个Skills项目，按分类、更新时间、Star数量整理。The most comprehensive and frequently updated AI Agent skill library, featuring curated skill packs across document processing, content creation, programming, machine learning, automated workflows, and many more domains.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "superdesigndev/treg",
+      "stars": 10064,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "Fei-Craft/DS-Bot",
+      "stars": 9631,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "A team of long-lived bots for DeepSeek Harness, with main bots, bot-to-bot messages and group chats.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "elysia395/dsh-wallpaper-engine",
+      "stars": 8608,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "把本机 Wallpaper Engine 的壁纸搬进 DSH 网页界面：场景壁纸由内置 MIT 开源引擎 WebWallGL 实时 WebGL 渲染（粒子 / puppet 骨骼 / SceneScript / 音频反应 / 鼠标交互），失败自动降级内嵌 MP4 与场景静态帧；Web 壁纸严格沙箱 + WE API；iOS 风格液态玻璃 UI 高度自定义，遮挡暂停省电、ffmpeg 帧率上限转码、系统音频频谱与 Now Playing、自定义上传与自动轮播；设置存宿主端，对 agent 零 token 开销。Windows / macOS / Linux 三平台原生（同一个包、同一条命令）。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "ccch1mneyyy/dsh-TUI",
+      "stars": 8582,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm. / DSH 官方首推的 TUI 插件，高性能低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "plastic-labs/honcho",
+      "stars": 8370,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": " Memory library for building stateful agents",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "YaoApp/yao",
+      "stars": 8368,
+      "trend_gain": null,
+      "language": "Go",
+      "desc": "✨ All your agents and workspaces in one place, on every device you own. Track tasks on a board, accessible from desktop, mobile, browser, or API. Self-hosted.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "lingfengQAQ/webnovel-writer",
+      "stars": 8124,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "基于 Claude Code 的长篇网文辅助创作系统，解决 AI 写作中的「遗忘」和「幻觉」问题，支持 200 万字量级 连载创作。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "Devin-AXIS/iPolloWork",
+      "stars": 7557,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "An enterprise collaboration platform for people and multi-agent teams, built on the open-source DeepSeek Harness. Shared projects, plugins and Skills, integrated messaging, and editable code, documents, presentations, design, websites and video.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "MeteorNOX/DeepSeek-Balance-Whale-Widget",
+      "stars": 7529,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "DeepSeek Harness（DSH）一只住在 DSH 界面右下角的小鲸鱼娘，帮你盯着DeepSeek账户余额。QQ弹弹，支持拖拽吸附、左吸附翻转、数字滚动动画，随界面自动启用，建议直接喊来你的dsh安装",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "ZSeven-W/openpencil",
+      "stars": 7418,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn prompts into UI directly on the live canvas. A modern alternative to Pencil.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "yjh051108/dsh-routing-suite",
+      "stars": 7028,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "dsh-routing-suite — injector + router-standard kit: install the runtime injector first, then the task-aware reasoning-mode router preset (measured P1-P23).",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "PC2005-cloud/dsh-pet",
+      "stars": 6942,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "DSH 桌面宠物：一行命令装好即用的透明动画小桌宠，支持多开、大小位置随心配置；还内置 DIY 素材链，能用 AI 视频自造专属宠物",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "QingYunA/answer-me-with-html",
+      "stars": 6779,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "Answer me with HTML — an agent skill that answers hard questions with a one-page HTML you can actually read. 让 AI Agent 用一页 HTML 回答复杂问题。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "mmparko/dsh-purge",
+      "stars": 6414,
+      "trend_gain": null,
+      "language": "JavaScript",
+      "desc": "DeepSeek Harness 破甲 (mirror of YuJunZhiXue/dsh-purge) — 上游即将删库，此为本仓库全量镜像：含全部分支/73 个 tag/完整提交历史。原作者署名与二开要求见 README 署名章节。",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    },
+    {
+      "repo": "Q00/ouroboros",
+      "stars": 6403,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more.",
+      "topics": [],
+      "source": "topic:dsh-plugin"
+    }
+  ],
+  "candidates": [
+    {
+      "repo": "elementalsouls/Claude-BugHunter",
+      "stars": 32456,
+      "trend_gain": 1593,
+      "language": "Python",
+      "desc": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "topics": [
+        "ai-security",
+        "anthropic",
+        "application-security",
+        "bug-bounty",
+        "bugbounty",
+        "bugcrowd",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "ethical-hacking",
+        "hackerone",
+        "offensive-security",
+        "pentesting",
+        "red-team",
+        "security-tools",
+        "web-security"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "obra/superpowers",
+      "stars": 331017,
+      "trend_gain": 975,
+      "language": "Shell",
+      "desc": "An agentic skills framework & software development methodology that works.",
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "stars": 214929,
+      "trend_gain": 842,
+      "language": "TypeScript",
+      "desc": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "stars": 77518,
+      "trend_gain": 807,
+      "language": "HTML",
+      "desc": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "codex",
+        "data-visualization",
+        "diagrams",
+        "drawio",
+        "mermaid",
+        "svg"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "zhouxiaoka/autoclip",
+      "stars": 20672,
+      "trend_gain": 793,
+      "language": "Python",
+      "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+      "topics": [
+        "ai-agent",
+        "ai-video-editor",
+        "claude-code",
+        "content-repurposing",
+        "desktop-app",
+        "douyin",
+        "instagram-reels",
+        "local-first",
+        "mcp",
+        "mcp-server",
+        "open-source",
+        "opusclip-alternative",
+        "podcast",
+        "subtitles",
+        "tiktok",
+        "video-clipping",
+        "video-editing-software",
+        "whisper",
+        "xiaohongshu",
+        "youtube-shorts"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "XiaoYouChR/Ghost-Downloader-3",
+      "stars": 23176,
+      "trend_gain": 771,
+      "language": "Python",
+      "desc": "The only downloader you need. 下载器的集大成者。",
+      "topics": [
+        "async",
+        "asyncio",
+        "bittorent",
+        "bt",
+        "cross-platform",
+        "download-manager",
+        "downloader",
+        "fluent-design",
+        "ftp",
+        "http3",
+        "magnet",
+        "pyqt",
+        "pyside6",
+        "python",
+        "qt",
+        "quic",
+        "react",
+        "software",
+        "streaming"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "stars": 79269,
+      "trend_gain": 691,
+      "language": "Python",
+      "desc": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "topics": [
+        "agent-skills",
+        "artificial-intelligence",
+        "automation",
+        "bot",
+        "command-line",
+        "data-science",
+        "dsh",
+        "dsh-plugin",
+        "golang",
+        "instagram",
+        "llms",
+        "nlp",
+        "osint",
+        "polymarket",
+        "python3",
+        "reddit",
+        "terminal",
+        "tiktok",
+        "twitter",
+        "youtube"
+      ],
+      "source": "trending-daily+weekly"
+    },
+    {
+      "repo": "HKUDS/CLI-Anything",
+      "stars": 69708,
+      "trend_gain": 578,
+      "language": "Python",
+      "desc": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "topics": [],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "jingyaogong/minimind",
+      "stars": 74617,
+      "trend_gain": 557,
+      "language": "Python",
+      "desc": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "topics": [
+        "artificial-intelligence",
+        "large-language-model"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "toeverything/AFFiNE",
+      "stars": 81518,
+      "trend_gain": 466,
+      "language": "TypeScript",
+      "desc": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+      "topics": [
+        "app",
+        "crdt",
+        "editor",
+        "electron",
+        "knowledge-base",
+        "markdown",
+        "miro",
+        "notes",
+        "notion",
+        "notion-alternative",
+        "rust",
+        "rust-lang",
+        "rust-language",
+        "table",
+        "tableview",
+        "whiteboard",
+        "wiki",
+        "workspace"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "stars": 15466,
+      "trend_gain": 399,
+      "language": "TypeScript",
+      "desc": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "topics": [],
+      "source": "trending-daily+weekly"
+    },
+    {
+      "repo": "mjmirza/app-store-compliance",
+      "stars": 10391,
+      "trend_gain": 395,
+      "language": "Shell",
+      "desc": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+      "topics": [
+        "accessibility",
+        "ai-agents",
+        "android",
+        "app-review-guidelines",
+        "app-store",
+        "app-store-connect",
+        "app-store-rejection",
+        "app-store-review",
+        "claude-code",
+        "coppa",
+        "data-safety",
+        "eu-ai-act",
+        "gdpr",
+        "google-play",
+        "google-play-policy",
+        "ios",
+        "mobile-compliance",
+        "play-console",
+        "pre-submission-checklist",
+        "privacy-manifest"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "Tracer-Cloud/opensre",
+      "stars": 17463,
+      "trend_gain": 303,
+      "language": "Python",
+      "desc": "The open-source agent for CI/CD reliability.",
+      "topics": [
+        "alerting",
+        "ci-cd",
+        "cli",
+        "datadog",
+        "devops",
+        "gitlab-ci",
+        "grafana",
+        "incident-management",
+        "llm",
+        "observability",
+        "ollama",
+        "remediation",
+        "root-cause-analysis",
+        "site-reliability-engineering",
+        "slack"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "cursor/plugins",
+      "stars": 20959,
+      "trend_gain": 232,
+      "language": "TypeScript",
+      "desc": "Cursor plugin specification and official plugins",
+      "topics": [],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "openvinotoolkit/openvino",
+      "stars": 13545,
+      "trend_gain": 157,
+      "language": "C++",
+      "desc": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "topics": [
+        "ai",
+        "computer-vision",
+        "deep-learning",
+        "deploy-ai",
+        "diffusion-models",
+        "generative-ai",
+        "good-first-issue",
+        "inference",
+        "llm-inference",
+        "natural-language-processing",
+        "nlp",
+        "openvino",
+        "optimize-ai",
+        "performance-boost",
+        "recommendation-system",
+        "speech-recognition",
+        "stable-diffusion",
+        "transformers",
+        "yolo"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "nginx/nginx",
+      "stars": 34214,
+      "trend_gain": 130,
+      "language": "C",
+      "desc": "The official NGINX Open Source repository.",
+      "topics": [
+        "content-cache",
+        "http",
+        "http2",
+        "http3",
+        "https",
+        "load-balancer",
+        "mail-proxy-server",
+        "nginx",
+        "quic",
+        "reverse-proxy",
+        "security",
+        "tcp-proxy-server",
+        "tls",
+        "udp-proxy-server",
+        "web-server"
+      ],
+      "source": "trending-daily"
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "stars": 60161,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Chrome DevTools for coding agents",
+      "topics": [
+        "browser",
+        "chrome",
+        "chrome-devtools",
+        "debugging",
+        "devtools",
+        "mcp",
+        "mcp-server",
+        "puppeteer"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "stars": 57833,
+      "trend_gain": null,
+      "language": "Go",
+      "desc": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "topics": [
+        "agent",
+        "agent-skills",
+        "code-review",
+        "code-review-assistant",
+        "harness",
+        "repository-level-context"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "obsidianmd/obsidian-skills",
+      "stars": 55751,
+      "trend_gain": null,
+      "language": "Shell",
+      "desc": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+      "topics": [
+        "agents",
+        "agentskills",
+        "bases",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "cli",
+        "codex",
+        "defuddle",
+        "grok-bot",
+        "hermes",
+        "jsoncanvas",
+        "knap",
+        "markdown",
+        "md",
+        "obsidian",
+        "openclaw",
+        "opencode",
+        "skills"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "meta/astryx",
+      "stars": 34381,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "An open source design system that's fully customizable and agent ready",
+      "topics": [],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "dream-num/univer",
+      "stars": 32381,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
+      "topics": [
+        "board",
+        "collaboration",
+        "doc",
+        "docx",
+        "excel",
+        "offce365",
+        "office",
+        "pdf",
+        "ppt",
+        "pptx",
+        "presentation",
+        "sdk",
+        "sheet",
+        "slides",
+        "spreadsheet",
+        "univer",
+        "word",
+        "wordprocessor",
+        "workspace",
+        "xlsx"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "ag-ui-protocol/ag-ui",
+      "stars": 22454,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+      "topics": [
+        "ag-ui-protocol",
+        "agent-frontend",
+        "agent-ui",
+        "agentic-workflow",
+        "ai-agents"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "we-promise/sure",
+      "stars": 18774,
+      "trend_gain": null,
+      "language": "Ruby",
+      "desc": "The personal finance app for everyone (by everyone)",
+      "topics": [],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "backnotprop/plannotator",
+      "stars": 16135,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.",
+      "topics": [
+        "agents",
+        "claude-code",
+        "code-review",
+        "codex",
+        "obsidian",
+        "opencode",
+        "pi-mono",
+        "plan-mode",
+        "skills"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "kajisho5/ffmpeg-skill",
+      "stars": 13552,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "loudness-normalization",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "subtitles",
+        "transcoding",
+        "video",
+        "video-editing",
+        "whisper"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance-src",
+      "stars": 12333,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Keep your coding agent up to date with the latest web best practices",
+      "topics": [],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "tradermonty/claude-trading-skills",
+      "stars": 9444,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.",
+      "topics": [],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "n8n-io/nod",
+      "stars": 6111,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
+      "topics": [
+        "agents",
+        "ai-agent",
+        "ai-assistant",
+        "anthropic",
+        "automation",
+        "browser-automation",
+        "computer-use",
+        "electron",
+        "llm",
+        "local-first",
+        "mcp",
+        "n8n",
+        "openai",
+        "personal-agent",
+        "personal-assistant",
+        "privacy",
+        "self-hosted",
+        "telegram-bot",
+        "typescript",
+        "whatsapp-bot"
+      ],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "QuixiAI/nvdriver",
+      "stars": 4891,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "gary23w/f-ck_data_brokers",
+      "stars": 3880,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "topics": [
+        "ccpa",
+        "cli",
+        "data-brokers",
+        "data-deletion",
+        "gdpr",
+        "lgpd",
+        "mcp",
+        "mcp-server",
+        "opt-out",
+        "personal-data",
+        "pipeda",
+        "privacy",
+        "privacy-tools",
+        "python"
+      ],
+      "source": "new-7d"
+    },
+    {
+      "repo": "readmet3xt-lab/foxhound",
+      "stars": 3051,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "pookjw/HermesEnabler",
+      "stars": 2744,
+      "trend_gain": null,
+      "language": "Objective-C",
+      "desc": "Enable Hermès Watch Faces on any Apple Watch devices",
+      "topics": [],
+      "source": "trending-weekly"
+    },
+    {
+      "repo": "sol1560/Captae",
+      "stars": 1737,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
+      "topics": [
+        "browser-extension",
+        "downloader",
+        "mcp",
+        "media-library",
+        "rust",
+        "tauri",
+        "video-downloader",
+        "yt-dlp"
+      ],
+      "source": "new-7d"
+    },
+    {
+      "repo": "Nwflower/Reims-Go",
+      "stars": 1671,
+      "trend_gain": null,
+      "language": "Go",
+      "desc": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
+      "topics": [
+        "golang",
+        "gpu-acceleration",
+        "macos",
+        "qemu",
+        "reims-vgpu",
+        "virtual-machine",
+        "vulkan",
+        "wails",
+        "whpx",
+        "windows"
+      ],
+      "source": "new-7d"
+    },
+    {
+      "repo": "beautifulrem/tdl-next",
+      "stars": 1647,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.",
+      "topics": [
+        "cli",
+        "downloader",
+        "file-transfer",
+        "mtproto",
+        "ratatui",
+        "resumable-download",
+        "rust",
+        "tdl",
+        "telegram",
+        "telegram-downloader",
+        "telegram-export",
+        "telegram-uploader",
+        "tui",
+        "uploader"
+      ],
+      "source": "new-7d"
+    },
+    {
+      "repo": "DoubleGhosty/cool_fox",
+      "stars": 1252,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "cool_fox: Leading CGBJ runtime continuation for GTA VI PC - Pareto residency, Wine/Vulkan fixes, FPS unlock, Port 5 CBV",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "lobomfz/VIctory-xmem",
+      "stars": 1232,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "Wangdev0/ebti",
+      "stars": 1161,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+      "topics": [
+        "blockchain",
+        "cli",
+        "cryptocurrency",
+        "defi",
+        "ethereum",
+        "market-data",
+        "open-source",
+        "solana",
+        "trading",
+        "typescript"
+      ],
+      "source": "new-7d"
+    },
+    {
+      "repo": "gokayfem/glsl-studies",
+      "stars": 1091,
+      "trend_gain": null,
+      "language": "GLSL",
+      "desc": "454 procedural graphics studies in GLSL ES 3.00 for WebGL2, from woven cloth and animal fur to glacial terrain and atmospheric optics. Each study includes shader source and a rendered preview.",
+      "topics": [
+        "computer-graphics",
+        "fragment-shader",
+        "glsl",
+        "procedural-generation",
+        "procedural-materials",
+        "raymarching",
+        "shaders",
+        "signed-distance-functions",
+        "volume-rendering",
+        "webgl2"
+      ],
+      "source": "new-7d"
+    },
+    {
+      "repo": "ZiZc3/VI-Patch",
+      "stars": 1075,
+      "trend_gain": null,
+      "language": "C",
+      "desc": "VI patches for PS5",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "eikkapine/jaxe",
+      "stars": 930,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "jaxe: Xbox Series compatibility layer, tuned for stable frame pacing. GPL-3.0.",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "dazacode/vilauncher",
+      "stars": 921,
+      "trend_gain": null,
+      "language": "Rust",
+      "desc": "VILauncher: install, update and play community game projects. You bring your own game build.",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "EchoStretch/kstuff-ng",
+      "stars": 919,
+      "trend_gain": null,
+      "language": "C",
+      "desc": "",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "wespreadjam/openaeo",
+      "stars": 720,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "antfu/img-auto-parallax",
+      "stars": 688,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "An <img> drop-in WebComponent that brings any photo to life with depth and parallax effects, right on the device.",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "HSgod/ps5-fpsunlocker-gta6",
+      "stars": 668,
+      "trend_gain": null,
+      "language": "C",
+      "desc": "Unlock FPS, enable FrameGen and fix Weather on Vice City for jailbroken PS5, better than ever before [.elf]",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "sherwinvishesh/clara",
+      "stars": 668,
+      "trend_gain": null,
+      "language": "TypeScript",
+      "desc": "Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "paipiange/uncensored-nsfw-ai-zh",
+      "stars": 664,
+      "trend_gain": null,
+      "language": "HTML",
+      "desc": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+      "topics": [],
+      "source": "new-7d"
+    },
+    {
+      "repo": "stonemillkeystone33/nsp-box-emulator-x64",
+      "stars": 660,
+      "trend_gain": null,
+      "language": "Python",
+      "desc": "NSP Box, NSP Box Download Free Windows x64, NSP Box Pro Portable Studio Setup, Nsp Box Emulator",
+      "topics": [],
+      "source": "new-7d"
+    }
+  ]
+}
