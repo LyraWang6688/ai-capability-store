@@ -1,0 +1,1124 @@
+{
+  "generated_at": "2026-12-06T13:00:34+00:00",
+  "automation": "github-trending-weekly",
+  "window": {
+    "days": 7,
+    "from": "2026-11-30",
+    "to": "2026-12-06"
+  },
+  "days_with_data": 7,
+  "days_missing": [],
+  "trustworthy": true,
+  "note": "window complete",
+  "topics_persistent": [
+    {
+      "topic": "claude-code",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 44,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "mcp",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 34,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "ai-agents",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 32,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "llm",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 27,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "agent-skills",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 26,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "codex",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 26,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "mcp-server",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 26,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "ai",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 24,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "open-source",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 19,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "agents",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 18,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "automation",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 16,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "tiktok",
+      "days_present": 6,
+      "persistence": 0.86,
+      "total_repo_sightings": 12,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "skills",
+      "days_present": 5,
+      "persistence": 0.71,
+      "total_repo_sightings": 14,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "local-first",
+      "days_present": 5,
+      "persistence": 0.71,
+      "total_repo_sightings": 12,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "claude",
+      "days_present": 5,
+      "persistence": 0.71,
+      "total_repo_sightings": 11,
+      "verdict": "persistent"
+    }
+  ],
+  "topics_emerging": [
+    {
+      "topic": "self-hosted",
+      "days_present": 2,
+      "persistence": 0.29,
+      "total_repo_sightings": 6,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "security-tools",
+      "days_present": 2,
+      "persistence": 0.29,
+      "total_repo_sightings": 4,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "llms",
+      "days_present": 2,
+      "persistence": 0.29,
+      "total_repo_sightings": 4,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "typescript",
+      "days_present": 2,
+      "persistence": 0.29,
+      "total_repo_sightings": 4,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "opencode",
+      "days_present": 1,
+      "persistence": 0.14,
+      "total_repo_sightings": 3,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "mlx",
+      "days_present": 1,
+      "persistence": 0.14,
+      "total_repo_sightings": 2,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "text-to-speech",
+      "days_present": 1,
+      "persistence": 0.14,
+      "total_repo_sightings": 2,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "tts",
+      "days_present": 1,
+      "persistence": 0.14,
+      "total_repo_sightings": 2,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "chatgpt",
+      "days_present": 1,
+      "persistence": 0.14,
+      "total_repo_sightings": 2,
+      "verdict": "emerging"
+    },
+    {
+      "topic": "dsh-plugin",
+      "days_present": 1,
+      "persistence": 0.14,
+      "total_repo_sightings": 2,
+      "verdict": "emerging"
+    }
+  ],
+  "topics_all": [
+    {
+      "topic": "claude-code",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 44,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "mcp",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 34,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "ai-agents",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 32,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "llm",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 27,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "agent-skills",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 26,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "codex",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 26,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "mcp-server",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 26,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "ai",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 24,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "open-source",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 19,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "agents",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 18,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "automation",
+      "days_present": 7,
+      "persistence": 1.0,
+      "total_repo_sightings": 16,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "tiktok",
+      "days_present": 6,
+      "persistence": 0.86,
+      "total_repo_sightings": 12,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "skills",
+      "days_present": 5,
+      "persistence": 0.71,
+      "total_repo_sightings": 14,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "local-first",
+      "days_present": 5,
+      "persistence": 0.71,
+      "total_repo_sightings": 12,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "claude",
+      "days_present": 5,
+      "persistence": 0.71,
+      "total_repo_sightings": 11,
+      "verdict": "persistent"
+    },
+    {
+      "topic": "cli",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 14,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "markdown",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 12,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "python",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 11,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "rust",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 11,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "anthropic",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 8,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "claude-skills",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 8,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "http3",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 8,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "quic",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 8,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "artificial-intelligence",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 8,
+      "verdict": "intermittent"
+    },
+    {
+      "topic": "ai-agent",
+      "days_present": 4,
+      "persistence": 0.57,
+      "total_repo_sightings": 8,
+      "verdict": "intermittent"
+    }
+  ],
+  "repos_sustained": [
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 79737,
+      "star_delta": 3868,
+      "peak_daily_gain": 893,
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "codex",
+        "data-visualization",
+        "diagrams",
+        "drawio",
+        "mermaid",
+        "svg"
+      ],
+      "desc": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. ",
+      "class": "resident"
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 81242,
+      "star_delta": 3378,
+      "peak_daily_gain": 768,
+      "topics": [
+        "agent-skills",
+        "artificial-intelligence",
+        "automation",
+        "bot",
+        "command-line",
+        "data-science",
+        "dsh",
+        "dsh-plugin",
+        "golang",
+        "instagram",
+        "llms",
+        "nlp",
+        "osint",
+        "polymarket",
+        "python3",
+        "reddit",
+        "terminal",
+        "tiktok",
+        "twitter",
+        "youtube"
+      ],
+      "desc": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "class": "resident"
+    },
+    {
+      "repo": "zhouxiaoka/autoclip",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 22484,
+      "star_delta": 3368,
+      "peak_daily_gain": 796,
+      "topics": [
+        "ai-agent",
+        "ai-video-editor",
+        "claude-code",
+        "content-repurposing",
+        "desktop-app",
+        "douyin",
+        "instagram-reels",
+        "local-first",
+        "mcp",
+        "mcp-server",
+        "open-source",
+        "opusclip-alternative",
+        "podcast",
+        "subtitles",
+        "tiktok",
+        "video-clipping",
+        "video-editing-software",
+        "whisper",
+        "xiaohongshu",
+        "youtube-shorts"
+      ],
+      "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和",
+      "class": "resident"
+    },
+    {
+      "repo": "obra/superpowers",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 333583,
+      "star_delta": 3265,
+      "peak_daily_gain": 1020,
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "desc": "An agentic skills framework & software development methodology that works.",
+      "class": "resident"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 16863,
+      "star_delta": 2239,
+      "peak_daily_gain": 571,
+      "topics": [],
+      "desc": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents s",
+      "class": "resident"
+    },
+    {
+      "repo": "cursor/plugins",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 22016,
+      "star_delta": 1502,
+      "peak_daily_gain": 287,
+      "topics": [],
+      "desc": "Cursor plugin specification and official plugins",
+      "class": "resident"
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 61172,
+      "star_delta": 1274,
+      "peak_daily_gain": 405,
+      "topics": [
+        "browser",
+        "chrome",
+        "chrome-devtools",
+        "debugging",
+        "devtools",
+        "mcp",
+        "mcp-server",
+        "puppeteer"
+      ],
+      "desc": "Chrome DevTools for coding agents",
+      "class": "resident"
+    },
+    {
+      "repo": "elementalsouls/Claude-BugHunter",
+      "days_seen": 6,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 35699,
+      "star_delta": 6334,
+      "peak_daily_gain": 1593,
+      "topics": [
+        "ai-security",
+        "anthropic",
+        "application-security",
+        "bug-bounty",
+        "bugbounty",
+        "bugcrowd",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "ethical-hacking",
+        "hackerone",
+        "offensive-security",
+        "pentesting",
+        "red-team",
+        "security-tools",
+        "web-security"
+      ],
+      "desc": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulne",
+      "class": "resident"
+    },
+    {
+      "repo": "HKUDS/CLI-Anything",
+      "days_seen": 5,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-04",
+      "stars_now": 70826,
+      "star_delta": 2278,
+      "peak_daily_gain": 724,
+      "topics": [],
+      "desc": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "class": "resident"
+    },
+    {
+      "repo": "mjmirza/app-store-compliance",
+      "days_seen": 5,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-05",
+      "stars_now": 11171,
+      "star_delta": 1726,
+      "peak_daily_gain": 569,
+      "topics": [
+        "accessibility",
+        "ai-agents",
+        "android",
+        "app-review-guidelines",
+        "app-store",
+        "app-store-connect",
+        "app-store-rejection",
+        "app-store-review",
+        "claude-code",
+        "coppa",
+        "data-safety",
+        "eu-ai-act",
+        "gdpr",
+        "google-play",
+        "google-play-policy",
+        "ios",
+        "mobile-compliance",
+        "play-console",
+        "pre-submission-checklist",
+        "privacy-manifest"
+      ],
+      "desc": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and",
+      "class": "resident"
+    },
+    {
+      "repo": "toeverything/AFFiNE",
+      "days_seen": 5,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-04",
+      "stars_now": 82322,
+      "star_delta": 1716,
+      "peak_daily_gain": 535,
+      "topics": [
+        "app",
+        "crdt",
+        "editor",
+        "electron",
+        "knowledge-base",
+        "markdown",
+        "miro",
+        "notes",
+        "notion",
+        "notion-alternative",
+        "rust",
+        "rust-lang",
+        "rust-language",
+        "table",
+        "tableview",
+        "whiteboard",
+        "wiki",
+        "workspace"
+      ],
+      "desc": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privac",
+      "class": "resident"
+    },
+    {
+      "repo": "paipiange/uncensored-nsfw-ai-zh",
+      "days_seen": 5,
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-06",
+      "stars_now": 1276,
+      "star_delta": 612,
+      "peak_daily_gain": 0,
+      "topics": [],
+      "desc": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+      "class": "resident"
+    },
+    {
+      "repo": "EchoStretch/kstuff-ng",
+      "days_seen": 5,
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-06",
+      "stars_now": 1198,
+      "star_delta": 279,
+      "peak_daily_gain": 0,
+      "topics": [],
+      "desc": "",
+      "class": "resident"
+    },
+    {
+      "repo": "antfu/img-auto-parallax",
+      "days_seen": 5,
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-06",
+      "stars_now": 920,
+      "star_delta": 232,
+      "peak_daily_gain": 0,
+      "topics": [
+        "depth-estimation",
+        "photo-gallery",
+        "vgpu",
+        "webcomponents",
+        "webgl",
+        "webgpu"
+      ],
+      "desc": "An <img> drop-in WebComponent that brings any photo to life with depth and parallax effects, right on the device.",
+      "class": "resident"
+    },
+    {
+      "repo": "Wangdev0/ebti",
+      "days_seen": 5,
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-06",
+      "stars_now": 1162,
+      "star_delta": 1,
+      "peak_daily_gain": 0,
+      "topics": [
+        "blockchain",
+        "cli",
+        "cryptocurrency",
+        "defi",
+        "ethereum",
+        "market-data",
+        "open-source",
+        "solana",
+        "trading",
+        "typescript"
+      ],
+      "desc": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+      "class": "resident"
+    }
+  ],
+  "repos_climbing_by_stars": [
+    {
+      "repo": "wrong-nebula/forma",
+      "days_seen": 4,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-06",
+      "stars_now": 10630,
+      "star_delta": 7853,
+      "peak_daily_gain": 0,
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "class": "recurring"
+    },
+    {
+      "repo": "elementalsouls/Claude-BugHunter",
+      "days_seen": 6,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 35699,
+      "star_delta": 6334,
+      "peak_daily_gain": 1593,
+      "topics": [
+        "ai-security",
+        "anthropic",
+        "application-security",
+        "bug-bounty",
+        "bugbounty",
+        "bugcrowd",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "ethical-hacking",
+        "hackerone",
+        "offensive-security",
+        "pentesting",
+        "red-team",
+        "security-tools",
+        "web-security"
+      ],
+      "desc": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulne",
+      "class": "resident"
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 79737,
+      "star_delta": 3868,
+      "peak_daily_gain": 893,
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "codex",
+        "data-visualization",
+        "diagrams",
+        "drawio",
+        "mermaid",
+        "svg"
+      ],
+      "desc": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. ",
+      "class": "resident"
+    },
+    {
+      "repo": "stablyai/orca",
+      "days_seen": 3,
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-06",
+      "stars_now": 159272,
+      "star_delta": 3694,
+      "peak_daily_gain": 0,
+      "topics": [
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code",
+        "codex",
+        "ghostty",
+        "grok-bot",
+        "hermes-agent",
+        "mobile-app",
+        "muse",
+        "openclaw",
+        "opencode",
+        "orchestration",
+        "pi",
+        "runtime",
+        "swarm",
+        "terminal",
+        "worktrees",
+        "yc-backed"
+      ],
+      "desc": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "class": "recurring"
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 81242,
+      "star_delta": 3378,
+      "peak_daily_gain": 768,
+      "topics": [
+        "agent-skills",
+        "artificial-intelligence",
+        "automation",
+        "bot",
+        "command-line",
+        "data-science",
+        "dsh",
+        "dsh-plugin",
+        "golang",
+        "instagram",
+        "llms",
+        "nlp",
+        "osint",
+        "polymarket",
+        "python3",
+        "reddit",
+        "terminal",
+        "tiktok",
+        "twitter",
+        "youtube"
+      ],
+      "desc": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "class": "resident"
+    },
+    {
+      "repo": "zhouxiaoka/autoclip",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 22484,
+      "star_delta": 3368,
+      "peak_daily_gain": 796,
+      "topics": [
+        "ai-agent",
+        "ai-video-editor",
+        "claude-code",
+        "content-repurposing",
+        "desktop-app",
+        "douyin",
+        "instagram-reels",
+        "local-first",
+        "mcp",
+        "mcp-server",
+        "open-source",
+        "opusclip-alternative",
+        "podcast",
+        "subtitles",
+        "tiktok",
+        "video-clipping",
+        "video-editing-software",
+        "whisper",
+        "xiaohongshu",
+        "youtube-shorts"
+      ],
+      "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和",
+      "class": "resident"
+    },
+    {
+      "repo": "QuixiAI/nvdriver",
+      "days_seen": 3,
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-03",
+      "stars_now": 6001,
+      "star_delta": 3341,
+      "peak_daily_gain": 0,
+      "topics": [],
+      "desc": "",
+      "class": "recurring"
+    },
+    {
+      "repo": "obra/superpowers",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 333583,
+      "star_delta": 3265,
+      "peak_daily_gain": 1020,
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "desc": "An agentic skills framework & software development methodology that works.",
+      "class": "resident"
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "days_seen": 4,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-03",
+      "stars_now": 215844,
+      "star_delta": 2488,
+      "peak_daily_gain": 969,
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "desc": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+      "class": "recurring"
+    },
+    {
+      "repo": "mxhm11cr/WSM",
+      "days_seen": 4,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-06",
+      "stars_now": 4021,
+      "star_delta": 2376,
+      "peak_daily_gain": 0,
+      "topics": [],
+      "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "class": "recurring"
+    },
+    {
+      "repo": "XiaoYouChR/Ghost-Downloader-3",
+      "days_seen": 4,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-03",
+      "stars_now": 23984,
+      "star_delta": 2354,
+      "peak_daily_gain": 834,
+      "topics": [
+        "async",
+        "asyncio",
+        "bittorent",
+        "bt",
+        "cross-platform",
+        "download-manager",
+        "downloader",
+        "fluent-design",
+        "ftp",
+        "http3",
+        "magnet",
+        "pyqt",
+        "pyside6",
+        "python",
+        "qt",
+        "quic",
+        "react",
+        "software",
+        "streaming"
+      ],
+      "desc": "The only downloader you need. 下载器的集大成者。",
+      "class": "recurring"
+    },
+    {
+      "repo": "HKUDS/CLI-Anything",
+      "days_seen": 5,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-04",
+      "stars_now": 70826,
+      "star_delta": 2278,
+      "peak_daily_gain": 724,
+      "topics": [],
+      "desc": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "class": "resident"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "days_seen": 7,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-06",
+      "stars_now": 16863,
+      "star_delta": 2239,
+      "peak_daily_gain": 571,
+      "topics": [],
+      "desc": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents s",
+      "class": "resident"
+    },
+    {
+      "repo": "thesysdev/openui",
+      "days_seen": 3,
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-06",
+      "stars_now": 18721,
+      "star_delta": 2005,
+      "peak_daily_gain": 1055,
+      "topics": [
+        "ag-ui",
+        "agent",
+        "agents",
+        "ai",
+        "generative-ui",
+        "javascript",
+        "langchain",
+        "llm",
+        "mastra",
+        "react"
+      ],
+      "desc": "The Open Standard for Generative UI",
+      "class": "recurring"
+    },
+    {
+      "repo": "mjmirza/app-store-compliance",
+      "days_seen": 5,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-05",
+      "stars_now": 11171,
+      "star_delta": 1726,
+      "peak_daily_gain": 569,
+      "topics": [
+        "accessibility",
+        "ai-agents",
+        "android",
+        "app-review-guidelines",
+        "app-store",
+        "app-store-connect",
+        "app-store-rejection",
+        "app-store-review",
+        "claude-code",
+        "coppa",
+        "data-safety",
+        "eu-ai-act",
+        "gdpr",
+        "google-play",
+        "google-play-policy",
+        "ios",
+        "mobile-compliance",
+        "play-console",
+        "pre-submission-checklist",
+        "privacy-manifest"
+      ],
+      "desc": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and",
+      "class": "resident"
+    }
+  ],
+  "repos_one_day_wonders": [
+    {
+      "repo": "RinDig/icm-architect",
+      "days_seen": 1,
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
+      "stars_now": 6615,
+      "star_delta": 0,
+      "peak_daily_gain": 2810,
+      "topics": [],
+      "desc": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "class": "one-off"
+    },
+    {
+      "repo": "debpalash/VoiceStudio",
+      "days_seen": 1,
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
+      "stars_now": 123803,
+      "star_delta": 0,
+      "peak_daily_gain": 756,
+      "topics": [
+        "ai",
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx",
+        "omnivoice-studio",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "translate",
+        "tts",
+        "voice-ai",
+        "voice-cloning",
+        "voice-generation",
+        "voicestudio",
+        "workflow"
+      ],
+      "desc": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation i",
+      "class": "one-off"
+    },
+    {
+      "repo": "VoltAgent/awesome-design-md",
+      "days_seen": 1,
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "stars_now": 134000,
+      "star_delta": 0,
+      "peak_daily_gain": 687,
+      "topics": [
+        "awesome-list",
+        "design-md",
+        "design-system",
+        "design-tokens",
+        "figma",
+        "landing-page",
+        "vibe-coding",
+        "vibe-design",
+        "vibecoding"
+      ],
+      "desc": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "class": "one-off"
+    }
+  ]
+}
