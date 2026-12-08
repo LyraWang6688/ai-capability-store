@@ -1,0 +1,35 @@
+{
+  "name": "snaprec",
+  "version": "0.2.0",
+  "description": "One-key screen recording on macOS (drives Screen Studio) + upload to Feishu. 一键录屏并上传飞书（目标文件夹可配置）。",
+  "keywords": [
+    "screen-recording",
+    "macos",
+    "cli",
+    "feishu",
+    "screen-studio"
+  ],
+  "license": "MIT",
+  "bin": {
+    "snaprec": "bin/snaprec"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "files": [
+    "bin/snaprec",
+    "snaprec.swift",
+    "build.sh",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bash build.sh",
+    "prepare": "bash build.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
