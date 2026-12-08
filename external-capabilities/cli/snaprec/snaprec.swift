@@ -1,0 +1,187 @@
+import Foundation
+import CoreGraphics
+import AppKit
+
+let VERSION = "0.2.0"
+let PROJECTS = "\(NSHomeDirectory())/Screen Studio Projects"
+let STATE_DIR = "\(NSHomeDirectory())/.snaprec"
+let STATE_FILE = "\(STATE_DIR)/uploaded.json"
+let CONFIG_FILE = "\(STATE_DIR)/config.json"
+
+func out(_ s: String) { print(s) }
+func fail(_ s: String) -> Never { FileHandle.standardError.write((s + "\n").data(using: .utf8)!); exit(1) }
+
+func configFolder() -> String {
+    if let e = ProcessInfo.processInfo.environment["SNAPREC_FEISHU_FOLDER"], !e.isEmpty { return e }
+    if let d = try? Data(contentsOf: URL(fileURLWithPath: CONFIG_FILE)),
+       let o = try? JSONSerialization.jsonObject(with: d) as? [String: String],
+       let f = o["feishu_folder"], !f.isEmpty { return f }
+    fail("""
+    未配置飞书目标文件夹。二选一：
+      1) export SNAPREC_FEISHU_FOLDER=<你的飞书文件夹 token>
+      2) 写 ~/.snaprec/config.json：{"feishu_folder":"<token>"}
+    文件夹 token = 飞书云盘链接 /drive/folder/ 后面那一段。
+    """)
+}
+
+func loadState() -> [String: Int] {
+    guard let d = try? Data(contentsOf: URL(fileURLWithPath: STATE_FILE)),
+          let o = try? JSONSerialization.jsonObject(with: d) as? [String: Int] else { return [:] }
+    return o
+}
+func saveState(_ s: [String: Int]) {
+    try? FileManager.default.createDirectory(atPath: STATE_DIR, withIntermediateDirectories: true)
+    if let d = try? JSONSerialization.data(withJSONObject: s) { try? d.write(to: URL(fileURLWithPath: STATE_FILE)) }
+}
+
+func postKey(_ keyCode: CGKeyCode, _ flags: CGEventFlags) {
+    let src = CGEventSource(stateID: .hidSystemState)
+    guard let down = CGEvent(keyboardEventSource: src, virtualKey: keyCode, keyDown: true),
+          let up = CGEvent(keyboardEventSource: src, virtualKey: keyCode, keyDown: false) else {
+        fail("无法创建键盘事件")
+    }
+    down.flags = flags
+    up.flags = flags
+    down.post(tap: .cghidEventTap)
+    up.post(tap: .cghidEventTap)
+}
+
+func screenStudioRunning() -> Bool {
+    NSWorkspace.shared.runningApplications.contains { ($0.bundleIdentifier ?? "").contains("screenstudio") }
+}
+
+func ensureScreenStudio() {
+    if screenStudioRunning() { return }
+    out("Screen Studio 没在运行，正在启动…")
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+    p.arguments = ["-a", "Screen Studio"]
+    try? p.run()
+    p.waitUntilExit()
+    Thread.sleep(forTimeInterval: 2.5)
+}
+
+struct Rec { let url: URL; let size: Int; let mtime: Date; let key: String }
+
+func recentRecordings(limit: Int = 10) -> [Rec] {
+    let fm = FileManager.default
+    guard let names = try? fm.contentsOfDirectory(atPath: PROJECTS) else { return [] }
+    var list: [Rec] = []
+    for n in names where n.lowercased().hasSuffix(".mp4") {
+        let path = PROJECTS + "/" + n
+        guard let a = try? fm.attributesOfItem(atPath: path),
+              let size = a[.size] as? Int,
+              let mtime = a[.modificationDate] as? Date else { continue }
+        list.append(Rec(url: URL(fileURLWithPath: path), size: size, mtime: mtime, key: n + "|" + String(size)))
+    }
+    return list.sorted { $0.mtime > $1.mtime }.prefix(limit).map { $0 }
+}
+
+func human(_ b: Int) -> String { String(format: "%.1f MB", Double(b) / 1024 / 1024) }
+
+func upload(_ rec: Rec, folder: String, dryRun: Bool) -> Bool {
+    let dir = rec.url.deletingLastPathComponent().path
+    let name = rec.url.lastPathComponent
+    let args = ["drive", "+upload", "--file", name, "--folder-token", folder, "--as", "user", "--format", "json"]
+    if dryRun {
+        out("[dry-run] 将在 " + dir + " 执行: lark-cli " + args.joined(separator: " "))
+        return true
+    }
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+    p.arguments = ["lark-cli"] + args
+    p.currentDirectoryURL = URL(fileURLWithPath: dir)
+    let pipe = Pipe()
+    p.standardOutput = pipe
+    p.standardError = Pipe()
+    do { try p.run() } catch { out("启动 lark-cli 失败: " + String(describing: error)); return false }
+    let data = pipe.fileHandleForReading.readDataToEndOfFile()
+    p.waitUntilExit()
+    let text = String(data: data, encoding: .utf8) ?? ""
+    if text.contains("\"ok\": true") || text.contains("\"ok\":true") {
+        if let r = text.range(of: "https://my.feishu.cn/file/") {
+            let rest = text[r.lowerBound...]
+            let url = rest.split(separator: "\"").first.map(String.init) ?? ""
+            out("✅ 已上传: " + url)
+        } else { out("✅ 已上传: " + name) }
+        return true
+    }
+    out("❌ 上传失败:\n" + String(text.prefix(400)))
+    return false
+}
+
+func cmdStart() {
+    ensureScreenStudio()
+    postKey(20, [.maskCommand, .maskAlternate])
+    out("已发送 ⌘⌥3（开始录屏）")
+}
+func cmdStop() {
+    postKey(36, [.maskCommand, .maskControl])
+    out("已发送 ⌘⌃↩（结束录屏）")
+}
+func cmdList() {
+    let recs = recentRecordings(limit: 10)
+    if recs.isEmpty { out("没有找到录制文件（" + PROJECTS + "）"); return }
+    let done = loadState()
+    let df = DateFormatter(); df.dateFormat = "MM-dd HH:mm"
+    out("最近的录制（" + PROJECTS + "）:")
+    for r in recs {
+        let mark = done[r.key] != nil ? "☁️ " : "   "
+        out(mark + df.string(from: r.mtime) + "  " + human(r.size) + "  " + r.url.lastPathComponent)
+    }
+    out("")
+    out("☁️ = 已上传过")
+}
+func cmdUpload(dryRun: Bool) {
+    let folder = configFolder()
+    let recs = recentRecordings(limit: 20)
+    guard let latest = recs.first else { fail("没有找到 mp4 文件") }
+    var done = loadState()
+    if done[latest.key] != nil && !dryRun {
+        out("最新的已经传过了: " + latest.url.lastPathComponent)
+        return
+    }
+    if upload(latest, folder: folder, dryRun: dryRun) && !dryRun {
+        done[latest.key] = Int(Date().timeIntervalSince1970)
+        saveState(done)
+    }
+}
+func help() {
+    out("""
+    snaprec \(VERSION) — 录屏 + 上传飞书
+
+    用法:
+      snaprec start            开始录屏（替你按 ⌘⌥3，自动拉起 Screen Studio）
+      snaprec stop             结束录屏（⌘⌃↩）
+      snaprec list             列出最近录制的文件
+      snaprec upload           把最新一条上传到飞书
+      snaprec upload --dry-run 只显示会执行什么，不真传
+      snaprec config           查看当前配置
+      snaprec help             显示本帮助
+
+    录制目录: \(PROJECTS)
+    配置要求: SNAPREC_FEISHU_FOLDER 或 ~/.snaprec/config.json
+    """)
+}
+func cmdConfig() {
+    out("录制目录: " + PROJECTS)
+    out("飞书文件夹: " + configFolder())
+    let s = loadState()
+    out("已上传记录: " + String(s.count) + " 条")
+}
+
+let args = Array(CommandLine.arguments.dropFirst())
+let cmd = args.first ?? "help"
+switch cmd {
+case "start": cmdStart()
+case "stop": cmdStop()
+case "list": cmdList()
+case "upload": cmdUpload(dryRun: args.contains("--dry-run"))
+case "config": cmdConfig()
+case "help", "-h", "--help": help()
+case "version", "-v": out(VERSION)
+default:
+    out("未知命令: " + cmd + "\n")
+    help()
+    exit(2)
+}
