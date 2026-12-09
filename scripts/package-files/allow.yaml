@@ -43,3 +43,7 @@ packages:
     - tsconfig.json
     - tsconfig.test.json
     - .env.example
+
+  # 悬浮球是 macOS 桌面 App，靠 gui/build.sh 本地编译，不进 npm 包
+  snaprec:
+    - gui/**
