@@ -2,7 +2,7 @@ import Foundation
 import CoreGraphics
 import AppKit
 
-let VERSION = "0.3.1"
+let VERSION = "0.3.2"
 let PROJECTS = "\(NSHomeDirectory())/Screen Studio Projects"
 let STATE_DIR = "\(NSHomeDirectory())/.snaprec"
 let STATE_FILE = "\(STATE_DIR)/uploaded.json"
@@ -100,18 +100,45 @@ func ensureScreenStudio() {
 
 struct Rec { let url: URL; let size: Int; let mtime: Date; let key: String }
 
-func recentRecordings(limit: Int = 10) -> [Rec] {
+func recordingsPool() -> [Rec] {
     let fm = FileManager.default
     guard let names = try? fm.contentsOfDirectory(atPath: PROJECTS) else { return [] }
     var list: [Rec] = []
-    for n in names where n.lowercased().hasSuffix(".mp4") {
-        let path = PROJECTS + "/" + n
+    func push(_ path: String, _ key: String) {
         guard let a = try? fm.attributesOfItem(atPath: path),
               let size = a[.size] as? Int,
-              let mtime = a[.modificationDate] as? Date else { continue }
-        list.append(Rec(url: URL(fileURLWithPath: path), size: size, mtime: mtime, key: n + "|" + String(size)))
+              let mtime = a[.modificationDate] as? Date else { return }
+        list.append(Rec(url: URL(fileURLWithPath: path), size: size, mtime: mtime, key: key))
     }
-    return list.sorted { $0.mtime > $1.mtime }.prefix(limit).map { $0 }
+    for n in names {
+        let full = PROJECTS + "/" + n
+        let lower = n.lowercased()
+        if lower.hasSuffix(".mp4") {
+            let sz = (try? fm.attributesOfItem(atPath: full))?[.size] as? Int ?? 0
+            push(full, n + "|" + String(sz))
+        } else if lower.hasSuffix(".screenstudio") {
+            let rec = full + "/recording"
+            guard let inner = try? fm.contentsOfDirectory(atPath: rec) else { continue }
+            var bestPath: String? = nil
+            var bestSize = -1
+            for f in inner where f.lowercased().hasSuffix(".mp4") {
+                let fp = rec + "/" + f
+                let sz = (try? fm.attributesOfItem(atPath: fp))?[.size] as? Int ?? 0
+                if sz > bestSize { bestSize = sz; bestPath = fp }
+            }
+            if let bp = bestPath { push(bp, n + "|" + String(bestSize)) }
+        }
+    }
+    return list.sorted { $0.mtime > $1.mtime }
+}
+
+func recentRecordings(limit: Int = 10) -> [Rec] {
+    Array(recordingsPool().prefix(limit))
+}
+
+func cmdLatest() {
+    guard let r = recordingsPool().first else { fail("没有找到录制文件") }
+    out(r.url.path)
 }
 
 func human(_ b: Int) -> String { String(format: "%.1f MB", Double(b) / 1024 / 1024) }
@@ -216,6 +243,7 @@ let cmd = args.first ?? "help"
 switch cmd {
 case "start": cmdStart()
 case "stop": cmdStop()
+case "latest": cmdLatest()
 case "list": cmdList()
 case "upload": cmdUpload(dryRun: args.contains("--dry-run"))
 case "config": cmdConfig()
