@@ -1,6 +1,6 @@
 {
   "name": "snaprec",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "One-key screen recording on macOS (drives Screen Studio) + upload to Feishu. 一键录屏并上传飞书（目标文件夹可配置）。",
   "keywords": [
     "screen-recording",
