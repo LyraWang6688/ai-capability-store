@@ -2,7 +2,7 @@ import Foundation
 import CoreGraphics
 import AppKit
 
-let VERSION = "0.2.0"
+let VERSION = "0.3.1"
 let PROJECTS = "\(NSHomeDirectory())/Screen Studio Projects"
 let STATE_DIR = "\(NSHomeDirectory())/.snaprec"
 let STATE_FILE = "\(STATE_DIR)/uploaded.json"
@@ -34,6 +34,24 @@ func saveState(_ s: [String: Int]) {
     if let d = try? JSONSerialization.data(withJSONObject: s) { try? d.write(to: URL(fileURLWithPath: STATE_FILE)) }
 }
 
+func runOsa(_ script: String) {
+    let pr = Process()
+    pr.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+    pr.arguments = ["-e", script]
+    let pipe = Pipe()
+    pr.standardOutput = pipe
+    pr.standardError = pipe
+    try? pr.run()
+    pr.waitUntilExit()
+}
+
+func pressCmdOpt(_ code: Int) {
+    runOsa("tell application \"System Events\" to key code \(code) using {command down, option down}")
+}
+
+func pressCmdCtrlReturn() {
+    runOsa("tell application \"System Events\" to key code 36 using {command down, control down}")
+}
 func postKey(_ keyCode: CGKeyCode, _ flags: CGEventFlags) {
     let src = CGEventSource(stateID: .hidSystemState)
     guard let down = CGEvent(keyboardEventSource: src, virtualKey: keyCode, keyDown: true),
@@ -50,15 +68,34 @@ func screenStudioRunning() -> Bool {
     NSWorkspace.shared.runningApplications.contains { ($0.bundleIdentifier ?? "").contains("screenstudio") }
 }
 
+func screenStudioHasBar() -> Bool {
+    guard let app = NSWorkspace.shared.runningApplications.first(where: { ($0.bundleIdentifier ?? "").contains("screenstudio") }) else { return false }
+    let ax = AXUIElementCreateApplication(app.processIdentifier)
+    var wins: CFTypeRef?
+    guard AXUIElementCopyAttributeValue(ax, kAXWindowsAttribute as CFString, &wins) == .success,
+          let arr = wins as? [AXUIElement] else { return false }
+    for w in arr {
+        var t: CFTypeRef?
+        if AXUIElementCopyAttributeValue(w, kAXTitleAttribute as CFString, &t) == .success,
+           let s = t as? String, s.contains("Start Recording") { return true }
+    }
+    return false
+}
 func ensureScreenStudio() {
     if screenStudioRunning() { return }
-    out("Screen Studio 没在运行，正在启动…")
-    let p = Process()
-    p.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-    p.arguments = ["-a", "Screen Studio"]
-    try? p.run()
-    p.waitUntilExit()
-    Thread.sleep(forTimeInterval: 2.5)
+    out("Screen Studio 没在运行，正在启动（首次约 5-10 秒）…")
+    let pr = Process()
+    pr.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+    pr.arguments = ["-a", "Screen Studio"]
+    try? pr.run()
+    pr.waitUntilExit()
+    var waited = 0.0
+    while waited < 25 && !screenStudioRunning() {
+        Thread.sleep(forTimeInterval: 0.5)
+        waited += 0.5
+    }
+    // 等它把全局快捷键注册上
+    Thread.sleep(forTimeInterval: 3.0)
 }
 
 struct Rec { let url: URL; let size: Int; let mtime: Date; let key: String }
@@ -112,11 +149,15 @@ func upload(_ rec: Rec, folder: String, dryRun: Bool) -> Bool {
 
 func cmdStart() {
     ensureScreenStudio()
+    if screenStudioHasBar() { out("录制条已经是打开状态"); return }
     postKey(20, [.maskCommand, .maskAlternate])
-    out("已发送 ⌘⌥3（开始录屏）")
+
+
+    out("已发送 ⌘⌥3（打开录制控制条）")
 }
 func cmdStop() {
     postKey(36, [.maskCommand, .maskControl])
+
     out("已发送 ⌘⌃↩（结束录屏）")
 }
 func cmdList() {
