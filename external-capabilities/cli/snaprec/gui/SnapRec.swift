@@ -2,10 +2,11 @@ import AppKit
 import Foundation
 import ApplicationServices
 
-let BALL: CGFloat = 56
-let PANEL_W: CGFloat = 168
-let ROW_H: CGFloat = 34
-let GAP: CGFloat = 7
+let BALL: CGFloat = 30        // 直径（原来 56）
+let PANEL_W: CGFloat = 118     // 面板宽（原来 168）
+let ROW_H: CGFloat = 24        // 行高（原来 34）
+let GAP: CGFloat = 5           // 行间（原来 7）
+let TOAST_H: CGFloat = 20      // 提示条高（原来 26）
 func screenStudioRunning() -> Bool {
     NSWorkspace.shared.runningApplications.contains { ($0.bundleIdentifier ?? "").contains("screenstudio") }
 }
@@ -116,7 +117,7 @@ final class BallView: NSView {
     }
     func menuRects() -> [(String, NSRect)] {
         var out: [(String, NSRect)] = []
-        var y = BALL + GAP + (toast != nil ? 26 : 0)
+        var y = BALL + GAP + (toast != nil ? TOAST_H : 0)
         for t in menuItems() {
             out.append((t, NSRect(x: 10, y: y, width: bounds.width - 20, height: ROW_H)))
             y += ROW_H + GAP
@@ -125,44 +126,84 @@ final class BallView: NSView {
     }
 
     override func draw(_ r: NSRect) {
+        let cyan = NSColor(calibratedRed: 0.30, green: 0.85, blue: 1.00, alpha: 1.0)
+        let deep = NSColor(calibratedRed: 0.03, green: 0.07, blue: 0.12, alpha: 0.96)
+
         if expanded {
             for (t, rect) in menuRects() {
                 let hot = hover == t
-                let bg = hot ? NSColor(calibratedWhite: 0.22, alpha: 0.98) : NSColor(calibratedWhite: 0.09, alpha: 0.94)
+                let bg = hot
+                    ? NSColor(calibratedRed: 0.06, green: 0.17, blue: 0.25, alpha: 0.97)
+                    : deep
                 bg.setFill()
-                NSBezierPath(roundedRect: rect, xRadius: 9, yRadius: 9).fill()
-                let a: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13, weight: .medium), .foregroundColor: NSColor.white]
+                let row = NSBezierPath(roundedRect: rect, xRadius: 6, yRadius: 6)
+                row.fill()
+                (hot ? cyan.withAlphaComponent(0.55) : cyan.withAlphaComponent(0.14)).setStroke()
+                row.lineWidth = 1
+                row.stroke()
+                if hot {
+                    cyan.withAlphaComponent(0.9).setFill()
+                    NSBezierPath(roundedRect: NSRect(x: rect.minX + 3, y: rect.minY + 5, width: 2, height: rect.height - 10), xRadius: 1, yRadius: 1).fill()
+                }
+                let a: [NSAttributedString.Key: Any] = [
+                    .font: NSFont.systemFont(ofSize: 10.5, weight: .medium),
+                    .foregroundColor: NSColor(calibratedRed: 0.86, green: 0.94, blue: 1.00, alpha: 0.95)
+                ]
                 let s = NSAttributedString(string: t, attributes: a)
                 let sz = s.size()
                 s.draw(at: NSPoint(x: rect.midX - sz.width / 2, y: rect.midY - sz.height / 2))
             }
         }
 
-        let br = ballRect()
+        let br = ballRect().insetBy(dx: 1.5, dy: 1.5)
         let c = NSBezierPath(ovalIn: br)
-        (recording ? NSColor.systemRed.withAlphaComponent(0.93) : NSColor(calibratedWhite: 0.10, alpha: 0.93)).setFill()
-        c.fill()
-        NSColor.white.withAlphaComponent(0.22).setStroke()
-        c.lineWidth = 1
+
+        let glow = NSShadow()
+        glow.shadowBlurRadius = 6
+        glow.shadowOffset = .zero
+        glow.shadowColor = recording
+            ? NSColor(calibratedRed: 1.0, green: 0.30, blue: 0.42, alpha: 0.85)
+            : cyan.withAlphaComponent(0.75)
+        NSGraphicsContext.saveGraphicsState()
+        glow.set()
+        if recording {
+            NSGradient(starting: NSColor(calibratedRed: 0.42, green: 0.06, blue: 0.14, alpha: 1.0),
+                       ending: NSColor(calibratedRed: 0.10, green: 0.02, blue: 0.05, alpha: 1.0))?.draw(in: c, angle: -75)
+        } else {
+            NSGradient(starting: NSColor(calibratedRed: 0.10, green: 0.20, blue: 0.32, alpha: 1.0),
+                       ending: NSColor(calibratedRed: 0.02, green: 0.04, blue: 0.07, alpha: 1.0))?.draw(in: c, angle: -75)
+        }
+        NSGraphicsContext.restoreGraphicsState()
+
+        (recording ? NSColor(calibratedRed: 1.0, green: 0.35, blue: 0.45, alpha: 0.95) : cyan.withAlphaComponent(0.75)).setStroke()
+        c.lineWidth = 1.4
         c.stroke()
 
         let icon = recording ? "■" : "●"
-        let ia: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: recording ? 16 : 17, weight: .bold), .foregroundColor: NSColor.white]
+        let ia: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: recording ? 9 : 10, weight: .bold),
+            .foregroundColor: recording ? NSColor(calibratedRed: 1.0, green: 0.72, blue: 0.78, alpha: 1.0) : cyan
+        ]
         let istr = NSAttributedString(string: icon, attributes: ia)
         let isz = istr.size()
         istr.draw(at: NSPoint(x: br.midX - isz.width / 2, y: br.midY - isz.height / 2))
 
         if let t = toast {
-            let a: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.white]
+            let tr = NSRect(x: 6, y: BALL + 2, width: bounds.width - 12, height: TOAST_H)
+            deep.setFill()
+            let tp = NSBezierPath(roundedRect: tr, xRadius: 7, yRadius: 7)
+            tp.fill()
+            cyan.withAlphaComponent(0.22).setStroke()
+            tp.lineWidth = 1
+            tp.stroke()
+            let a: [NSAttributedString.Key: Any] = [
+                .font: NSFont.systemFont(ofSize: 9.5, weight: .regular),
+                .foregroundColor: NSColor(calibratedRed: 0.82, green: 0.93, blue: 1.00, alpha: 1.0)
+            ]
             let s = NSAttributedString(string: t, attributes: a)
-            let w = s.size().width + 18
-            let tr = NSRect(x: (bounds.width - w) / 2, y: BALL + 2, width: w, height: 22)
-            NSColor(calibratedWhite: 0.08, alpha: 0.96).setFill()
-            NSBezierPath(roundedRect: tr, xRadius: 11, yRadius: 11).fill()
             s.draw(at: NSPoint(x: tr.midX - s.size().width / 2, y: tr.midY - s.size().height / 2))
         }
     }
-
     override func mouseDown(with e: NSEvent) {
         downPoint = convert(e.locationInWindow, from: nil)
         dragging = false
@@ -300,12 +341,10 @@ final class Controller: NSObject, BallDelegate, NSApplicationDelegate {
                 toast("正在退出 Screen Studio")
             } else { toast("Screen Studio 没在运行") }
         case "预览":
-            let out = runSnaprec(["list"])
-            if let ln = out.split(separator: "\n").first(where: { $0.contains(".mp4") }),
-               let name = ln.split(separator: " ").last {
-                let p = NSHomeDirectory() + "/Screen Studio Projects/" + name
+            let p = runSnaprec(["latest"]).trimmingCharacters(in: .whitespacesAndNewlines)
+            if p.hasSuffix(".mp4") && FileManager.default.fileExists(atPath: p) {
                 NSWorkspace.shared.open(URL(fileURLWithPath: p))
-                toast("打开 " + String(name.suffix(14)))
+                toast("打开最新录制")
             } else { toast("没有录制") }
         case "上传飞书":
             toast("上传中…")
