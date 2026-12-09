@@ -2,7 +2,7 @@ import Foundation
 import CoreGraphics
 import AppKit
 
-let VERSION = "0.3.2"
+let VERSION = "0.3.3"
 let PROJECTS = "\(NSHomeDirectory())/Screen Studio Projects"
 let STATE_DIR = "\(NSHomeDirectory())/.snaprec"
 let STATE_FILE = "\(STATE_DIR)/uploaded.json"
@@ -143,9 +143,27 @@ func cmdLatest() {
 
 func human(_ b: Int) -> String { String(format: "%.1f MB", Double(b) / 1024 / 1024) }
 
+/// 上传前把文件复制成可读名字：录制-YYYYMMDD-HHMM.mp4
+func stageForUpload(_ rec: Rec) -> (dir: String, name: String) {
+    let df = DateFormatter()
+    df.dateFormat = "yyyyMMdd-HHmm"
+    let name = "录制-" + df.string(from: rec.mtime) + ".mp4"
+    let tmp = NSTemporaryDirectory() + "snaprec-upload"
+    try? FileManager.default.createDirectory(atPath: tmp, withIntermediateDirectories: true)
+    let dest = tmp + "/" + name
+    try? FileManager.default.removeItem(atPath: dest)
+    do {
+        try FileManager.default.linkItem(atPath: rec.url.path, toPath: dest)
+    } catch {
+        try? FileManager.default.copyItem(atPath: rec.url.path, toPath: dest)
+    }
+    return (tmp, name)
+}
 func upload(_ rec: Rec, folder: String, dryRun: Bool) -> Bool {
-    let dir = rec.url.deletingLastPathComponent().path
-    let name = rec.url.lastPathComponent
+    let staged = stageForUpload(rec)
+    let dir = staged.dir
+    let name = staged.name
+    defer { try? FileManager.default.removeItem(atPath: dir + "/" + name) }
     let args = ["drive", "+upload", "--file", name, "--folder-token", folder, "--as", "user", "--format", "json"]
     if dryRun {
         out("[dry-run] 将在 " + dir + " 执行: lark-cli " + args.joined(separator: " "))

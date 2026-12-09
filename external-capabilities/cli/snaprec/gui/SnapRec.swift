@@ -12,7 +12,7 @@ func screenStudioRunning() -> Bool {
 }
 
 func menuItems() -> [String] {
-    ["开始录制", screenStudioRunning() ? "关闭软件" : "打开软件", "预览", "上传飞书"]
+    [screenStudioRunning() ? "关闭软件" : "打开软件", "预览", "上传飞书"]
 }
 
 func snaprecPath() -> String? {
@@ -316,11 +316,6 @@ final class Controller: NSObject, BallDelegate, NSApplicationDelegate {
 
     func ballAction(_ title: String) {
         switch title {
-        case "开始录制":
-            ensureScreenStudio()
-            let out = runSnaprec(["start"])
-            if out.contains("已发送") { toast("录制条已打开：选 Display 后点录制") }
-            else { toast(String(out.prefix(28))) }
         case "打开软件":
             toast("正在打开 Screen Studio…")
             DispatchQueue.global().async {
