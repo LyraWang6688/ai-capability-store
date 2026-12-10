@@ -2,7 +2,7 @@ import Foundation
 import CoreGraphics
 import AppKit
 
-let VERSION = "0.3.4"
+let VERSION = "0.3.5"
 let PROJECTS = "\(NSHomeDirectory())/Screen Studio Projects"
 let STATE_DIR = "\(NSHomeDirectory())/.snaprec"
 let STATE_FILE = "\(STATE_DIR)/uploaded.json"
@@ -143,12 +143,60 @@ func cmdLatest() {
 
 func human(_ b: Int) -> String { String(format: "%.1f MB", Double(b) / 1024 / 1024) }
 
+/// 找 ffmpeg
+func ffmpegPath() -> String? {
+    let c = ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"]
+    for x in c where FileManager.default.isExecutableFile(atPath: x) { return x }
+    return nil
+}
+
+/// 大文件压到 1080p，返回临时文件路径（失败返回 nil）
+func compressTo1080p(_ rec: Rec) -> String? {
+    guard let ff = ffmpegPath() else { out("没找到 ffmpeg，跳过压缩"); return nil }
+    let outDir = NSTemporaryDirectory() + "snaprec-compress"
+    try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
+    let base = rec.url.deletingPathExtension().lastPathComponent
+    let outPath = outDir + "/" + base + "-1080p.mp4"
+    try? FileManager.default.removeItem(atPath: outPath)
+    out("压缩中（1080p）… 原始 " + human(rec.size))
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: ff)
+    p.arguments = ["-y", "-v", "error", "-i", rec.url.path,
+                   "-vf", "scale=-2:1080",
+                   "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                   "-c:a", "aac", "-b:a", "128k",
+                   "-movflags", "+faststart", outPath]
+    let pipe = Pipe()
+    p.standardOutput = pipe
+    p.standardError = pipe
+    do { try p.run() } catch { out("压缩启动失败"); return nil }
+    _ = pipe.fileHandleForReading.readDataToEndOfFile()
+    p.waitUntilExit()
+    guard p.terminationStatus == 0, FileManager.default.fileExists(atPath: outPath) else {
+        out("压缩失败（保留原文件）"); return nil
+    }
+    let sz = (try? FileManager.default.attributesOfItem(atPath: outPath)[.size] as? Int) ?? 0
+    out("压缩完成：" + human(sz))
+    return outPath
+}
+
+/// 超过这个体积才压缩
+let COMPRESS_THRESHOLD = 80 * 1024 * 1024
 func upload(_ rec: Rec, folder: String, dryRun: Bool) -> Bool {
-    let dir = rec.url.deletingLastPathComponent().path
-    let name = rec.url.lastPathComponent
+    var dir = rec.url.deletingLastPathComponent().path
+    var name = rec.url.lastPathComponent
+    var tempPath: String? = nil
     let df = DateFormatter()
     df.dateFormat = "yyyyMMdd-HHmm"
     let display = "录制-" + df.string(from: rec.mtime) + ".mp4"
+    if !noCompress && rec.size > COMPRESS_THRESHOLD {
+        if let c = compressTo1080p(rec) {
+            tempPath = c
+            dir = (c as NSString).deletingLastPathComponent
+            name = (c as NSString).lastPathComponent
+        }
+    }
+    defer { if let t = tempPath { try? FileManager.default.removeItem(atPath: t) } }
     let args = ["drive", "+upload", "--file", name, "--name", display, "--folder-token", folder, "--as", "user", "--format", "json"]
     if dryRun {
         out("[dry-run] 将在 " + dir + " 执行: lark-cli " + args.joined(separator: " "))
@@ -242,6 +290,7 @@ func cmdConfig() {
 }
 
 let args = Array(CommandLine.arguments.dropFirst())
+var noCompress = args.contains("--no-compress")
 let cmd = args.first ?? "help"
 switch cmd {
 case "start": cmdStart()
