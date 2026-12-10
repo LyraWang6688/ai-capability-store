@@ -345,10 +345,15 @@ final class Controller: NSObject, BallDelegate, NSApplicationDelegate {
             toast("上传中…")
             DispatchQueue.global().async {
                 let out = runSnaprec(["upload"])
+                let logPath = NSHomeDirectory() + "/.snaprec/last-upload.log"
+                try? (out + "\n").write(toFile: logPath, atomically: true, encoding: .utf8)
                 DispatchQueue.main.async {
                     if out.contains("✅") { self.toast("✓ 已上传飞书") }
                     else if out.contains("已传过") { self.toast("已经传过了") }
-                    else { self.toast("上传失败") }
+                    else {
+                        let line = out.split(separator: "\n").last.map(String.init) ?? out
+                        self.toast(String(line.prefix(40)))
+                    }
                 }
             }
         default: break
