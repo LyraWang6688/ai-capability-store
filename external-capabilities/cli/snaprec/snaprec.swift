@@ -2,7 +2,7 @@ import Foundation
 import CoreGraphics
 import AppKit
 
-let VERSION = "0.3.5"
+let VERSION = "0.3.6"
 let PROJECTS = "\(NSHomeDirectory())/Screen Studio Projects"
 let STATE_DIR = "\(NSHomeDirectory())/.snaprec"
 let STATE_FILE = "\(STATE_DIR)/uploaded.json"
@@ -162,7 +162,7 @@ func compressTo1080p(_ rec: Rec) -> String? {
     let p = Process()
     p.executableURL = URL(fileURLWithPath: ff)
     p.arguments = ["-y", "-v", "error", "-i", rec.url.path,
-                   "-vf", "scale=-2:1080",
+                   "-vf", "scale=-2:1080,fps=" + String(customFps ?? COMPRESS_FPS),
                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                    "-c:a", "aac", "-b:a", "128k",
                    "-movflags", "+faststart", outPath]
@@ -182,6 +182,9 @@ func compressTo1080p(_ rec: Rec) -> String? {
 
 /// 超过这个体积才压缩
 let COMPRESS_THRESHOLD = 80 * 1024 * 1024
+/// 压缩默认降到 30fps（可用 --fps 覆盖）
+let COMPRESS_FPS = 30
+var customFps: Int? = nil
 func upload(_ rec: Rec, folder: String, dryRun: Bool) -> Bool {
     var dir = rec.url.deletingLastPathComponent().path
     var name = rec.url.lastPathComponent
@@ -291,6 +294,7 @@ func cmdConfig() {
 
 let args = Array(CommandLine.arguments.dropFirst())
 var noCompress = args.contains("--no-compress")
+if let i = args.firstIndex(of: "--fps"), i + 1 < args.count, let f = Int(args[i + 1]) { customFps = f }
 let cmd = args.first ?? "help"
 switch cmd {
 case "start": cmdStart()
