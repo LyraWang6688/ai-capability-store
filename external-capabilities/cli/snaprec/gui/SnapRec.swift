@@ -247,6 +247,7 @@ final class Controller: NSObject, BallDelegate, NSApplicationDelegate {
     var panel: NSPanel!
     var view: BallView!
     var timer: Timer?
+    var uploadTick: Timer?
     let posKey = "snaprec.ball.pos"
 
     func applicationDidFinishLaunching(_ n: Notification) {
@@ -342,13 +343,22 @@ final class Controller: NSObject, BallDelegate, NSApplicationDelegate {
                 toast("打开最新录制")
             } else { toast("没有录制") }
         case "上传飞书":
+            uploadTick?.invalidate()
+            var elapsed = 0
             toast("上传中…")
+            uploadTick = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
+                elapsed += 5
+                let m = elapsed / 60, sec = elapsed % 60
+                self.toast("上传中 " + String(m) + ":" + String(format: "%02d", sec) + "…")
+            }
             DispatchQueue.global().async {
                 let out = runSnaprec(["upload"])
                 let logPath = NSHomeDirectory() + "/.snaprec/last-upload.log"
                 try? (out + "\n").write(toFile: logPath, atomically: true, encoding: .utf8)
                 DispatchQueue.main.async {
-                    if out.contains("✅") { self.toast("✓ 已上传飞书") }
+                    self.uploadTick?.invalidate()
+                    self.uploadTick = nil
+                    if out.contains("✅") { self.toast("✓ 已上传飞书（" + String(elapsed) + " 秒）") }
                     else if out.contains("已传过") { self.toast("已经传过了") }
                     else {
                         let line = out.split(separator: "\n").last.map(String.init) ?? out
