@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DSH Workbench State",
+  "type": "object",
+  "required": ["workbench", "as_of", "source", "counters", "items"],
+  "properties": {
+    "workbench": { "type": "string", "enum": ["store", "creation", "investment"] },
+    "as_of": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["registry", "files", "feishu-base", "mixed"] },
+        "freshness": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "counters": { "type": "object", "additionalProperties": true },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "status", "priority", "next_action"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "string", "enum": ["ok", "open", "review", "blocked", "stale", "done"] },
+          "priority": { "type": "integer", "minimum": 1, "maximum": 9 },
+          "reason": { "type": "string" },
+          "next_action": { "type": "string" },
+          "stale_days": { "type": "integer", "minimum": 0 },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "gates": { "type": "array", "items": { "type": "string" } },
+    "meta": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": true
+}
