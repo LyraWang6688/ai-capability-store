@@ -137,6 +137,10 @@ ai-capability-store/
 │   ├── README.md
 │   ├── registry.yaml               # steps are the machine truth; directory symlinks mirror them
 │   └── <mode>/<ecosystem>/<task>/  # mode: manual / automated
+├── workbenches/                    # 实例层：工作台（不进 registry / tag）
+│   ├── kernel/                     # 状态生成器 + schema + 模板
+│   ├── creation/                   # 创作台
+│   └── investment/                 # 投资台
 ├── dependencies/
 │   └── capability-map.yaml
 ├── tests/                          # Development / Evaluation Layer

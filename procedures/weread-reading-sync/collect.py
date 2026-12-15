@@ -2,7 +2,7 @@
 """weread-reading-sync —— 微信读书 → 飞书多维表格确定性同步。
 
 判定口径（固化，不接受模型临场判断）：
-  读完 = progress == 100 且 finishTime 存在
+  读完 = progress >= 98（不要求 finishTime）
   在读 = finishTime 不存在 且 readUpdateTime 落在最近 N 天内
 
 幂等：一律以「微信读书ID」为键 upsert，重复运行结果不变。
@@ -19,7 +19,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 GATEWAY = "https://i.weread.qq.com/api/agent/gateway"
-SKILL_VERSION = "1.0.5"
+SKILL_VERSION = "1.0.6"
 TZ = timezone(timedelta(hours=8))
 
 DEFAULT_BASE = os.environ.get("WEREAD_BASE_TOKEN", "")   # 飞书 Base token，走环境变量，不入库

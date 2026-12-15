@@ -50,6 +50,11 @@ Domain-specific policy lives in the Domain directories.
 | Add / change a manual for driving a GUI (how to click through an app, no API/CLI) | `orchestrations/computer-automation/manuals/` |
 | Record a Skill ↔ External Capability dependency | `dependencies/capability-map.yaml` |
 | Change store-wide policy | top-level policy files |
+| Run / refresh a workbench (creation / investment) | `workbenches/` |
+
+`workbenches/` is an **instance layer**, not a fifth asset Domain: it consumes
+registered assets, holds no registry or tag, and writes runtime state outside the
+Store.
 
 There are **three module Domains** and **one composition layer**.
 
