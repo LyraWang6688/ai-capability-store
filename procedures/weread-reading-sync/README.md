@@ -75,7 +75,7 @@ python3 collect.py --mode all --dry-run  # 只统计候选，不写库
 ## 测试
 
 ```bash
-python3 test_collect.py       # 20 个用例，不联网、不写库
+python3 test_collect.py       # 48 个用例，不联网、不写库
 ```
 
 ## 调度
