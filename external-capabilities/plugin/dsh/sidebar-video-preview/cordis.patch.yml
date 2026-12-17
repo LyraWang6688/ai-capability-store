@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-sidebar-video-preview
+      name: '@lyra_wang/dsh-sidebar-video-preview'
