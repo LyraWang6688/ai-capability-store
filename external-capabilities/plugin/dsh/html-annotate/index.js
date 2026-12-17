@@ -592,12 +592,14 @@ function send(res, status, body, type = 'text/plain; charset=utf-8') {
 
 export function apply(ctx) {
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/health`,
     handler: async (_req, res) => json(res, 200, { ok: true }),
   }), 'html-annotate: health')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/files`,
     handler: async (req, res) => {
@@ -607,6 +609,7 @@ export function apply(ctx) {
   }), 'html-annotate: files')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/config`,
     handler: async (req, res) => {
@@ -620,6 +623,7 @@ export function apply(ctx) {
   }), 'html-annotate: config')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/preview/register`,
     handler: async (req, res) => {
@@ -648,6 +652,7 @@ export function apply(ctx) {
   }), 'html-annotate: preview register')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/preview`,
     handler: async (req, res) => {
@@ -687,6 +692,7 @@ export function apply(ctx) {
   }), 'html-annotate: local preview')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/preview/status`,
     handler: async (req, res) => {
@@ -717,6 +723,7 @@ export function apply(ctx) {
 
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/pending-annotations`,
     handler: async (req, res) => {
@@ -727,6 +734,7 @@ export function apply(ctx) {
   }), 'html-annotate: pending annotations')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/pending-annotations/ack`,
     handler: async (req, res) => {
@@ -740,6 +748,7 @@ export function apply(ctx) {
   }), 'html-annotate: pending annotations ack')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/preview/version`,
     handler: async (req, res) => {
@@ -755,12 +764,14 @@ export function apply(ctx) {
   }), 'html-annotate: preview version')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/annotation.js`,
     handler: async (_req, res) => send(res, 200, await fs.readFile(SCRIPT_FILE, 'utf8'), 'application/javascript; charset=utf-8'),
   }), 'html-annotate: script')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/page`,
     handler: async (req, res) => {
@@ -776,6 +787,7 @@ export function apply(ctx) {
   }), 'html-annotate: page')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/annotations`,
     handler: async (req, res) => {
@@ -818,6 +830,7 @@ export function apply(ctx) {
   }), 'html-annotate: annotations')
 
   ctx.effect(() => ctx.webServer.register({
+    auth: 'anonymous',
     kind: 'exact',
     path: `${ROUTE}/annotations/submit`,
     handler: async (req, res) => {
@@ -872,7 +885,10 @@ export function apply(ctx) {
       const started = await startPreview(ctx, sessionId, pageUrl, config)
       const token = Math.random().toString(36).slice(2) + Date.now().toString(36)
       previewTokens.set(token, { pageUrl, sessionId, createdAt: Date.now() })
-      const origin = String(process.env.DSH_WEB_URL || 'http://127.0.0.1:64660').replace(/\/$/, '')
+      let origin = ''
+      try { origin = String(ctx.webServer.getOrigin()).replace(/\/$/, '') } catch {}
+      if (!origin) origin = String(process.env.DSH_WEB_URL || '').replace(/\/$/, '')
+      if (!origin) throw new Error('open_html_annotate: 无法确定 DSH Web 地址（webServer.getOrigin() 为空，且未配置 DSH_WEB_URL）')
       const previewUrl = `${origin}${ROUTE}/preview?pid=${encodeURIComponent(token)}`
       try {
         ctx.subprocess.spawn({

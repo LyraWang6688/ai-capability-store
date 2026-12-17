@@ -186,6 +186,11 @@ dsh plugin --profile <profile> add /absolute/path/to/html-annotate
 - 最终会话注入仍依赖 DSH 客户端轮询；客户端需在 0.5.0 重新加载。
 
 
+## Web 地址与鉴权（0.6.4）
+
+- `open_html_annotate` 优先通过 `ctx.webServer.getOrigin()` 获取当前 DSH Web 实际监听地址，不再写死 `64660`；取不到时回退 `DSH_WEB_URL`，仍无法确定就明确报错。
+- 插件自注册的本机 `/plugins/html-annotate/*` 路由显式使用 `auth: 'anonymous'`（Chrome 标注页不带 DSH Web 登录态）；预览仍由 `pid` token 校验，路由只注册在本机 DSH Web 服务器。
+
 ## 0.6.0：Chrome only
 
 面板模式已删除，不再有 `browser: "panel"` 兜底。DSH 客户端只保留一个零 UI 的 pending 轮询器，把 Chrome 提交的批注注入当前会话。
