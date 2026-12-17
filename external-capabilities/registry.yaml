@@ -409,3 +409,17 @@ capabilities:
     permissions: "只读取用户主动在侧边栏打开的视频文件完整字节（受 Host maxFileBytes 上限，默认 32 MiB）；Blob URL 仅在当前页面内存，不写磁盘、不联网。需要 DSH 桌面端侧边栏 document preview 与 documentPreviews 服务；浏览器不支持的视频编码会显示错误，可点头部「打开」交给系统播放器。"
     commerce: {charge: free}
     notes: "自研、Store-managed。首次登记（2026-12-17）：全新资产，未进入过版本控制，按 first-publish §0② 直接复制，无历史可迁。实现基于 DSH 0.3.0-rc.3 的 dsh-client-ui-sidebar-documentpreview 公开扩展点（ctx.documentPreviews.register + sidebar.right.tab.document keyed slot），官方 ImageBody 的 bytes-complete → Blob URL 模式。与现有 builtin 的图片、PDF、Office 等 renderer 并列；扩展名 priority=extension。当前尚未在当前 DSH desktop profile 装载验证（首次安装的完整权限确认被拒绝），所以 status 取 limited 而非 available。"
+  file-quote-to-input:
+    name: file-quote-to-input
+    hosting: store-managed
+    provider: lyrawang
+    type: plugin
+    status: limited
+    provider_path: external-capabilities/providers/lyrawang/README.md
+    version: 0.1.0
+    implementation_path: external-capabilities/plugin/dsh/file-quote-to-input
+    auth: "无凭据。不需要账号或 API Key；只调用 DSH 自带的 workspaceFiles 远程读取当前会话已打开文件的文本。"
+    capabilities: "在右侧文档预览头部（sidebar.right.tab.document.actions）加一个「引用到输入框」按钮：点击后分页读全当前打开的文件文本，通过 inputActions.insertQuote 作为一条引用放进当前会话的输入框（可继续编辑再发送）。只出现在文档预览能渲染的文本类文件头部。"
+    permissions: "读取当前会话 workspaceFiles 能读到的文件文本（逐页读全，最多 200 页）；写入当前会话输入框草稿（可撤销引用块）；不写文件、不联网、不存凭据。"
+    commerce: {charge: free}
+    notes: "自研、Store-managed。2026-12-16 首次登记（全新资产，未进过版本控制）。实现：注册 sidebar.right.tab.document.actions 槽位（owner.absolutePath）+ 会话标准 props 的 inputActions.insertQuote；文件内容用 ctx.remote.workspaceFiles.read(sessionId, absolutePath, {offset}) 分页读到 eof。已在 DSH 桌面端实测：文档预览头部出现「引用到输入框」按钮。status 取 limited：必须先打开一个文本类文件的文档预览才有按钮。"

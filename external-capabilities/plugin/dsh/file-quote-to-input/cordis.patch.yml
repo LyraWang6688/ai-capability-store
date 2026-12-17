@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-file-quote-to-input
+      name: '@lyra_wang/dsh-file-quote-to-input'
