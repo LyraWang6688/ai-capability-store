@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI video assets panel",
+    "description": "Collect AI video production assets in the right sidebar by project -> masters / task -> text / image / audio / video. A project (e.g. Fubao & Fulei) holds masters shared by every task (character sheets, storefront background master) and tasks (e.g. this song shoot); each task has five social publish links (WeChat Official Account, WeChat Channels, Xiaohongshu, Qishui Music, Douyin). Supports picking or dropping files, dragging text/images/audio/video from the chat, writing/editing text, in-page preview, status, tags and notes, referencing into the chat composer (button or dragging a card), copying paths, exporting the project manifest, and the host tool video_asset (add / add_text / list / update / task_update). Files live in <DSH_HOME>/storages/video-assets on this machine; no network access."
+  }
+}
