@@ -1,7 +1,7 @@
 /**
  * Client half of the AI video assets panel (video-assets).
  *
- * One tab in the right sidebar: project -> node -> asset (image | script | audio | video).
+ * One tab in the right sidebar: project -> task -> asset (image | script | audio | video).
  * All data comes from /plugins/video-assets/* registered by the host half.
  */
 window.__ModuleLoader__.load({
@@ -19,6 +19,7 @@ window.__ModuleLoader__.load({
     const MEDIA = API + '/media?assetId='
     const KINDS = ['text', 'image', 'audio', 'video']
     const STATUSES = ['pending', 'approved', 'rejected']
+    const PLATFORMS = ['wechat_mp', 'wechat_channels', 'xiaohongshu', 'qishui', 'douyin']
 
     /* --------------------------------- copy --------------------------------- */
 
@@ -26,10 +27,10 @@ window.__ModuleLoader__.load({
       'tab.title': '视频素材',
       'tab.description': 'AI 视频制作素材库：文本、图片、音频、视频',
       'guide.title': 'AI 视频素材',
-      'guide.description': '按项目和节点收集 AI 视频制作中的文本、图片、音频、视频',
+      'guide.description': '按项目、母版与任务收集 AI 视频制作中的文本、图片、音频、视频',
       'panel.title': 'AI 视频素材',
       'panel.refresh': '刷新',
-      'panel.export': '导出清单',
+      'panel.export': '导出项目清单',
       'project.label': '项目',
       'project.new': '＋ 项目',
       'project.rename': '重命名',
@@ -38,14 +39,14 @@ window.__ModuleLoader__.load({
       'project.confirm': '确定',
       'project.cancel': '取消',
       'project.nameRequired': '请输入项目名称',
-      'node.label': '节点',
-      'node.new': '＋ 节点',
-      'node.rename': '改名',
-      'node.delete': '删除',
-      'node.namePlaceholder': '节点名称，比如：这次的歌曲拍摄',
-      'node.nameRequired': '请输入节点名称',
-      'node.shared': '项目共用',
-      'node.sharedOption': '项目共用（整个项目通用）',
+      'task.label': '任务',
+      'task.new': '＋ 任务',
+      'task.rename': '改名',
+      'task.delete': '删除',
+      'task.namePlaceholder': '任务名称，比如：这次的歌曲拍摄',
+      'task.nameRequired': '请输入任务名称',
+      'task.shared': '母版',
+      'task.sharedOption': '母版（整个项目通用）',
       'kind.all': '全部',
       'kind.image': '图片',
       'kind.text': '文本',
@@ -55,13 +56,14 @@ window.__ModuleLoader__.load({
       'status.pending': '待确认',
       'status.approved': '已选用',
       'status.rejected': '已废弃',
-      'search.placeholder': '搜索标题 / 标签 / 备注…',
+      'search.placeholder': '搜索标题 / 标签 / 备注 / 正文…',
       'add.files': '＋ 添加素材',
       'add.script': '＋ 新建文本',
-      'add.dropHint': '把文本 / 图片 / 音频 / 视频拖到这里（支持从对话里直接拖进来）；拖素材卡片到对话框可引用',
+      'add.dropHint': '拖入文本/图片/音频/视频（支持从对话里拖入）；拖卡片到输入框可引用',
       'add.importing': '正在导入拖入的媒体…',
       'add.uploading': '正在添加 {name}…',
-      'empty.title': '这个节点还没有素材',
+      'empty.title': '这个任务还没有素材',
+      'empty.titleShared': '母版里还没有素材',
       'empty.body': '点「添加素材」上传文本 / 图片 / 音频 / 视频，或点「新建文本」写歌词、分镜、提示词；AI 生成的素材也会自动登记到这里。',
       'empty.filtered': '没有符合筛选条件的素材',
       'empty.noProject': '还没有项目',
@@ -72,8 +74,9 @@ window.__ModuleLoader__.load({
       'detail.tagsLabel': '标签（逗号分隔）',
       'detail.noteLabel': '备注',
       'detail.pathLabel': '原始路径',
+      'detail.storedPath': '库内路径',
       'detail.projectLabel': '所属项目',
-      'detail.nodeLabel': '所属节点',
+      'detail.nodeLabel': '所属任务',
       'detail.save': '保存',
       'detail.saving': '保存中…',
       'detail.saved': '已保存',
@@ -96,7 +99,7 @@ window.__ModuleLoader__.load({
       'notice.saved': '已保存',
       'notice.deleted': '已删除',
       'notice.projectCreated': '项目已创建',
-      'notice.nodeCreated': '节点已创建',
+      'notice.nodeCreated': '任务已创建',
       'detail.reference': '引用到对话框',
       'detail.referenced': '已引用到对话框',
       'error.noComposer': '当前没有可用的输入框（请打开对话视图后重试）',
@@ -105,26 +108,48 @@ window.__ModuleLoader__.load({
       'ref.label': '素材引用',
       'ref.path': '路径',
       'ref.project': '项目',
-      'ref.node': '节点',
+      'ref.task': '任务',
       'count.assets': '{n} 个素材',
       'error.network': '连不上素材库路由',
       'error.upload': '上传失败',
       'error.drop': '拖入的媒体导入失败：{msg}',
-      'error.dropType': '只能拖入图片 / 音频 / 视频',
-      'error.dropUrl': '没有识别到可导入的图片 / 音频 / 视频',
+      'error.dropType': '只能拖入文本 / 图片 / 音频 / 视频',
+      'error.dropUrl': '没有识别到可导入的文本 / 图片 / 音频 / 视频',
+      'error.dismiss': '关闭',
+      'error.tooLongText': '文本超过 30 万字符上限',
+      'error.dropHint': '若从对话里拖入失败，可先保存到本地再拖入或选择文件',
+      'confirm.unsaved': '有未保存的修改，确定关闭吗？',
+      'foot.target': '添加到：{project} / {bucket}',
+      'project.deleteBlocked': '项目里还有 {n} 个素材，清空后才能删除',
+      'task.deleteBlocked': '任务里还有 {n} 个素材，清空后才能删除',
+      'text.droppedTitle': '对话摘录',
+      'notice.textDropped': '已把拖入的文本存为文本素材',
+      'notice.linksSaved': '发布链接已保存',
+      'task.links': '发布链接',
+      'links.title': '发布链接 · {name}',
+      'links.hint': '每个平台填一个发布后的链接；保存后会显示在任务栏下方，点一下即可打开。',
+      'links.save': '保存链接',
+      'links.saving': '保存中…',
+      'links.close': '关闭',
+      'links.failed': '保存失败',
+      'platform.wechat_mp': '微信公众号',
+      'platform.wechat_channels': '微信视频号',
+      'platform.xiaohongshu': '小红书',
+      'platform.qishui': '汽水音乐',
+      'platform.douyin': '抖音',
       'body.add': '添加素材',
-      'confirm.deleteProject': '删除项目「{name}」？项目里还有素材时不能删除。',
-      'confirm.deleteNode': '删除节点「{name}」？节点里还有素材时不能删除。',
+      'confirm.deleteProject': '删除项目「{name}」？',
+      'confirm.deleteTask': '删除任务「{name}」？',
     }
 
     const EN = {
       'tab.title': 'Video assets',
-      'tab.description': 'AI video production library: images, scripts, audio, video',
+      'tab.description': 'AI video production library: text, images, audio, video',
       'guide.title': 'AI video assets',
-      'guide.description': 'Collect images, scripts, audio and video of AI video production by project and node',
+      'guide.description': 'Collect text, images, audio and video of AI video production by project, masters and task',
       'panel.title': 'AI video assets',
       'panel.refresh': 'Refresh',
-      'panel.export': 'Export list',
+      'panel.export': 'Export project list',
       'project.label': 'Project',
       'project.new': '+ Project',
       'project.rename': 'Rename',
@@ -133,14 +158,14 @@ window.__ModuleLoader__.load({
       'project.confirm': 'OK',
       'project.cancel': 'Cancel',
       'project.nameRequired': 'Enter a project name',
-      'node.label': 'Node',
-      'node.new': '+ Node',
-      'node.rename': 'Rename',
-      'node.delete': 'Delete',
-      'node.namePlaceholder': 'Node name, e.g. this song shoot',
-      'node.nameRequired': 'Enter a node name',
-      'node.shared': 'Shared',
-      'node.sharedOption': 'Shared across the project',
+      'task.label': 'Task',
+      'task.new': '+ Task',
+      'task.rename': 'Rename',
+      'task.delete': 'Delete',
+      'task.namePlaceholder': 'Task name, e.g. this song shoot',
+      'task.nameRequired': 'Enter a task name',
+      'task.shared': 'Shared',
+      'task.sharedOption': 'Shared across the project',
       'kind.all': 'All',
       'kind.image': 'Image',
       'kind.text': 'Text',
@@ -150,13 +175,14 @@ window.__ModuleLoader__.load({
       'status.pending': 'Pending',
       'status.approved': 'Selected',
       'status.rejected': 'Dropped',
-      'search.placeholder': 'Search title / tags / note…',
+      'search.placeholder': 'Search title / tags / note / text…',
       'add.files': '+ Add assets',
       'add.script': '+ New text',
-      'add.dropHint': 'Drop text / image / audio / video here (files or from the chat); drag a card to the chat to reference it',
+      'add.dropHint': 'Drop text/image/audio/video (or from the chat); drag a card to the input to reference it',
       'add.importing': 'Importing dropped media…',
       'add.uploading': 'Adding {name}…',
-      'empty.title': 'No assets in this node yet',
+      'empty.title': 'No assets in this task yet',
+      'empty.titleShared': 'No masters yet',
       'empty.body': 'Click "Add assets" to upload text / image / audio / video, or "New text" to write lyrics, storyboard or prompts; assets generated by the AI are registered here too.',
       'empty.filtered': 'No assets match the filters',
       'empty.noProject': 'No project yet',
@@ -167,8 +193,9 @@ window.__ModuleLoader__.load({
       'detail.tagsLabel': 'Tags (comma separated)',
       'detail.noteLabel': 'Note',
       'detail.pathLabel': 'Original path',
+      'detail.storedPath': 'Library path',
       'detail.projectLabel': 'Project',
-      'detail.nodeLabel': 'Node',
+      'detail.nodeLabel': 'Task',
       'detail.save': 'Save',
       'detail.saving': 'Saving…',
       'detail.saved': 'Saved',
@@ -191,7 +218,7 @@ window.__ModuleLoader__.load({
       'notice.saved': 'Saved',
       'notice.deleted': 'Deleted',
       'notice.projectCreated': 'Project created',
-      'notice.nodeCreated': 'Node created',
+      'notice.nodeCreated': 'Task created',
       'detail.reference': 'Reference in chat',
       'detail.referenced': 'Referenced in chat',
       'error.noComposer': 'No composer is available here (open the chat view and retry)',
@@ -200,16 +227,38 @@ window.__ModuleLoader__.load({
       'ref.label': 'Asset reference',
       'ref.path': 'Path',
       'ref.project': 'Project',
-      'ref.node': 'Node',
+      'ref.task': 'Task',
       'count.assets': '{n} assets',
       'error.network': 'Cannot reach the asset library route',
       'error.upload': 'Upload failed',
       'error.drop': 'Dropped media failed to import: {msg}',
-      'error.dropType': 'Only images / audio / video can be dropped',
-      'error.dropUrl': 'No importable image / audio / video was recognised',
+      'error.dropType': 'Only text / image / audio / video can be dropped',
+      'error.dropUrl': 'No importable text / image / audio / video was recognised',
+      'error.dismiss': 'Dismiss',
+      'error.tooLongText': 'Text exceeds the 300,000 character limit',
+      'error.dropHint': 'If dropping from the chat fails, save locally and drop or pick the file instead',
+      'confirm.unsaved': 'Discard unsaved changes?',
+      'foot.target': 'Adding to: {project} / {bucket}',
+      'project.deleteBlocked': 'Project still has {n} assets; clear them before deleting',
+      'task.deleteBlocked': 'Task still has {n} assets; clear them before deleting',
+      'text.droppedTitle': 'Chat excerpt',
+      'notice.textDropped': 'Dropped text saved as a text asset',
+      'notice.linksSaved': 'Publish links saved',
+      'task.links': 'Links',
+      'links.title': 'Publish links · {name}',
+      'links.hint': 'One published link per platform; saved links appear under the task bar and open on click.',
+      'links.save': 'Save links',
+      'links.saving': 'Saving…',
+      'links.close': 'Close',
+      'links.failed': 'Save failed',
+      'platform.wechat_mp': 'WeChat Official Account',
+      'platform.wechat_channels': 'WeChat Channels',
+      'platform.xiaohongshu': 'Xiaohongshu',
+      'platform.qishui': 'Qishui Music',
+      'platform.douyin': 'Douyin',
       'body.add': 'Add assets',
       'confirm.deleteProject': 'Delete project "{name}"? A project with assets cannot be deleted.',
-      'confirm.deleteNode': 'Delete node "{name}"? A node with assets cannot be deleted.',
+      'confirm.deleteTask': 'Delete task "{name}"? A task with assets cannot be deleted.',
     }
 
     /* -------------------------------- helpers -------------------------------- */
@@ -244,12 +293,25 @@ window.__ModuleLoader__.load({
       'audio/x-m4a': '.m4a', 'audio/aac': '.aac', 'audio/flac': '.flac', 'audio/ogg': '.ogg', 'audio/opus': '.opus', 'audio/aiff': '.aiff',
       'video/mp4': '.mp4', 'video/quicktime': '.mov', 'video/x-m4v': '.m4v', 'video/webm': '.webm',
       'video/x-matroska': '.mkv', 'video/x-msvideo': '.avi', 'video/mpeg': '.mpg',
+      'text/plain': '.txt', 'text/markdown': '.md',
     }
     function hasPayload(event) {
       const types = event.dataTransfer && event.dataTransfer.types
       if (!types) return false
       const list = Array.from(types)
       return list.includes('Files') || list.includes('text/uri-list') || list.includes('text/html') || list.includes('text/plain')
+    }
+    function isEditableTarget(event) {
+      const target = event.target
+      if (!target || !target.tagName) return false
+      const tag = String(target.tagName).toUpperCase()
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable === true
+    }
+    function tasksOfLib(lib) { return lib && Array.isArray(lib.tasks) ? lib.tasks : [] }
+    function normalizeLinks(value) {
+      const out = {}
+      for (const key of PLATFORMS) out[key] = value && typeof value[key] === 'string' ? value[key] : ''
+      return out
     }
     /** Drags from the conversation may expose files, a URL list, an <img>/<audio>/<video> HTML fragment, or plain text. */
     function urlsFromTransfer(dt) {
@@ -285,7 +347,7 @@ window.__ModuleLoader__.load({
       const contentType = String(response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
       const blob = await response.blob()
       const mime = contentType || String(blob.type || '').toLowerCase()
-      if (!(mime.startsWith('image/') || mime.startsWith('audio/') || mime.startsWith('video/'))) throw new Error(notMediaMessage)
+      if (!(mime.startsWith('image/') || mime.startsWith('audio/') || mime.startsWith('video/') || mime.startsWith('text/'))) throw new Error(notMediaMessage)
       let name = ''
       try { const parsed = new URL(url, window.location.href); name = decodeURIComponent(parsed.pathname.split('/').pop() || '') } catch { name = '' }
       if (!name || !/\.[A-Za-z0-9]{1,8}$/.test(name)) name = (name || '拖入素材') + (MIME_EXT[mime] || '')
@@ -294,10 +356,10 @@ window.__ModuleLoader__.load({
     /** The reference block inserted into the chat composer, or dragged as text onto it. */
     function referenceText(asset, lib, t) {
       const project = lib ? lib.projects.find((p) => p.id === asset.projectId) : null
-      const node = asset.nodeId && lib ? lib.nodes.find((n) => n.id === asset.nodeId) : null
+      const task = asset.taskId && lib ? tasksOfLib(lib).find((n) => n.id === asset.taskId) : null
       const scope = [
         project ? t('ref.project') + '：' + project.name : '',
-        node ? t('ref.node') + '：' + node.name : (asset.nodeId === '' ? t('node.shared') : ''),
+        task ? t('ref.task') + '：' + task.name : (asset.taskId === '' ? t('task.shared') : ''),
       ].filter(Boolean).join(' ｜ ')
       const head = '【' + t('ref.label') + ' · ' + t('kind.' + asset.kind) + '】' + (asset.title || asset.filename || '')
       if (asset.kind === 'text') return [head, scope, '', String(asset.text || '')].join('\n')
@@ -326,13 +388,17 @@ window.__ModuleLoader__.load({
       '.dsh-video-assets-barLabel{flex:none;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
       '.dsh-video-assets-select{min-width:0;max-width:170px;height:26px;border-radius:var(--dsw-radius-sm,8px);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);',
       '  background:var(--dsw-alias-bg-layer-1,#1f1f22);color:inherit;font:inherit;font-size:12px;padding:0 6px;outline:0}',
-      '.dsh-video-assets-nodes{flex:none;display:flex;align-items:center;gap:4px;padding:4px 12px;flex-wrap:wrap}',
+      '.dsh-video-assets-tasks{flex:none;display:flex;align-items:center;gap:4px;padding:4px 12px;flex-wrap:wrap}',
       '.dsh-video-assets-nodeChip{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;',
       '  border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);font-size:12px;color:var(--dsw-alias-label-secondary,#b9b9c0);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.dsh-video-assets-nodeChip:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
       '.dsh-video-assets-nodeChip[data-active="true"]{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-label-primary,#e8e8ea);background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
       '.dsh-video-assets-nodeAdd{border-style:dashed;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
-      '.dsh-video-assets-mini{all:unset;cursor:pointer;flex:none;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2);padding:0 3px}',
+      '.dsh-video-assets-mini{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;height:20px;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2);padding:0 5px}',
+      '.dsh-video-assets-mini[disabled]{opacity:.4;cursor:default}',
+      '.dsh-video-assets-linksRow{flex:none;display:flex;align-items:center;gap:4px;padding:2px 12px 6px;flex-wrap:wrap}',
+      '.dsh-video-assets-linkChip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;text-decoration:none;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-video-assets-linkChip:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
       '.dsh-video-assets-mini:hover{color:var(--dsw-alias-label-primary,#e8e8ea)}',
       '.dsh-video-assets-formRow{flex:none;display:flex;align-items:center;gap:4px;padding:2px 12px 6px}',
       '.dsh-video-assets-input{box-sizing:border-box;flex:1;min-width:0;height:26px;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);border-radius:var(--dsw-radius-sm,8px);',
@@ -354,9 +420,9 @@ window.__ModuleLoader__.load({
       '.dsh-video-assets-card{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-width:0;padding:0 0 6px;',
       '  border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-layer-1,#1f1f22);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);overflow:hidden}',
       '.dsh-video-assets-card:hover{border-color:var(--dsw-alias-border-l1,#ffffff33)}',
-      '.dsh-video-assets-thumb{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;',
+      '.dsh-video-assets-thumb{position:relative;width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;',
       '  background:var(--dsw-alias-bg-layer-2,#26262a);overflow:hidden}',
-      '.dsh-video-assets-thumbImg,.dsh-video-assets-thumbVideo{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}',
+      '.dsh-video-assets-thumbImg,.dsh-video-assets-thumbVideo{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}',
       '.dsh-video-assets-glyph{font-size:26px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
       '.dsh-video-assets-scriptSnippet{padding:8px;font-size:10.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:pre-wrap;word-break:break-word;',
       '  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;width:100%}',
@@ -370,9 +436,11 @@ window.__ModuleLoader__.load({
       '.dsh-video-assets-cardMeta{padding:0 7px;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}',
       '.dsh-video-assets-empty{padding:30px 12px;text-align:center;color:var(--dsw-alias-label-tertiary,#9a9aa2);font-size:12px;line-height:1.7}',
       '.dsh-video-assets-emptyTitle{display:block;font-size:13px;color:var(--dsw-alias-label-secondary,#b9b9c0);margin-bottom:6px}',
-      '.dsh-video-assets-err{flex:none;margin:4px 12px;padding:6px 8px;border-radius:var(--dsw-radius-sm,8px);border:0.5px solid var(--dsw-alias-state-error-primary,#f56c6c);color:var(--dsw-alias-state-error-primary,#f56c6c);font-size:11.5px;word-break:break-word}',
+      '.dsh-video-assets-err{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin:4px 12px;padding:6px 8px;border-radius:var(--dsw-radius-sm,8px);border:0.5px solid var(--dsw-alias-state-error-primary,#f56c6c);color:var(--dsw-alias-state-error-primary,#f56c6c);font-size:11.5px;word-break:break-word}',
+      '.dsh-video-assets-err>span{flex:1;min-width:0}',
+      '.dsh-video-assets-errX{all:unset;cursor:pointer;flex:none;font-size:11px;color:inherit;text-decoration:underline;white-space:nowrap}',
       '.dsh-video-assets-notice{flex:none;margin:0 12px 4px;font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
-      '.dsh-video-assets-foot{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px 10px;border-top:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);flex-wrap:wrap}',
+      '.dsh-video-assets-foot{flex:none;display:flex;align-items:center;gap:6px;padding:8px 48px 10px 12px;border-top:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);flex-wrap:wrap}',
       '.dsh-video-assets-footHint{flex:1 1 100%;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);word-break:break-word}',
       '.dsh-video-assets-drop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;',
       '  background:var(--dsw-alias-bg-layer-1,#1f1f22);opacity:.94;color:var(--dsw-alias-label-primary,#e8e8ea);font-size:13px;border:1px dashed var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);border-radius:var(--dsw-radius-md,12px);pointer-events:none}',
@@ -418,6 +486,13 @@ window.__ModuleLoader__.load({
       const [text, setText] = useState(editor.text || '')
       const [saving, setSaving] = useState(false)
       const [error, setError] = useState('')
+      const dirty = title !== String(editor.title || '') || text !== String(editor.text || '')
+      const requestClose = () => { if (dirty && !window.confirm(t('confirm.unsaved'))) return; props.onClose() }
+      useEffect(() => {
+        const onKey = (event) => { if (event.key === 'Escape') { event.preventDefault(); requestClose() } }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+      })
       const save = async () => {
         if (saving) return
         if (text.trim() === '') { setError(t('script.textPlaceholder')); return }
@@ -430,19 +505,61 @@ window.__ModuleLoader__.load({
           setSaving(false)
         }
       }
-      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) props.onClose() } }, [
-        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-label': editor.mode === 'create' ? t('script.newTitle') : t('script.editTitle') }, [
+      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) requestClose() } }, [
+        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': editor.mode === 'create' ? t('script.newTitle') : t('script.editTitle') }, [
           h('div', { key: 'head', className: ROOT + '-modalHead' }, [
             h('span', { key: 'title', className: ROOT + '-modalTitle' }, editor.mode === 'create' ? t('script.newTitle') : t('script.editTitle')),
-            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('script.cancel')),
+            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: requestClose }, t('script.cancel')),
           ]),
           h('input', { key: 'title', className: ROOT + '-input', autoFocus: true, placeholder: t('script.titlePlaceholder'), value: title, onChange: (e) => setTitle(e.target.value) }),
           h('textarea', { key: 'text', className: ROOT + '-textarea', rows: 12, placeholder: t('script.textPlaceholder'), value: text, onChange: (e) => setText(e.target.value), style: { minHeight: '220px', fontFamily: 'ui-monospace,SFMono-Regular,Menlo,monospace' } }),
           error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert', style: { margin: 0 } }, error) : null,
           h('div', { key: 'acts', className: ROOT + '-modalActions' }, [
             h('span', { key: 'spacer', style: { flex: 1 } }),
-            h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('script.cancel')),
+            h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: requestClose }, t('script.cancel')),
             h('button', { key: 'save', type: 'button', className: ROOT + '-primary', disabled: saving, onClick: save }, saving ? t('script.saving') : t('script.save')),
+          ]),
+        ]),
+      ])
+    }
+
+    function LinksModal(props) {
+      const t = props.t
+      const task = props.task
+      const initial = normalizeLinks(task.publishLinks)
+      const [links, setLinks] = useState(initial)
+      const [saving, setSaving] = useState(false)
+      const [error, setError] = useState('')
+      const dirty = PLATFORMS.some((k) => String(links[k] || '') !== String(initial[k] || ''))
+      const requestClose = () => { if (dirty && !window.confirm(t('confirm.unsaved'))) return; props.onClose() }
+      useEffect(() => {
+        const onKey = (event) => { if (event.key === 'Escape') { event.preventDefault(); requestClose() } }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+      })
+      const save = async () => {
+        if (saving) return
+        setSaving(true); setError('')
+        try { await props.onSave(normalizeLinks(links)) }
+        catch (e) { setError(String((e && e.message) || e)) }
+        finally { setSaving(false) }
+      }
+      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) requestClose() } }, [
+        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': fill(t, 'links.title', { name: task.name }) }, [
+          h('div', { key: 'head', className: ROOT + '-modalHead' }, [
+            h('span', { key: 'title', className: ROOT + '-modalTitle' }, fill(t, 'links.title', { name: task.name })),
+            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: requestClose }, t('links.close')),
+          ]),
+          h('div', { key: 'hint', className: ROOT + '-saved' }, t('links.hint')),
+          ...PLATFORMS.map((platform) => h('label', { key: platform, className: ROOT + '-field' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, t('platform.' + platform)),
+            h('input', { key: 'i', className: ROOT + '-input', type: 'url', placeholder: 'https://…', value: links[platform], onChange: (e) => setLinks({ ...links, [platform]: e.target.value }) }),
+          ])),
+          error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert', style: { margin: 0 } }, t('links.failed') + '：' + error) : null,
+          h('div', { key: 'acts', className: ROOT + '-modalActions' }, [
+            h('span', { key: 'spacer', style: { flex: 1 } }),
+            h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: requestClose }, t('links.close')),
+            h('button', { key: 'save', type: 'button', className: ROOT + '-primary', disabled: saving, onClick: save }, saving ? t('links.saving') : t('links.save')),
           ]),
         ]),
       ])
@@ -456,14 +573,22 @@ window.__ModuleLoader__.load({
       const [tags, setTags] = useState((asset.tags || []).join('，'))
       const [note, setNote] = useState(asset.note || '')
       const [projectId, setProjectId] = useState(asset.projectId)
-      const [nodeId, setNodeId] = useState(asset.nodeId)
+      const [taskId, setTaskId] = useState(asset.taskId)
       const [saving, setSaving] = useState(false)
       const [saved, setSaved] = useState(false)
       const [confirmDel, setConfirmDel] = useState(false)
       const [copied, setCopied] = useState(false)
       const [error, setError] = useState('')
       const [referenced, setReferenced] = useState(false)
-      const nodeOptions = props.nodes.filter((n) => n.projectId === projectId)
+      const initial = useRef({ title: asset.title || '', status: asset.status || 'pending', tags: (asset.tags || []).join('，'), note: asset.note || '', projectId: asset.projectId, taskId: asset.taskId }).current
+      const dirty = title !== initial.title || status !== initial.status || tags !== initial.tags || note !== initial.note || projectId !== initial.projectId || taskId !== initial.taskId
+      const requestClose = () => { if (dirty && !window.confirm(t('confirm.unsaved'))) return; props.onClose() }
+      useEffect(() => {
+        const onKey = (event) => { if (event.key === 'Escape') { event.preventDefault(); requestClose() } }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+      })
+      const taskOptions = props.tasks.filter((n) => n.projectId === projectId)
       const reference = () => {
         const result = props.onReference ? props.onReference(asset) : { ok: false, message: t('error.noComposer') }
         if (result && result.ok) {
@@ -475,15 +600,15 @@ window.__ModuleLoader__.load({
       }
       const changeProject = (nextId) => {
         setProjectId(nextId)
-        const first = props.nodes.find((n) => n.projectId === nextId)
-        setNodeId(first ? first.id : '')
+        const first = props.tasks.find((n) => n.projectId === nextId)
+        setTaskId(first ? first.id : '')
         setSaved(false)
       }
       const save = async () => {
         if (saving) return
         setSaving(true); setError(''); setSaved(false)
         try {
-          await props.onPatch(asset.id, { title, status, tags, note, projectId, nodeId })
+          await props.onPatch(asset.id, { title, status, tags, note, projectId, taskId })
           setSaved(true)
         } catch (e) {
           setError(String((e && e.message) || e))
@@ -529,12 +654,12 @@ window.__ModuleLoader__.load({
       if (asset.duration) meta.push(fmtDuration(asset.duration))
       if (asset.size) meta.push(fmtSize(asset.size))
       if (asset.kind === 'text') meta.push(fill(t, 'card.words', { n: String(asset.text || '').length }))
-      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) props.onClose() } }, [
-        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-label': t('detail.title') }, [
+      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) requestClose() } }, [
+        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('detail.title') }, [
           h('div', { key: 'head', className: ROOT + '-modalHead' }, [
             h('span', { key: 'title', className: ROOT + '-modalTitle' }, asset.title || asset.filename || t('detail.title')),
             h('span', { key: 'meta', className: ROOT + '-saved' }, meta.join(' · ')),
-            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('detail.close')),
+            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: requestClose }, t('detail.close')),
           ]),
           h('div', { key: 'preview', className: ROOT + '-preview' }, preview()),
           asset.kind === 'text' ? h('div', { key: 'editScript', className: ROOT + '-modalActions' }, [
@@ -567,13 +692,13 @@ window.__ModuleLoader__.load({
             ]),
             h('label', { key: 'n', className: ROOT + '-field' }, [
               h('span', { key: 'l', className: ROOT + '-label' }, t('detail.nodeLabel')),
-              h('select', { key: 's', className: ROOT + '-select', value: nodeId, onChange: (e) => { setNodeId(e.target.value); setSaved(false) } },
-                [h('option', { key: 'shared', value: '' }, t('node.sharedOption'))].concat(nodeOptions.map((n) => h('option', { key: n.id, value: n.id }, n.name)))),
+              h('select', { key: 's', className: ROOT + '-select', value: taskId, onChange: (e) => { setTaskId(e.target.value); setSaved(false) } },
+                [h('option', { key: 'shared', value: '' }, t('task.sharedOption'))].concat(taskOptions.map((n) => h('option', { key: n.id, value: n.id }, n.name)))),
             ]),
           ]),
-          asset.originalPath ? h('div', { key: 'path', className: ROOT + '-pathRow' }, [
-            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.pathLabel')),
-            h('code', { key: 'c', className: ROOT + '-pathText' }, asset.originalPath),
+          (asset.originalPath || asset.storedPath) ? h('div', { key: 'path', className: ROOT + '-pathRow' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, asset.originalPath ? t('detail.pathLabel') : t('detail.storedPath')),
+            h('code', { key: 'c', className: ROOT + '-pathText' }, asset.originalPath || asset.storedPath),
             h('button', { key: 'b', type: 'button', className: ROOT + '-ghost', onClick: copyPath }, copied ? t('detail.copied') : t('detail.copyPath')),
           ]) : null,
           error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert', style: { margin: 0 } }, error) : null,
@@ -613,18 +738,20 @@ window.__ModuleLoader__.load({
       const [error, setError] = useState('')
       const [notice, setNotice] = useState('')
       const [projectId, setProjectId] = useState('')
-      const [nodeId, setNodeId] = useState(null)
+      const [taskId, setTaskId] = useState(null)
       const [kindFilter, setKindFilter] = useState('all')
       const [statusFilter, setStatusFilter] = useState('all')
       const [search, setSearch] = useState('')
       const [detailId, setDetailId] = useState('')
       const [scriptEditor, setScriptEditor] = useState(null)
       const [projectForm, setProjectForm] = useState(null)
-      const [nodeForm, setNodeForm] = useState(null)
+      const [taskForm, setTaskForm] = useState(null)
+      const [linksEditor, setLinksEditor] = useState(null)
       const [busy, setBusy] = useState('')
       const [dragOver, setDragOver] = useState(false)
       const fileInput = useRef(null)
       const live = useRef(true)
+      const loadFailed = useRef(false)
       const noticeTimer = useRef(null)
       const dragDepth = useRef(0)
       const dragAssetId = useRef('')
@@ -644,9 +771,9 @@ window.__ModuleLoader__.load({
           if (!response.ok || payload.ok !== true) throw new Error(payload.message || ('HTTP ' + response.status))
           if (!live.current) return
           setLib(payload.library)
-          if (!silent) setError('')
+          if (loadFailed.current) { loadFailed.current = false; setError('') }
         } catch (e) {
-          if (live.current && !silent) setError(tRef.current('error.network') + '：' + String((e && e.message) || e))
+          if (live.current && !silent) { loadFailed.current = true; setError(tRef.current('error.network') + '：' + String((e && e.message) || e)) }
         } finally {
           if (live.current) setLoading(false)
         }
@@ -680,15 +807,15 @@ window.__ModuleLoader__.load({
       }, [lib])
       useEffect(() => {
         if (!lib || !projectId) return
-        const nodes = lib.nodes.filter((n) => n.projectId === projectId)
-        setNodeId((current) => {
+        const tasks = tasksOfLib(lib).filter((n) => n.projectId === projectId)
+        setTaskId((current) => {
           if (current === '') return ''
-          if (current && nodes.some((n) => n.id === current)) return current
-          if (nodes.length === 0) return ''
-          let best = nodes[0]
+          if (current && tasks.some((n) => n.id === current)) return current
+          if (tasks.length === 0) return ''
+          let best = tasks[0]
           let bestAt = ''
-          for (const n of nodes) {
-            const latest = lib.assets.reduce((at, a) => (a.projectId === projectId && a.nodeId === n.id && String(a.updatedAt || '') > at) ? String(a.updatedAt || '') : at, '')
+          for (const n of tasks) {
+            const latest = lib.assets.reduce((at, a) => (a.projectId === projectId && a.taskId === n.id && String(a.updatedAt || '') > at) ? String(a.updatedAt || '') : at, '')
             if (latest > bestAt) { bestAt = latest; best = n }
           }
           return best.id
@@ -709,14 +836,14 @@ window.__ModuleLoader__.load({
 
       const projects = lib ? lib.projects : []
       const project = projects.find((p) => p.id === projectId) || projects[0] || null
-      const projectNodes = lib ? lib.nodes.filter((n) => n.projectId === (project ? project.id : '')) : []
-      const sharedSelected = nodeId === ''
-      const node = sharedSelected ? null : (projectNodes.find((n) => n.id === nodeId) || projectNodes[0] || null)
-      const bucketId = sharedSelected ? '' : (node ? node.id : '')
+      const projectTasks = lib ? tasksOfLib(lib).filter((n) => n.projectId === (project ? project.id : '')) : []
+      const sharedSelected = taskId === ''
+      const task = sharedSelected ? null : (projectTasks.find((n) => n.id === taskId) || projectTasks[0] || null)
+      const bucketId = sharedSelected ? '' : (task ? task.id : '')
 
       const scopeAssets = useMemo(() => {
         if (!lib || !project) return []
-        return lib.assets.filter((a) => a.projectId === project.id && a.nodeId === bucketId)
+        return lib.assets.filter((a) => a.projectId === project.id && a.taskId === bucketId)
       }, [lib, project, bucketId])
       const counts = useMemo(() => {
         const c = { all: scopeAssets.length, text: 0, image: 0, audio: 0, video: 0 }
@@ -743,9 +870,9 @@ window.__ModuleLoader__.load({
         const currentLib = lib
         const proj = currentLib ? currentLib.projects.find((p) => p.id === projectId) || currentLib.projects[0] : null
         if (!proj) { setError(tRef.current('empty.noProject')); return }
-        const sharedBucket = nodeId === ''
-        const targetNodes = currentLib.nodes.filter((n) => n.projectId === proj.id)
-        const targetNode = sharedBucket ? null : (targetNodes.find((n) => n.id === nodeId) || targetNodes[0])
+        const sharedBucket = taskId === ''
+        const targetTasks = currentLib.tasks.filter((n) => n.projectId === proj.id)
+        const targetNode = sharedBucket ? null : (targetTasks.find((n) => n.id === taskId) || targetTasks[0])
         if (!sharedBucket && !targetNode) return
         const targetNodeValue = sharedBucket ? '' : targetNode.id
         for (const file of list) {
@@ -756,9 +883,9 @@ window.__ModuleLoader__.load({
             const isTextFile = /\.(txt|md|markdown|srt)$/.test(lower) || file.type === 'text/plain' || file.type === 'text/markdown'
             if (isTextFile) {
               const text = await file.text()
-              await act({ action: 'text.create', projectId: proj.id, nodeId: targetNodeValue, title: name.replace(/\.[^.]+$/, ''), text: text })
+              await act({ action: 'text.create', projectId: proj.id, taskId: targetNodeValue, title: name.replace(/\.[^.]+$/, ''), text: text })
             } else {
-              const q = new URLSearchParams({ projectId: proj.id, nodeId: sharedBucket ? '__shared__' : targetNode.id, filename: name })
+              const q = new URLSearchParams({ projectId: proj.id, taskId: sharedBucket ? '__shared__' : targetNode.id, filename: name })
               const response = await fetch(API + '/upload?' + q.toString(), {
                 method: 'POST',
                 headers: { 'content-type': file.type || 'application/octet-stream' },
@@ -776,7 +903,7 @@ window.__ModuleLoader__.load({
             if (live.current) setBusy('')
           }
         }
-      }, [lib, projectId, nodeId, act, flash])
+      }, [lib, projectId, taskId, act, flash])
 
       const importFromUrls = useCallback(async (urls) => {
         if (!Array.isArray(urls) || urls.length === 0) {
@@ -797,6 +924,30 @@ window.__ModuleLoader__.load({
         }
       }, [uploadFiles])
 
+      const importDroppedText = useCallback(async (rawText) => {
+        const text = String(rawText || '').replace(/\r\n/g, '\n').trim()
+        if (text === '') return
+        const proj = lib ? (lib.projects.find((p) => p.id === projectId) || lib.projects[0]) : null
+        if (!proj) { setError(tRef.current('empty.noProject')); return }
+        const sharedBucket = taskId === ''
+        const targetTasks = tasksOfLib(lib).filter((n) => n.projectId === proj.id)
+        const target = sharedBucket ? null : (targetTasks.find((n) => n.id === taskId) || targetTasks[0])
+        const targetTaskValue = sharedBucket ? '' : (target ? target.id : '')
+        const firstLine = text.split('\n')[0].trim()
+        const title = firstLine.slice(0, 30) || tRef.current('text.droppedTitle')
+        setBusy(tRef.current('add.importing'))
+        try {
+          if (text.length > 300000) throw new Error(tRef.current('error.tooLongText'))
+          await act({ action: 'text.create', projectId: proj.id, taskId: targetTaskValue, title: title, text: text })
+          flash(tRef.current('notice.textDropped'))
+          setError('')
+        } catch (e) {
+          setError(fill(tRef.current, 'error.drop', { msg: String((e && e.message) || e) }))
+        } finally {
+          if (live.current) setBusy('')
+        }
+      }, [lib, projectId, taskId, act, flash])
+
       const submitProjectForm = async () => {
         if (!projectForm) return
         const name = projectForm.name.trim()
@@ -805,7 +956,7 @@ window.__ModuleLoader__.load({
           if (projectForm.mode === 'create') {
             const payload = await act({ action: 'project.create', name: name })
             const created = payload.result && payload.result.project
-            if (created) { setNodeId(null); setProjectId(created.id) }
+            if (created) { setTaskId(null); setProjectId(created.id) }
             flash(tRef.current('notice.projectCreated'))
           } else {
             await act({ action: 'project.rename', id: projectForm.id, name: name })
@@ -818,26 +969,26 @@ window.__ModuleLoader__.load({
         if (!window.confirm(fill(tRef.current, 'confirm.deleteProject', { name: target.name }))) return
         try { await act({ action: 'project.delete', id: target.id }); flash(tRef.current('notice.deleted')); setError('') } catch (e) { setError(String((e && e.message) || e)) }
       }
-      const submitNodeForm = async () => {
-        if (!nodeForm || !project) return
-        const name = nodeForm.name.trim()
-        if (name === '') { setError(tRef.current('node.nameRequired')); return }
+      const submitTaskForm = async () => {
+        if (!taskForm || !project) return
+        const name = taskForm.name.trim()
+        if (name === '') { setError(tRef.current('task.nameRequired')); return }
         try {
-          if (nodeForm.mode === 'create') {
-            const payload = await act({ action: 'node.create', projectId: project.id, name: name })
-            const created = payload.result && payload.result.node
-            if (created) setNodeId(created.id)
+          if (taskForm.mode === 'create') {
+            const payload = await act({ action: 'task.create', projectId: project.id, name: name })
+            const created = payload.result && payload.result.task
+            if (created) setTaskId(created.id)
             flash(tRef.current('notice.nodeCreated'))
           } else {
-            await act({ action: 'node.rename', id: nodeForm.id, name: name })
+            await act({ action: 'task.rename', id: taskForm.id, name: name })
             flash(tRef.current('notice.saved'))
           }
-          setNodeForm(null); setError('')
+          setTaskForm(null); setError('')
         } catch (e) { setError(String((e && e.message) || e)) }
       }
-      const deleteNode = async (target) => {
-        if (!window.confirm(fill(tRef.current, 'confirm.deleteNode', { name: target.name }))) return
-        try { await act({ action: 'node.delete', id: target.id }); flash(tRef.current('notice.deleted')); setError('') } catch (e) { setError(String((e && e.message) || e)) }
+      const deleteTask = async (target) => {
+        if (!window.confirm(fill(tRef.current, 'confirm.deleteTask', { name: target.name }))) return
+        try { await act({ action: 'task.delete', id: target.id }); flash(tRef.current('notice.deleted')); setError('') } catch (e) { setError(String((e && e.message) || e)) }
       }
       const patchAsset = useCallback(async (id, patch) => {
         await act({ action: 'asset.update', id: id, patch: patch })
@@ -870,11 +1021,15 @@ window.__ModuleLoader__.load({
         out.push('')
         out.push('导出时间：' + new Date().toLocaleString())
         out.push('')
-        const buckets = [{ id: '', name: tRef.current('node.shared') }].concat(projectNodes.map((n) => ({ id: n.id, name: n.name })))
+        const buckets = [{ id: '', name: tRef.current('task.shared'), publishLinks: null }].concat(projectTasks.map((n) => ({ id: n.id, name: n.name, publishLinks: n.publishLinks })))
         for (const n of buckets) {
-          const list = lib.assets.filter((a) => a.projectId === project.id && a.nodeId === n.id)
-          out.push('## ' + (n.id === '' ? '' : '节点：') + n.name)
+          const list = lib.assets.filter((a) => a.projectId === project.id && a.taskId === n.id)
+          out.push('## ' + (n.id === '' ? '' : '任务：') + n.name)
           out.push('')
+          if (n.id !== '') {
+            const links = PLATFORMS.map((k) => ({ label: tRef.current('platform.' + k), url: String((n.publishLinks || {})[k] || '').trim() })).filter((x) => x.url !== '')
+            if (links.length > 0) { out.push('发布链接：'); for (const l of links) out.push('- ' + l.label + '：' + l.url); out.push('') }
+          }
           if (list.length === 0) { out.push('（无素材）'); out.push(''); continue }
           for (const kind of KINDS) {
             const group = list.filter((a) => a.kind === kind)
@@ -916,6 +1071,7 @@ window.__ModuleLoader__.load({
 
       /* -------------------------------- render -------------------------------- */
 
+      const projectAssetCount = lib && project ? lib.assets.filter((a) => a.projectId === project.id).length : 0
       const header = h('div', { key: 'head', className: ROOT + '-head' }, [
         h('span', { key: 'title', className: ROOT + '-title' }, t('panel.title')),
         h('span', { key: 'count', className: ROOT + '-count' }, fill(t, 'count.assets', { n: scopeAssets.length })),
@@ -925,11 +1081,11 @@ window.__ModuleLoader__.load({
 
       const projectBar = h('div', { key: 'projbar', className: ROOT + '-bar' }, [
         h('span', { key: 'l', className: ROOT + '-barLabel' }, t('project.label')),
-        h('select', { key: 's', className: ROOT + '-select', value: project ? project.id : '', onChange: (e) => { setNodeId(null); setProjectId(e.target.value) }, disabled: projects.length === 0 },
+        h('select', { key: 's', className: ROOT + '-select', value: project ? project.id : '', onChange: (e) => { setTaskId(null); setProjectId(e.target.value) }, disabled: projects.length === 0 },
           projects.length === 0 ? [h('option', { key: 'none', value: '' }, t('empty.noProject'))] : projects.map((p) => h('option', { key: p.id, value: p.id }, p.name))),
         h('button', { key: 'new', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm({ mode: 'create', id: '', name: '' }) }, t('project.new')),
         project ? h('button', { key: 'rename', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm({ mode: 'rename', id: project.id, name: project.name }) }, t('project.rename')) : null,
-        project ? h('button', { key: 'del', type: 'button', className: ROOT + '-ghost', onClick: () => { void deleteProject(project) } }, t('project.delete')) : null,
+        project ? h('button', { key: 'del', type: 'button', className: ROOT + '-ghost', disabled: projectAssetCount > 0, title: projectAssetCount > 0 ? fill(t, 'project.deleteBlocked', { n: projectAssetCount }) : t('project.delete'), onClick: () => { void deleteProject(project) } }, t('project.delete')) : null,
       ])
 
       const projectFormRow = projectForm ? h('div', { key: 'pform', className: ROOT + '-formRow' }, [
@@ -940,24 +1096,37 @@ window.__ModuleLoader__.load({
         h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm(null) }, t('project.cancel')),
       ]) : null
 
-      const nodeBar = h('div', { key: 'nodes', className: ROOT + '-nodes' }, [
-        h('span', { key: 'l', className: ROOT + '-barLabel' }, t('node.label')),
-        h('button', { key: 'shared', type: 'button', className: ROOT + '-nodeChip', 'data-active': sharedSelected ? 'true' : 'false', title: t('node.sharedOption'), onClick: () => setNodeId('') }, t('node.shared')),
-      ].concat(projectNodes.map((n) => h('button', {
+      const taskBar = h('div', { key: 'tasks', className: ROOT + '-tasks' }, [
+        h('span', { key: 'l', className: ROOT + '-barLabel' }, t('task.label')),
+        h('button', { key: 'shared', type: 'button', className: ROOT + '-nodeChip', 'data-active': sharedSelected ? 'true' : 'false', title: t('task.sharedOption'), onClick: () => setTaskId('') }, t('task.shared')),
+      ].concat(projectTasks.map((n) => h('button', {
         key: 'n_' + n.id, type: 'button', className: ROOT + '-nodeChip', 'data-active': !sharedSelected && bucketId === n.id ? 'true' : 'false',
-        title: n.name, onClick: () => setNodeId(n.id),
+        title: n.name, onClick: () => setTaskId(n.id),
       }, n.name))).concat([
-        h('button', { key: 'add', type: 'button', className: ROOT + '-nodeChip ' + ROOT + '-nodeAdd', disabled: !project, onClick: () => setNodeForm({ mode: 'create', id: '', name: '' }) }, t('node.new')),
-        !sharedSelected && node ? h('button', { key: 'rn', type: 'button', className: ROOT + '-mini', onClick: () => setNodeForm({ mode: 'rename', id: node.id, name: node.name }) }, t('node.rename')) : null,
-        !sharedSelected && node ? h('button', { key: 'dn', type: 'button', className: ROOT + '-mini', onClick: () => { void deleteNode(node) } }, t('node.delete')) : null,
+        h('button', { key: 'add', type: 'button', className: ROOT + '-nodeChip ' + ROOT + '-nodeAdd', disabled: !project, onClick: () => setTaskForm({ mode: 'create', id: '', name: '' }) }, t('task.new')),
+        !sharedSelected && task ? h('button', { key: 'links', type: 'button', className: ROOT + '-mini', onClick: () => setLinksEditor(task) }, t('task.links')) : null,
+        !sharedSelected && task ? h('button', { key: 'rn', type: 'button', className: ROOT + '-mini', onClick: () => setTaskForm({ mode: 'rename', id: task.id, name: task.name }) }, t('task.rename')) : null,
+        !sharedSelected && task ? h('button', { key: 'dn', type: 'button', className: ROOT + '-mini', disabled: scopeAssets.length > 0, title: scopeAssets.length > 0 ? fill(t, 'task.deleteBlocked', { n: scopeAssets.length }) : t('task.delete'), onClick: () => { void deleteTask(task) } }, t('task.delete')) : null,
       ]))
 
-      const nodeFormRow = nodeForm ? h('div', { key: 'nform', className: ROOT + '-formRow' }, [
-        h('input', { key: 'i', className: ROOT + '-input', autoFocus: true, value: nodeForm.name, placeholder: t('node.namePlaceholder'),
-          onChange: (e) => setNodeForm({ ...nodeForm, name: e.target.value }),
-          onKeyDown: (e) => { if (e.key === 'Enter') void submitNodeForm(); if (e.key === 'Escape') setNodeForm(null) } }),
-        h('button', { key: 'ok', type: 'button', className: ROOT + '-primary', onClick: () => { void submitNodeForm() } }, t('project.confirm')),
-        h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: () => setNodeForm(null) }, t('project.cancel')),
+      const taskFormRow = taskForm ? h('div', { key: 'nform', className: ROOT + '-formRow' }, [
+        h('input', { key: 'i', className: ROOT + '-input', autoFocus: true, value: taskForm.name, placeholder: t('task.namePlaceholder'),
+          onChange: (e) => setTaskForm({ ...taskForm, name: e.target.value }),
+          onKeyDown: (e) => { if (e.key === 'Enter') void submitTaskForm(); if (e.key === 'Escape') setTaskForm(null) } }),
+        h('button', { key: 'ok', type: 'button', className: ROOT + '-primary', onClick: () => { void submitTaskForm() } }, t('project.confirm')),
+        h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: () => setTaskForm(null) }, t('project.cancel')),
+      ]) : null
+
+      const taskLinks = !sharedSelected && task && task.publishLinks ? PLATFORMS.filter((k) => String(task.publishLinks[k] || '').trim() !== '') : []
+      const linksRow = taskLinks.length > 0 ? h('div', { key: 'tasklinks', className: ROOT + '-linksRow' }, [
+        h('span', { key: 'l', className: ROOT + '-barLabel' }, t('task.links')),
+        ...taskLinks.map((k) => {
+          const url = String(task.publishLinks[k]).trim()
+          const label = t('platform.' + k)
+          return /^https?:\/\//i.test(url)
+            ? h('a', { key: k, className: ROOT + '-linkChip', href: url, target: '_blank', rel: 'noreferrer', title: url }, label)
+            : h('span', { key: k, className: ROOT + '-linkChip', title: url }, label)
+        }),
       ]) : null
 
       const tabs = h('div', { key: 'tabs', className: ROOT + '-tabs' }, ['all'].concat(KINDS).map((kind) => h('button', {
@@ -976,7 +1145,7 @@ window.__ModuleLoader__.load({
         body = h('div', { key: 'loading', className: ROOT + '-empty' }, '…')
       } else if (visible.length === 0) {
         body = h('div', { key: 'empty', className: ROOT + '-empty' }, [
-          h('span', { key: 't', className: ROOT + '-emptyTitle' }, scopeAssets.length === 0 ? t('empty.title') : t('empty.filtered')),
+          h('span', { key: 't', className: ROOT + '-emptyTitle' }, scopeAssets.length === 0 ? (sharedSelected ? t('empty.titleShared') : t('empty.title')) : t('empty.filtered')),
           scopeAssets.length === 0 ? h('span', { key: 'b' }, t('empty.body')) : null,
         ])
       } else {
@@ -997,7 +1166,7 @@ window.__ModuleLoader__.load({
           h('div', { key: 'badges', className: ROOT + '-cardBadges' }, [
             h('span', { key: 'k', className: ROOT + '-badge', 'data-kind': asset.kind }, t('kind.' + asset.kind)),
             h('span', { key: 's', className: ROOT + '-badge', 'data-status': asset.status }, t('status.' + asset.status)),
-            asset.nodeId === '' ? h('span', { key: 'shared', className: ROOT + '-badge' }, t('node.shared')) : null,
+            asset.taskId === '' ? h('span', { key: 'shared', className: ROOT + '-badge' }, t('task.shared')) : null,
           ]),
           h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
         ])))
@@ -1008,15 +1177,16 @@ window.__ModuleLoader__.load({
           onChange: (e) => { const picked = e.target.files ? Array.from(e.target.files) : []; e.target.value = ''; if (picked.length > 0) void uploadFiles(picked) } }),
         h('button', { key: 'add', type: 'button', className: ROOT + '-primary', disabled: !!busy || !project, onClick: () => { if (fileInput.current) fileInput.current.click() } }, t('add.files')),
         h('button', { key: 'text', type: 'button', className: ROOT + '-ghost', disabled: !!busy || !project, onClick: () => setScriptEditor({ mode: 'create', title: '', text: '' }) }, t('add.script')),
-        h('span', { key: 'hint', className: ROOT + '-footHint' }, busy !== '' ? busy : t('add.dropHint')),
+        h('span', { key: 'hint', className: ROOT + '-footHint' }, busy !== '' ? busy : fill(t, 'foot.target', { project: project ? project.name : '—', bucket: sharedSelected ? t('task.shared') : (task ? task.name : '—') }) + ' · ' + t('add.dropHint')),
       ])
 
       return h('div', {
         className: ROOT,
-        onDragEnter: (e) => { if (dragAssetId.current !== '' || !hasPayload(e)) return; e.preventDefault(); dragDepth.current += 1; setDragOver(true) },
-        onDragOver: (e) => { if (dragAssetId.current !== '' || !hasPayload(e)) return; e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy' },
-        onDragLeave: (e) => { if (dragAssetId.current !== '' || !hasPayload(e)) return; dragDepth.current = Math.max(0, dragDepth.current - 1); if (dragDepth.current === 0) setDragOver(false) },
+        onDragEnter: (e) => { if (isEditableTarget(e) || dragAssetId.current !== '' || !hasPayload(e)) return; e.preventDefault(); dragDepth.current += 1; setDragOver(true) },
+        onDragOver: (e) => { if (isEditableTarget(e) || dragAssetId.current !== '' || !hasPayload(e)) return; e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy' },
+        onDragLeave: (e) => { if (isEditableTarget(e) || dragAssetId.current !== '' || !hasPayload(e)) return; dragDepth.current = Math.max(0, dragDepth.current - 1); if (dragDepth.current === 0) setDragOver(false) },
         onDrop: (e) => {
+          if (isEditableTarget(e)) return
           if (dragAssetId.current !== '') { e.preventDefault(); dragAssetId.current = ''; return }
           if (!hasPayload(e)) return
           e.preventDefault(); dragDepth.current = 0; setDragOver(false)
@@ -1026,6 +1196,9 @@ window.__ModuleLoader__.load({
           if (files.length > 0) { void uploadFiles(files); return }
           const urls = urlsFromTransfer(dt)
           if (urls.length > 0) { void importFromUrls(urls); return }
+          let plain = ''
+          try { plain = String(dt.getData('text/plain') || '') } catch { plain = '' }
+          if (plain.trim() !== '') { void importDroppedText(plain); return }
           setError(tRef.current('error.dropUrl'))
         },
       }, [
@@ -1033,23 +1206,34 @@ window.__ModuleLoader__.load({
         header,
         projectBar,
         projectFormRow,
-        nodeBar,
-        nodeFormRow,
+        taskBar,
+        taskFormRow,
+        linksRow,
         tabs,
         filters,
-        error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert' }, error) : null,
+        error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert' }, [h('span', { key: 't' }, error + (error.includes(t('error.dropType')) || error.includes(t('error.drop')) ? ' · ' + t('error.dropHint') : '')), h('button', { key: 'x', type: 'button', className: ROOT + '-errX', onClick: () => setError('') }, t('error.dismiss'))]) : null,
         notice !== '' ? h('div', { key: 'notice', className: ROOT + '-notice', role: 'status' }, notice) : null,
         h('div', { key: 'body', className: ROOT + '-body' }, body),
         foot,
         dragOver ? h('div', { key: 'drop', className: ROOT + '-drop' }, t('add.dropHint')) : null,
         detailAsset ? h(DetailModal, {
           key: 'detail_' + detailAsset.id,
-          asset: detailAsset, projects: projects, nodes: lib.nodes, t: t,
+          asset: detailAsset, projects: projects, tasks: tasksOfLib(lib), t: t,
           onClose: () => setDetailId(''),
           onPatch: patchAsset,
           onDelete: deleteAsset,
           onReference: insertReference,
           onEditScript: (asset) => { setDetailId(''); setScriptEditor({ mode: 'edit', id: asset.id, title: asset.title, text: asset.text || '' }) },
+        }) : null,
+        linksEditor ? h(LinksModal, {
+          key: 'links_' + linksEditor.id,
+          task: linksEditor, t: t,
+          onClose: () => setLinksEditor(null),
+          onSave: async (links) => {
+            await act({ action: 'task.update', id: linksEditor.id, publishLinks: links })
+            flash(tRef.current('notice.linksSaved'))
+            setLinksEditor(null)
+          },
         }) : null,
         scriptEditor ? h(ScriptEditor, {
           key: 'script_' + scriptEditor.mode + '_' + (scriptEditor.id || 'new'),
@@ -1057,7 +1241,7 @@ window.__ModuleLoader__.load({
           onClose: () => setScriptEditor(null),
           onSave: async (title, text) => {
             if (scriptEditor.mode === 'create') {
-              await act({ action: 'text.create', projectId: project ? project.id : '', nodeId: bucketId, title: title, text: text })
+              await act({ action: 'text.create', projectId: project ? project.id : '', taskId: bucketId, title: title, text: text })
             } else {
               await act({ action: 'text.update', id: scriptEditor.id, title: title, text: text })
             }
