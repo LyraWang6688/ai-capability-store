@@ -1,0 +1,1133 @@
+/**
+ * Client half of the AI video assets panel (video-assets).
+ *
+ * One tab in the right sidebar: project -> node -> asset (image | script | audio | video).
+ * All data comes from /plugins/video-assets/* registered by the host half.
+ */
+window.__ModuleLoader__.load({
+  id: '@lyra_wang/dsh-video-assets',
+  factory(require) {
+    const React = require('react')
+    const h = React.createElement
+    const { useCallback, useEffect, useMemo, useRef, useState } = React
+
+    const PKG = '@lyra_wang/dsh-video-assets'
+    const KIND = 'video-assets'
+    const NS = 'videoAssets'
+    const ROOT = 'dsh-video-assets'
+    const API = '/plugins/video-assets'
+    const MEDIA = API + '/media?assetId='
+    const KINDS = ['text', 'image', 'audio', 'video']
+    const STATUSES = ['pending', 'approved', 'rejected']
+
+    /* --------------------------------- copy --------------------------------- */
+
+    const ZH = {
+      'tab.title': '视频素材',
+      'tab.description': 'AI 视频制作素材库：文本、图片、音频、视频',
+      'guide.title': 'AI 视频素材',
+      'guide.description': '按项目和节点收集 AI 视频制作中的文本、图片、音频、视频',
+      'panel.title': 'AI 视频素材',
+      'panel.refresh': '刷新',
+      'panel.export': '导出清单',
+      'project.label': '项目',
+      'project.new': '＋ 项目',
+      'project.rename': '重命名',
+      'project.delete': '删除项目',
+      'project.namePlaceholder': '项目名称，比如：福宝和福莱的定妆照',
+      'project.confirm': '确定',
+      'project.cancel': '取消',
+      'project.nameRequired': '请输入项目名称',
+      'node.label': '节点',
+      'node.new': '＋ 节点',
+      'node.rename': '改名',
+      'node.delete': '删除',
+      'node.namePlaceholder': '节点名称，比如：这次的歌曲拍摄',
+      'node.nameRequired': '请输入节点名称',
+      'node.shared': '项目共用',
+      'node.sharedOption': '项目共用（整个项目通用）',
+      'kind.all': '全部',
+      'kind.image': '图片',
+      'kind.text': '文本',
+      'kind.audio': '音频',
+      'kind.video': '视频',
+      'status.all': '全部状态',
+      'status.pending': '待确认',
+      'status.approved': '已选用',
+      'status.rejected': '已废弃',
+      'search.placeholder': '搜索标题 / 标签 / 备注…',
+      'add.files': '＋ 添加素材',
+      'add.script': '＋ 新建文本',
+      'add.dropHint': '把文本 / 图片 / 音频 / 视频拖到这里（支持从对话里直接拖进来）；拖素材卡片到对话框可引用',
+      'add.importing': '正在导入拖入的媒体…',
+      'add.uploading': '正在添加 {name}…',
+      'empty.title': '这个节点还没有素材',
+      'empty.body': '点「添加素材」上传文本 / 图片 / 音频 / 视频，或点「新建文本」写歌词、分镜、提示词；AI 生成的素材也会自动登记到这里。',
+      'empty.filtered': '没有符合筛选条件的素材',
+      'empty.noProject': '还没有项目',
+      'card.words': '{n} 字',
+      'detail.title': '素材详情',
+      'detail.titleLabel': '标题',
+      'detail.statusLabel': '状态',
+      'detail.tagsLabel': '标签（逗号分隔）',
+      'detail.noteLabel': '备注',
+      'detail.pathLabel': '原始路径',
+      'detail.projectLabel': '所属项目',
+      'detail.nodeLabel': '所属节点',
+      'detail.save': '保存',
+      'detail.saving': '保存中…',
+      'detail.saved': '已保存',
+      'detail.delete': '删除素材',
+      'detail.deleteConfirm': '再点一次确认删除',
+      'detail.copyPath': '复制路径',
+      'detail.copied': '已复制',
+      'detail.close': '关闭',
+      'detail.editScript': '编辑文本',
+      'detail.noPreview': '这个文件类型暂不支持预览',
+      'script.newTitle': '新建文本',
+      'script.editTitle': '编辑文本',
+      'script.titlePlaceholder': '文本标题：歌词 / 分镜 / 提示词…',
+      'script.textPlaceholder': '在这里写文本内容…',
+      'script.save': '保存文本',
+      'script.saving': '保存中…',
+      'script.cancel': '取消',
+      'notice.uploaded': '已添加：{name}',
+      'notice.scriptSaved': '文本已保存',
+      'notice.saved': '已保存',
+      'notice.deleted': '已删除',
+      'notice.projectCreated': '项目已创建',
+      'notice.nodeCreated': '节点已创建',
+      'detail.reference': '引用到对话框',
+      'detail.referenced': '已引用到对话框',
+      'error.noComposer': '当前没有可用的输入框（请打开对话视图后重试）',
+      'error.pushComposer': '引用没能写入输入框',
+      'notice.referenced': '已引用到对话框',
+      'ref.label': '素材引用',
+      'ref.path': '路径',
+      'ref.project': '项目',
+      'ref.node': '节点',
+      'count.assets': '{n} 个素材',
+      'error.network': '连不上素材库路由',
+      'error.upload': '上传失败',
+      'error.drop': '拖入的媒体导入失败：{msg}',
+      'error.dropType': '只能拖入图片 / 音频 / 视频',
+      'error.dropUrl': '没有识别到可导入的图片 / 音频 / 视频',
+      'body.add': '添加素材',
+      'confirm.deleteProject': '删除项目「{name}」？项目里还有素材时不能删除。',
+      'confirm.deleteNode': '删除节点「{name}」？节点里还有素材时不能删除。',
+    }
+
+    const EN = {
+      'tab.title': 'Video assets',
+      'tab.description': 'AI video production library: images, scripts, audio, video',
+      'guide.title': 'AI video assets',
+      'guide.description': 'Collect images, scripts, audio and video of AI video production by project and node',
+      'panel.title': 'AI video assets',
+      'panel.refresh': 'Refresh',
+      'panel.export': 'Export list',
+      'project.label': 'Project',
+      'project.new': '+ Project',
+      'project.rename': 'Rename',
+      'project.delete': 'Delete project',
+      'project.namePlaceholder': 'Project name, e.g. Fubao & Fulei character sheets',
+      'project.confirm': 'OK',
+      'project.cancel': 'Cancel',
+      'project.nameRequired': 'Enter a project name',
+      'node.label': 'Node',
+      'node.new': '+ Node',
+      'node.rename': 'Rename',
+      'node.delete': 'Delete',
+      'node.namePlaceholder': 'Node name, e.g. this song shoot',
+      'node.nameRequired': 'Enter a node name',
+      'node.shared': 'Shared',
+      'node.sharedOption': 'Shared across the project',
+      'kind.all': 'All',
+      'kind.image': 'Image',
+      'kind.text': 'Text',
+      'kind.audio': 'Audio',
+      'kind.video': 'Video',
+      'status.all': 'All statuses',
+      'status.pending': 'Pending',
+      'status.approved': 'Selected',
+      'status.rejected': 'Dropped',
+      'search.placeholder': 'Search title / tags / note…',
+      'add.files': '+ Add assets',
+      'add.script': '+ New text',
+      'add.dropHint': 'Drop text / image / audio / video here (files or from the chat); drag a card to the chat to reference it',
+      'add.importing': 'Importing dropped media…',
+      'add.uploading': 'Adding {name}…',
+      'empty.title': 'No assets in this node yet',
+      'empty.body': 'Click "Add assets" to upload text / image / audio / video, or "New text" to write lyrics, storyboard or prompts; assets generated by the AI are registered here too.',
+      'empty.filtered': 'No assets match the filters',
+      'empty.noProject': 'No project yet',
+      'card.words': '{n} chars',
+      'detail.title': 'Asset details',
+      'detail.titleLabel': 'Title',
+      'detail.statusLabel': 'Status',
+      'detail.tagsLabel': 'Tags (comma separated)',
+      'detail.noteLabel': 'Note',
+      'detail.pathLabel': 'Original path',
+      'detail.projectLabel': 'Project',
+      'detail.nodeLabel': 'Node',
+      'detail.save': 'Save',
+      'detail.saving': 'Saving…',
+      'detail.saved': 'Saved',
+      'detail.delete': 'Delete asset',
+      'detail.deleteConfirm': 'Click again to confirm delete',
+      'detail.copyPath': 'Copy path',
+      'detail.copied': 'Copied',
+      'detail.close': 'Close',
+      'detail.editScript': 'Edit text',
+      'detail.noPreview': 'Preview is not supported for this file type',
+      'script.newTitle': 'New text',
+      'script.editTitle': 'Edit text',
+      'script.titlePlaceholder': 'Text title: lyrics / storyboard / prompt…',
+      'script.textPlaceholder': 'Write the text here…',
+      'script.save': 'Save text',
+      'script.saving': 'Saving…',
+      'script.cancel': 'Cancel',
+      'notice.uploaded': 'Added: {name}',
+      'notice.scriptSaved': 'Text saved',
+      'notice.saved': 'Saved',
+      'notice.deleted': 'Deleted',
+      'notice.projectCreated': 'Project created',
+      'notice.nodeCreated': 'Node created',
+      'detail.reference': 'Reference in chat',
+      'detail.referenced': 'Referenced in chat',
+      'error.noComposer': 'No composer is available here (open the chat view and retry)',
+      'error.pushComposer': 'The reference could not be inserted into the composer',
+      'notice.referenced': 'Referenced in chat',
+      'ref.label': 'Asset reference',
+      'ref.path': 'Path',
+      'ref.project': 'Project',
+      'ref.node': 'Node',
+      'count.assets': '{n} assets',
+      'error.network': 'Cannot reach the asset library route',
+      'error.upload': 'Upload failed',
+      'error.drop': 'Dropped media failed to import: {msg}',
+      'error.dropType': 'Only images / audio / video can be dropped',
+      'error.dropUrl': 'No importable image / audio / video was recognised',
+      'body.add': 'Add assets',
+      'confirm.deleteProject': 'Delete project "{name}"? A project with assets cannot be deleted.',
+      'confirm.deleteNode': 'Delete node "{name}"? A node with assets cannot be deleted.',
+    }
+
+    /* -------------------------------- helpers -------------------------------- */
+
+    function translator(props) {
+      return typeof props.t === 'function' ? props.t : (key) => (ZH[key] !== undefined ? ZH[key] : key)
+    }
+    function fill(t, key, vars) {
+      let text = t(key)
+      for (const name of Object.keys(vars || {})) text = text.split('{' + name + '}').join(String(vars[name]))
+      return text
+    }
+    function fmtSize(bytes) {
+      const n = Number(bytes) || 0
+      if (n < 1024) return n + ' B'
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB'
+      if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + ' MB'
+      return (n / (1024 * 1024 * 1024)).toFixed(2) + ' GB'
+    }
+    function fmtDuration(seconds) {
+      const n = Number(seconds) || 0
+      const total = Math.round(n)
+      const m = Math.floor(total / 60)
+      const s = total % 60
+      if (m >= 60) { const hh = Math.floor(m / 60); return hh + ':' + String(m % 60).padStart(2, '0') + ':' + String(s).padStart(2, '0') }
+      return m + ':' + String(s).padStart(2, '0')
+    }
+    const MIME_EXT = {
+      'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'image/gif': '.gif', 'image/bmp': '.bmp',
+      'image/svg+xml': '.svg', 'image/avif': '.avif', 'image/tiff': '.tiff',
+      'audio/wav': '.wav', 'audio/x-wav': '.wav', 'audio/wave': '.wav', 'audio/mpeg': '.mp3', 'audio/mp4': '.m4a',
+      'audio/x-m4a': '.m4a', 'audio/aac': '.aac', 'audio/flac': '.flac', 'audio/ogg': '.ogg', 'audio/opus': '.opus', 'audio/aiff': '.aiff',
+      'video/mp4': '.mp4', 'video/quicktime': '.mov', 'video/x-m4v': '.m4v', 'video/webm': '.webm',
+      'video/x-matroska': '.mkv', 'video/x-msvideo': '.avi', 'video/mpeg': '.mpg',
+    }
+    function hasPayload(event) {
+      const types = event.dataTransfer && event.dataTransfer.types
+      if (!types) return false
+      const list = Array.from(types)
+      return list.includes('Files') || list.includes('text/uri-list') || list.includes('text/html') || list.includes('text/plain')
+    }
+    /** Drags from the conversation may expose files, a URL list, an <img>/<audio>/<video> HTML fragment, or plain text. */
+    function urlsFromTransfer(dt) {
+      const urls = []
+      const push = (value) => {
+        const url = String(value || '').trim()
+        if (url !== '' && !url.startsWith('data:') && !urls.includes(url)) urls.push(url)
+      }
+      try {
+        const uriList = dt.getData('text/uri-list')
+        for (const line of String(uriList || '').split('\n')) {
+          const item = line.trim()
+          if (item !== '' && !item.startsWith('#')) push(item)
+        }
+      } catch { /* ignore */ }
+      try {
+        const html = dt.getData('text/html')
+        if (html) {
+          const regex = /<(?:img|audio|video|source)[^>]+src\s*=\s*["']([^"']+)["']/gi
+          let match
+          while ((match = regex.exec(html)) !== null) push(match[1])
+        }
+      } catch { /* ignore */ }
+      try {
+        const plain = String(dt.getData('text/plain') || '').trim()
+        if (/^(https?:|blob:)/i.test(plain) && !plain.includes('\n')) push(plain)
+      } catch { /* ignore */ }
+      return urls
+    }
+    async function fileFromUrl(url, notMediaMessage) {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error('HTTP ' + response.status)
+      const contentType = String(response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
+      const blob = await response.blob()
+      const mime = contentType || String(blob.type || '').toLowerCase()
+      if (!(mime.startsWith('image/') || mime.startsWith('audio/') || mime.startsWith('video/'))) throw new Error(notMediaMessage)
+      let name = ''
+      try { const parsed = new URL(url, window.location.href); name = decodeURIComponent(parsed.pathname.split('/').pop() || '') } catch { name = '' }
+      if (!name || !/\.[A-Za-z0-9]{1,8}$/.test(name)) name = (name || '拖入素材') + (MIME_EXT[mime] || '')
+      return new File([blob], name, { type: mime || 'application/octet-stream' })
+    }
+    /** The reference block inserted into the chat composer, or dragged as text onto it. */
+    function referenceText(asset, lib, t) {
+      const project = lib ? lib.projects.find((p) => p.id === asset.projectId) : null
+      const node = asset.nodeId && lib ? lib.nodes.find((n) => n.id === asset.nodeId) : null
+      const scope = [
+        project ? t('ref.project') + '：' + project.name : '',
+        node ? t('ref.node') + '：' + node.name : (asset.nodeId === '' ? t('node.shared') : ''),
+      ].filter(Boolean).join(' ｜ ')
+      const head = '【' + t('ref.label') + ' · ' + t('kind.' + asset.kind) + '】' + (asset.title || asset.filename || '')
+      if (asset.kind === 'text') return [head, scope, '', String(asset.text || '')].join('\n')
+      const path = asset.originalPath || asset.storedPath || ''
+      return [head, t('ref.path') + '：' + path, scope].filter(Boolean).join('\n')
+    }
+
+    /* --------------------------------- styles -------------------------------- */
+
+    const CSS = [
+      '.dsh-video-assets{position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;',
+      '  color:var(--dsw-alias-label-primary,#e8e8ea);',
+      '  font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}',
+      '.dsh-video-assets *{box-sizing:border-box}',
+      '.dsh-video-assets-head{flex:none;display:flex;align-items:center;gap:6px;padding:10px 12px 6px}',
+      '.dsh-video-assets-title{flex:none;font-size:14px;font-weight:600}',
+      '.dsh-video-assets-count{flex:1;min-width:0;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-video-assets-ghost{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;height:24px;padding:0 8px;',
+      '  border-radius:var(--dsw-radius-sm,8px);font-size:12px;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:nowrap}',
+      '.dsh-video-assets-ghost:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14);color:var(--dsw-alias-label-primary,#e8e8ea)}',
+      '.dsh-video-assets-ghost[disabled]{opacity:.45;cursor:default}',
+      '.dsh-video-assets-primary{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;',
+      '  border-radius:var(--dsw-radius-sm,8px);font-size:12px;background:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:#fff;white-space:nowrap}',
+      '.dsh-video-assets-primary[disabled]{opacity:.45;cursor:default}',
+      '.dsh-video-assets-bar{flex:none;display:flex;align-items:center;gap:4px;padding:4px 12px;flex-wrap:wrap}',
+      '.dsh-video-assets-barLabel{flex:none;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-select{min-width:0;max-width:170px;height:26px;border-radius:var(--dsw-radius-sm,8px);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);',
+      '  background:var(--dsw-alias-bg-layer-1,#1f1f22);color:inherit;font:inherit;font-size:12px;padding:0 6px;outline:0}',
+      '.dsh-video-assets-nodes{flex:none;display:flex;align-items:center;gap:4px;padding:4px 12px;flex-wrap:wrap}',
+      '.dsh-video-assets-nodeChip{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;',
+      '  border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);font-size:12px;color:var(--dsw-alias-label-secondary,#b9b9c0);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.dsh-video-assets-nodeChip:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-video-assets-nodeChip[data-active="true"]{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-label-primary,#e8e8ea);background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-video-assets-nodeAdd{border-style:dashed;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-mini{all:unset;cursor:pointer;flex:none;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2);padding:0 3px}',
+      '.dsh-video-assets-mini:hover{color:var(--dsw-alias-label-primary,#e8e8ea)}',
+      '.dsh-video-assets-formRow{flex:none;display:flex;align-items:center;gap:4px;padding:2px 12px 6px}',
+      '.dsh-video-assets-input{box-sizing:border-box;flex:1;min-width:0;height:26px;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);border-radius:var(--dsw-radius-sm,8px);',
+      '  background:transparent;color:inherit;font:inherit;font-size:12px;padding:0 8px;outline:0}',
+      '.dsh-video-assets-input:focus,.dsh-video-assets-textarea:focus,.dsh-video-assets-search:focus{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-video-assets-textarea{box-sizing:border-box;width:100%;min-height:60px;resize:vertical;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);border-radius:var(--dsw-radius-sm,8px);',
+      '  background:transparent;color:inherit;font:inherit;font-size:12px;padding:6px 8px;outline:0}',
+      '.dsh-video-assets-tabs{flex:none;display:flex;align-items:center;gap:2px;padding:6px 12px 2px;flex-wrap:wrap}',
+      '.dsh-video-assets-tab{all:unset;cursor:pointer;height:24px;padding:0 7px;border-radius:var(--dsw-radius-sm,8px);font-size:12px;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:nowrap}',
+      '.dsh-video-assets-tab:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-video-assets-tab[data-active="true"]{background:var(--dsw-alias-interactive-bg-hover,#ffffff14);color:var(--dsw-alias-label-primary,#e8e8ea);font-weight:600}',
+      '.dsh-video-assets-filters{flex:none;display:flex;align-items:center;gap:4px;padding:4px 12px 8px}',
+      '.dsh-video-assets-search{box-sizing:border-box;flex:1;min-width:0;height:26px;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);border-radius:var(--dsw-radius-sm,8px);',
+      '  background:transparent;color:inherit;font:inherit;font-size:12px;padding:0 8px;outline:0}',
+      '.dsh-video-assets-search::placeholder{color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-filters .dsh-video-assets-select{max-width:96px}',
+      '.dsh-video-assets-body{flex:1;min-height:0;overflow:auto;padding:0 12px 10px;overscroll-behavior:contain}',
+      '.dsh-video-assets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}',
+      '.dsh-video-assets-card{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-width:0;padding:0 0 6px;',
+      '  border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-layer-1,#1f1f22);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);overflow:hidden}',
+      '.dsh-video-assets-card:hover{border-color:var(--dsw-alias-border-l1,#ffffff33)}',
+      '.dsh-video-assets-thumb{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;',
+      '  background:var(--dsw-alias-bg-layer-2,#26262a);overflow:hidden}',
+      '.dsh-video-assets-thumbImg,.dsh-video-assets-thumbVideo{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}',
+      '.dsh-video-assets-glyph{font-size:26px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-scriptSnippet{padding:8px;font-size:10.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:pre-wrap;word-break:break-word;',
+      '  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;width:100%}',
+      '.dsh-video-assets-cardTitle{padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-video-assets-cardBadges{display:flex;align-items:center;gap:3px;padding:0 7px;flex-wrap:wrap}',
+      '.dsh-video-assets-badge{flex:none;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);border-radius:999px;padding:0 5px;font-size:10px;line-height:14px;color:var(--dsw-alias-label-secondary,#b9b9c0)}',
+      '.dsh-video-assets-badge[data-kind="image"]{color:var(--dsw-alias-label-primary,#e8e8ea)}',
+      '.dsh-video-assets-badge[data-status="approved"]{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-video-assets-badge[data-status="pending"]{border-style:dashed}',
+      '.dsh-video-assets-badge[data-status="rejected"]{opacity:.55;text-decoration:line-through}',
+      '.dsh-video-assets-cardMeta{padding:0 7px;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}',
+      '.dsh-video-assets-empty{padding:30px 12px;text-align:center;color:var(--dsw-alias-label-tertiary,#9a9aa2);font-size:12px;line-height:1.7}',
+      '.dsh-video-assets-emptyTitle{display:block;font-size:13px;color:var(--dsw-alias-label-secondary,#b9b9c0);margin-bottom:6px}',
+      '.dsh-video-assets-err{flex:none;margin:4px 12px;padding:6px 8px;border-radius:var(--dsw-radius-sm,8px);border:0.5px solid var(--dsw-alias-state-error-primary,#f56c6c);color:var(--dsw-alias-state-error-primary,#f56c6c);font-size:11.5px;word-break:break-word}',
+      '.dsh-video-assets-notice{flex:none;margin:0 12px 4px;font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-foot{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px 10px;border-top:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);flex-wrap:wrap}',
+      '.dsh-video-assets-footHint{flex:1 1 100%;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);word-break:break-word}',
+      '.dsh-video-assets-drop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;',
+      '  background:var(--dsw-alias-bg-layer-1,#1f1f22);opacity:.94;color:var(--dsw-alias-label-primary,#e8e8ea);font-size:13px;border:1px dashed var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);border-radius:var(--dsw-radius-md,12px);pointer-events:none}',
+      '.dsh-video-assets-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:#00000080}',
+      '.dsh-video-assets-modal{box-sizing:border-box;width:min(520px,94vw);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:8px;',
+      '  padding:14px;border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-layer-2,#26262b);color:var(--dsw-alias-label-primary,#e8e8ea);',
+      '  border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);font-size:12.5px;line-height:1.5;box-shadow:0 12px 40px #00000059}',
+      '.dsh-video-assets-modalHead{display:flex;align-items:center;gap:8px}',
+      '.dsh-video-assets-modalTitle{flex:1;min-width:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-video-assets-preview{display:flex;align-items:center;justify-content:center;background:var(--dsw-alias-bg-layer-1,#1f1f22);border-radius:var(--dsw-radius-sm,8px);overflow:hidden;max-height:320px}',
+      '.dsh-video-assets-previewImg{max-width:100%;max-height:320px;object-fit:contain;display:block}',
+      '.dsh-video-assets-previewVideo{max-width:100%;max-height:320px;display:block}',
+      '.dsh-video-assets-previewAudio{width:100%;padding:8px}',
+      '.dsh-video-assets-previewText{margin:0;padding:10px;width:100%;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;',
+      '  font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dsw-alias-label-secondary,#b9b9c0)}',
+      '.dsh-video-assets-field{display:flex;flex-direction:column;gap:3px}',
+      '.dsh-video-assets-fieldRow{display:flex;gap:8px;flex-wrap:wrap}',
+      '.dsh-video-assets-fieldRow .dsh-video-assets-field{flex:1;min-width:120px}',
+      '.dsh-video-assets-label{font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-statusGroup{display:flex;gap:4px;flex-wrap:wrap}',
+      '.dsh-video-assets-statusBtn{all:unset;cursor:pointer;height:24px;padding:0 9px;border-radius:999px;font-size:12px;',
+      '  border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);color:var(--dsw-alias-label-secondary,#b9b9c0)}',
+      '.dsh-video-assets-statusBtn[data-active="true"]{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-video-assets-modal .dsh-video-assets-select{max-width:100%;width:100%}',
+      '.dsh-video-assets-pathRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+      '.dsh-video-assets-pathText{flex:1;min-width:0;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dsw-alias-label-tertiary,#9a9aa2);word-break:break-all}',
+      '.dsh-video-assets-modalActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:2px}',
+      '.dsh-video-assets-ref{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:var(--dsw-radius-sm,8px);',
+      '  border:0.5px solid var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);font-size:12px;white-space:nowrap}',
+      '.dsh-video-assets-ref:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-video-assets-danger{all:unset;cursor:pointer;height:24px;padding:0 8px;border-radius:var(--dsw-radius-sm,8px);font-size:12px;color:var(--dsw-alias-state-error-primary,#f56c6c)}',
+      '.dsh-video-assets-danger:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-video-assets-saved{font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '@media (prefers-color-scheme: light){.dsh-video-assets-primary{color:#fff}}',
+    ].join('\n')
+
+    /* ------------------------------- component ------------------------------- */
+
+    function ScriptEditor(props) {
+      const t = props.t
+      const editor = props.editor
+      const [title, setTitle] = useState(editor.title || '')
+      const [text, setText] = useState(editor.text || '')
+      const [saving, setSaving] = useState(false)
+      const [error, setError] = useState('')
+      const save = async () => {
+        if (saving) return
+        if (text.trim() === '') { setError(t('script.textPlaceholder')); return }
+        setSaving(true); setError('')
+        try {
+          await props.onSave(title.trim(), text)
+        } catch (e) {
+          setError(String((e && e.message) || e))
+        } finally {
+          setSaving(false)
+        }
+      }
+      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) props.onClose() } }, [
+        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-label': editor.mode === 'create' ? t('script.newTitle') : t('script.editTitle') }, [
+          h('div', { key: 'head', className: ROOT + '-modalHead' }, [
+            h('span', { key: 'title', className: ROOT + '-modalTitle' }, editor.mode === 'create' ? t('script.newTitle') : t('script.editTitle')),
+            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('script.cancel')),
+          ]),
+          h('input', { key: 'title', className: ROOT + '-input', autoFocus: true, placeholder: t('script.titlePlaceholder'), value: title, onChange: (e) => setTitle(e.target.value) }),
+          h('textarea', { key: 'text', className: ROOT + '-textarea', rows: 12, placeholder: t('script.textPlaceholder'), value: text, onChange: (e) => setText(e.target.value), style: { minHeight: '220px', fontFamily: 'ui-monospace,SFMono-Regular,Menlo,monospace' } }),
+          error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert', style: { margin: 0 } }, error) : null,
+          h('div', { key: 'acts', className: ROOT + '-modalActions' }, [
+            h('span', { key: 'spacer', style: { flex: 1 } }),
+            h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('script.cancel')),
+            h('button', { key: 'save', type: 'button', className: ROOT + '-primary', disabled: saving, onClick: save }, saving ? t('script.saving') : t('script.save')),
+          ]),
+        ]),
+      ])
+    }
+
+    function DetailModal(props) {
+      const t = props.t
+      const asset = props.asset
+      const [title, setTitle] = useState(asset.title || '')
+      const [status, setStatus] = useState(asset.status || 'pending')
+      const [tags, setTags] = useState((asset.tags || []).join('，'))
+      const [note, setNote] = useState(asset.note || '')
+      const [projectId, setProjectId] = useState(asset.projectId)
+      const [nodeId, setNodeId] = useState(asset.nodeId)
+      const [saving, setSaving] = useState(false)
+      const [saved, setSaved] = useState(false)
+      const [confirmDel, setConfirmDel] = useState(false)
+      const [copied, setCopied] = useState(false)
+      const [error, setError] = useState('')
+      const [referenced, setReferenced] = useState(false)
+      const nodeOptions = props.nodes.filter((n) => n.projectId === projectId)
+      const reference = () => {
+        const result = props.onReference ? props.onReference(asset) : { ok: false, message: t('error.noComposer') }
+        if (result && result.ok) {
+          setReferenced(true)
+          setTimeout(() => setReferenced(false), 1800)
+        } else {
+          setError((result && result.message) || t('error.noComposer'))
+        }
+      }
+      const changeProject = (nextId) => {
+        setProjectId(nextId)
+        const first = props.nodes.find((n) => n.projectId === nextId)
+        setNodeId(first ? first.id : '')
+        setSaved(false)
+      }
+      const save = async () => {
+        if (saving) return
+        setSaving(true); setError(''); setSaved(false)
+        try {
+          await props.onPatch(asset.id, { title, status, tags, note, projectId, nodeId })
+          setSaved(true)
+        } catch (e) {
+          setError(String((e && e.message) || e))
+        } finally {
+          setSaving(false)
+        }
+      }
+      const del = async () => {
+        if (!confirmDel) { setConfirmDel(true); return }
+        try {
+          await props.onDelete(asset.id)
+        } catch (e) {
+          setError(String((e && e.message) || e))
+        }
+      }
+      const copyPath = async () => {
+        const text = asset.originalPath || asset.storedPath || ''
+        if (text === '') return
+        try {
+          await navigator.clipboard.writeText(text)
+        } catch {
+          const area = document.createElement('textarea')
+          area.value = text
+          area.style.position = 'fixed'
+          area.style.opacity = '0'
+          document.body.appendChild(area)
+          area.select()
+          try { document.execCommand('copy') } catch {}
+          document.body.removeChild(area)
+        }
+        setCopied(true)
+        setTimeout(() => setCopied(false), 1500)
+      }
+      const preview = () => {
+        if (asset.kind === 'image') return h('img', { src: MEDIA + asset.id, alt: asset.title || '', className: ROOT + '-previewImg' })
+        if (asset.kind === 'video') return h('video', { src: MEDIA + asset.id, controls: true, playsInline: true, className: ROOT + '-previewVideo' })
+        if (asset.kind === 'audio') return h('audio', { src: MEDIA + asset.id, controls: true, className: ROOT + '-previewAudio' })
+        if (asset.kind === 'text') return h('pre', { className: ROOT + '-previewText' }, asset.text || '')
+        return h('div', { className: ROOT + '-empty' }, t('detail.noPreview'))
+      }
+      const meta = []
+      if (asset.width && asset.height) meta.push(asset.width + '×' + asset.height)
+      if (asset.duration) meta.push(fmtDuration(asset.duration))
+      if (asset.size) meta.push(fmtSize(asset.size))
+      if (asset.kind === 'text') meta.push(fill(t, 'card.words', { n: String(asset.text || '').length }))
+      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) props.onClose() } }, [
+        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-label': t('detail.title') }, [
+          h('div', { key: 'head', className: ROOT + '-modalHead' }, [
+            h('span', { key: 'title', className: ROOT + '-modalTitle' }, asset.title || asset.filename || t('detail.title')),
+            h('span', { key: 'meta', className: ROOT + '-saved' }, meta.join(' · ')),
+            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('detail.close')),
+          ]),
+          h('div', { key: 'preview', className: ROOT + '-preview' }, preview()),
+          asset.kind === 'text' ? h('div', { key: 'editScript', className: ROOT + '-modalActions' }, [
+            h('button', { key: 'b', type: 'button', className: ROOT + '-primary', onClick: () => props.onEditScript(asset) }, t('detail.editScript')),
+          ]) : null,
+          h('label', { key: 'f1', className: ROOT + '-field' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.titleLabel')),
+            h('input', { key: 'i', className: ROOT + '-input', value: title, onChange: (e) => { setTitle(e.target.value); setSaved(false) } }),
+          ]),
+          h('div', { key: 'f2', className: ROOT + '-field' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.statusLabel')),
+            h('div', { key: 's', className: ROOT + '-statusGroup' }, STATUSES.map((value) => h('button', {
+              key: value, type: 'button', className: ROOT + '-statusBtn', 'data-active': status === value ? 'true' : 'false',
+              onClick: () => { setStatus(value); setSaved(false) },
+            }, t('status.' + value)))),
+          ]),
+          h('label', { key: 'f3', className: ROOT + '-field' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.tagsLabel')),
+            h('input', { key: 'i', className: ROOT + '-input', value: tags, onChange: (e) => { setTags(e.target.value); setSaved(false) } }),
+          ]),
+          h('label', { key: 'f4', className: ROOT + '-field' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.noteLabel')),
+            h('textarea', { key: 'i', className: ROOT + '-textarea', rows: 3, value: note, onChange: (e) => { setNote(e.target.value); setSaved(false) } }),
+          ]),
+          h('div', { key: 'f5', className: ROOT + '-fieldRow' }, [
+            h('label', { key: 'p', className: ROOT + '-field' }, [
+              h('span', { key: 'l', className: ROOT + '-label' }, t('detail.projectLabel')),
+              h('select', { key: 's', className: ROOT + '-select', value: projectId, onChange: (e) => changeProject(e.target.value) },
+                props.projects.map((p) => h('option', { key: p.id, value: p.id }, p.name))),
+            ]),
+            h('label', { key: 'n', className: ROOT + '-field' }, [
+              h('span', { key: 'l', className: ROOT + '-label' }, t('detail.nodeLabel')),
+              h('select', { key: 's', className: ROOT + '-select', value: nodeId, onChange: (e) => { setNodeId(e.target.value); setSaved(false) } },
+                [h('option', { key: 'shared', value: '' }, t('node.sharedOption'))].concat(nodeOptions.map((n) => h('option', { key: n.id, value: n.id }, n.name)))),
+            ]),
+          ]),
+          asset.originalPath ? h('div', { key: 'path', className: ROOT + '-pathRow' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.pathLabel')),
+            h('code', { key: 'c', className: ROOT + '-pathText' }, asset.originalPath),
+            h('button', { key: 'b', type: 'button', className: ROOT + '-ghost', onClick: copyPath }, copied ? t('detail.copied') : t('detail.copyPath')),
+          ]) : null,
+          error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert', style: { margin: 0 } }, error) : null,
+          h('div', { key: 'acts', className: ROOT + '-modalActions' }, [
+            h('button', { key: 'del', type: 'button', className: ROOT + '-danger', onClick: del }, confirmDel ? t('detail.deleteConfirm') : t('detail.delete')),
+            h('button', { key: 'ref', type: 'button', className: ROOT + '-ref', onClick: reference }, referenced ? t('detail.referenced') : t('detail.reference')),
+            h('span', { key: 'spacer', style: { flex: 1 } }),
+            saved ? h('span', { key: 'saved', className: ROOT + '-saved' }, t('detail.saved')) : null,
+            h('button', { key: 'save', type: 'button', className: ROOT + '-primary', disabled: saving, onClick: save }, saving ? t('detail.saving') : t('detail.save')),
+          ]),
+        ]),
+      ])
+    }
+
+    function cardThumb(asset, t) {
+      if (asset.kind === 'image') return h('img', { src: MEDIA + asset.id, alt: asset.title || '', loading: 'lazy', draggable: false, className: ROOT + '-thumbImg' })
+      if (asset.kind === 'video') return h('video', { src: MEDIA + asset.id, muted: true, preload: 'metadata', playsInline: true, draggable: false, className: ROOT + '-thumbVideo' })
+      if (asset.kind === 'audio') return h('span', { className: ROOT + '-glyph' }, '♪')
+      if (asset.kind === 'text') return h('span', { className: ROOT + '-scriptSnippet' }, String(asset.text || '').slice(0, 70) || t('kind.text'))
+      return h('span', { className: ROOT + '-glyph' }, '?')
+    }
+    function metaLine(asset, t) {
+      const parts = []
+      if (asset.kind === 'image' && asset.width && asset.height) parts.push(asset.width + '×' + asset.height)
+      if ((asset.kind === 'audio' || asset.kind === 'video') && asset.duration) parts.push(fmtDuration(asset.duration))
+      if (asset.kind === 'text') parts.push(fill(t, 'card.words', { n: String(asset.text || '').length }))
+      if (asset.size) parts.push(fmtSize(asset.size))
+      return parts.join(' · ')
+    }
+
+    function VideoAssetsPanel(props) {
+      const t = translator(props)
+      const tRef = useRef(t)
+      tRef.current = t
+      const [lib, setLib] = useState(null)
+      const [loading, setLoading] = useState(true)
+      const [error, setError] = useState('')
+      const [notice, setNotice] = useState('')
+      const [projectId, setProjectId] = useState('')
+      const [nodeId, setNodeId] = useState(null)
+      const [kindFilter, setKindFilter] = useState('all')
+      const [statusFilter, setStatusFilter] = useState('all')
+      const [search, setSearch] = useState('')
+      const [detailId, setDetailId] = useState('')
+      const [scriptEditor, setScriptEditor] = useState(null)
+      const [projectForm, setProjectForm] = useState(null)
+      const [nodeForm, setNodeForm] = useState(null)
+      const [busy, setBusy] = useState('')
+      const [dragOver, setDragOver] = useState(false)
+      const fileInput = useRef(null)
+      const live = useRef(true)
+      const noticeTimer = useRef(null)
+      const dragDepth = useRef(0)
+      const dragAssetId = useRef('')
+      const inputActions = props.inputActions
+
+      const flash = useCallback((message) => {
+        if (!live.current) return
+        setNotice(message)
+        if (noticeTimer.current) clearTimeout(noticeTimer.current)
+        noticeTimer.current = setTimeout(() => { if (live.current) setNotice('') }, 3200)
+      }, [])
+
+      const load = useCallback(async (silent) => {
+        try {
+          const response = await fetch(API + '/library', { headers: { accept: 'application/json' } })
+          const payload = await response.json().catch(() => ({}))
+          if (!response.ok || payload.ok !== true) throw new Error(payload.message || ('HTTP ' + response.status))
+          if (!live.current) return
+          setLib(payload.library)
+          if (!silent) setError('')
+        } catch (e) {
+          if (live.current && !silent) setError(tRef.current('error.network') + '：' + String((e && e.message) || e))
+        } finally {
+          if (live.current) setLoading(false)
+        }
+      }, [])
+
+      useEffect(() => {
+        live.current = true
+        void load(false)
+        const timer = setInterval(() => { void load(true) }, 4000)
+        return () => {
+          live.current = false
+          clearInterval(timer)
+          if (noticeTimer.current) clearTimeout(noticeTimer.current)
+        }
+      }, [load])
+
+      useEffect(() => {
+        if (!lib) return
+        setProjectId((current) => {
+          if (lib.projects.some((p) => p.id === current)) return current
+          const activityOf = (p) => {
+            let at = String(p.updatedAt || p.createdAt || '')
+            for (const a of lib.assets) {
+              if (a.projectId === p.id && String(a.updatedAt || '') > at) at = String(a.updatedAt || '')
+            }
+            return at
+          }
+          const ranked = lib.projects.slice().sort((a, b) => activityOf(b).localeCompare(activityOf(a)))
+          return ranked[0] ? ranked[0].id : ''
+        })
+      }, [lib])
+      useEffect(() => {
+        if (!lib || !projectId) return
+        const nodes = lib.nodes.filter((n) => n.projectId === projectId)
+        setNodeId((current) => {
+          if (current === '') return ''
+          if (current && nodes.some((n) => n.id === current)) return current
+          if (nodes.length === 0) return ''
+          let best = nodes[0]
+          let bestAt = ''
+          for (const n of nodes) {
+            const latest = lib.assets.reduce((at, a) => (a.projectId === projectId && a.nodeId === n.id && String(a.updatedAt || '') > at) ? String(a.updatedAt || '') : at, '')
+            if (latest > bestAt) { bestAt = latest; best = n }
+          }
+          return best.id
+        })
+      }, [lib, projectId])
+
+      const act = useCallback(async (body) => {
+        const response = await fetch(API + '/action', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+        const payload = await response.json().catch(() => ({}))
+        if (!response.ok || payload.ok !== true) throw new Error(payload.message || ('HTTP ' + response.status))
+        if (live.current && payload.library) setLib(payload.library)
+        return payload
+      }, [])
+
+      const projects = lib ? lib.projects : []
+      const project = projects.find((p) => p.id === projectId) || projects[0] || null
+      const projectNodes = lib ? lib.nodes.filter((n) => n.projectId === (project ? project.id : '')) : []
+      const sharedSelected = nodeId === ''
+      const node = sharedSelected ? null : (projectNodes.find((n) => n.id === nodeId) || projectNodes[0] || null)
+      const bucketId = sharedSelected ? '' : (node ? node.id : '')
+
+      const scopeAssets = useMemo(() => {
+        if (!lib || !project) return []
+        return lib.assets.filter((a) => a.projectId === project.id && a.nodeId === bucketId)
+      }, [lib, project, bucketId])
+      const counts = useMemo(() => {
+        const c = { all: scopeAssets.length, text: 0, image: 0, audio: 0, video: 0 }
+        for (const a of scopeAssets) { if (c[a.kind] !== undefined) c[a.kind] += 1 }
+        return c
+      }, [scopeAssets])
+      const visible = useMemo(() => {
+        const q = search.trim().toLowerCase()
+        return scopeAssets.filter((a) => {
+          if (kindFilter !== 'all' && a.kind !== kindFilter) return false
+          if (statusFilter !== 'all' && a.status !== statusFilter) return false
+          if (q !== '') {
+            const hay = [a.title, a.filename, a.note, (a.tags || []).join(' '), a.kind === 'text' ? String(a.text || '').slice(0, 4000) : ''].join('\n').toLowerCase()
+            if (!hay.includes(q)) return false
+          }
+          return true
+        }).sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')))
+      }, [scopeAssets, kindFilter, statusFilter, search])
+      const detailAsset = detailId !== '' && lib ? lib.assets.find((a) => a.id === detailId) : null
+
+      const uploadFiles = useCallback(async (files) => {
+        const list = Array.from(files || [])
+        if (list.length === 0) return
+        const currentLib = lib
+        const proj = currentLib ? currentLib.projects.find((p) => p.id === projectId) || currentLib.projects[0] : null
+        if (!proj) { setError(tRef.current('empty.noProject')); return }
+        const sharedBucket = nodeId === ''
+        const targetNodes = currentLib.nodes.filter((n) => n.projectId === proj.id)
+        const targetNode = sharedBucket ? null : (targetNodes.find((n) => n.id === nodeId) || targetNodes[0])
+        if (!sharedBucket && !targetNode) return
+        const targetNodeValue = sharedBucket ? '' : targetNode.id
+        for (const file of list) {
+          const name = file.name || '未命名文件'
+          setBusy(fill(tRef.current, 'add.uploading', { name: name }))
+          try {
+            const lower = name.toLowerCase()
+            const isTextFile = /\.(txt|md|markdown|srt)$/.test(lower) || file.type === 'text/plain' || file.type === 'text/markdown'
+            if (isTextFile) {
+              const text = await file.text()
+              await act({ action: 'text.create', projectId: proj.id, nodeId: targetNodeValue, title: name.replace(/\.[^.]+$/, ''), text: text })
+            } else {
+              const q = new URLSearchParams({ projectId: proj.id, nodeId: sharedBucket ? '__shared__' : targetNode.id, filename: name })
+              const response = await fetch(API + '/upload?' + q.toString(), {
+                method: 'POST',
+                headers: { 'content-type': file.type || 'application/octet-stream' },
+                body: file,
+              })
+              const payload = await response.json().catch(() => ({}))
+              if (!response.ok || payload.ok !== true) throw new Error(payload.message || ('HTTP ' + response.status))
+              if (live.current && payload.library) setLib(payload.library)
+            }
+            flash(fill(tRef.current, 'notice.uploaded', { name: name }))
+            setError('')
+          } catch (e) {
+            setError(tRef.current('error.upload') + '：' + name + ' — ' + String((e && e.message) || e))
+          } finally {
+            if (live.current) setBusy('')
+          }
+        }
+      }, [lib, projectId, nodeId, act, flash])
+
+      const importFromUrls = useCallback(async (urls) => {
+        if (!Array.isArray(urls) || urls.length === 0) {
+          setError(tRef.current('error.dropUrl'))
+          return
+        }
+        for (const url of urls) {
+          setBusy(tRef.current('add.importing'))
+          try {
+            const file = await fileFromUrl(url, tRef.current('error.dropType'))
+            await uploadFiles([file])
+            setError('')
+          } catch (e) {
+            setError(fill(tRef.current, 'error.drop', { msg: String((e && e.message) || e) }))
+          } finally {
+            if (live.current) setBusy('')
+          }
+        }
+      }, [uploadFiles])
+
+      const submitProjectForm = async () => {
+        if (!projectForm) return
+        const name = projectForm.name.trim()
+        if (name === '') { setError(tRef.current('project.nameRequired')); return }
+        try {
+          if (projectForm.mode === 'create') {
+            const payload = await act({ action: 'project.create', name: name })
+            const created = payload.result && payload.result.project
+            if (created) { setNodeId(null); setProjectId(created.id) }
+            flash(tRef.current('notice.projectCreated'))
+          } else {
+            await act({ action: 'project.rename', id: projectForm.id, name: name })
+            flash(tRef.current('notice.saved'))
+          }
+          setProjectForm(null); setError('')
+        } catch (e) { setError(String((e && e.message) || e)) }
+      }
+      const deleteProject = async (target) => {
+        if (!window.confirm(fill(tRef.current, 'confirm.deleteProject', { name: target.name }))) return
+        try { await act({ action: 'project.delete', id: target.id }); flash(tRef.current('notice.deleted')); setError('') } catch (e) { setError(String((e && e.message) || e)) }
+      }
+      const submitNodeForm = async () => {
+        if (!nodeForm || !project) return
+        const name = nodeForm.name.trim()
+        if (name === '') { setError(tRef.current('node.nameRequired')); return }
+        try {
+          if (nodeForm.mode === 'create') {
+            const payload = await act({ action: 'node.create', projectId: project.id, name: name })
+            const created = payload.result && payload.result.node
+            if (created) setNodeId(created.id)
+            flash(tRef.current('notice.nodeCreated'))
+          } else {
+            await act({ action: 'node.rename', id: nodeForm.id, name: name })
+            flash(tRef.current('notice.saved'))
+          }
+          setNodeForm(null); setError('')
+        } catch (e) { setError(String((e && e.message) || e)) }
+      }
+      const deleteNode = async (target) => {
+        if (!window.confirm(fill(tRef.current, 'confirm.deleteNode', { name: target.name }))) return
+        try { await act({ action: 'node.delete', id: target.id }); flash(tRef.current('notice.deleted')); setError('') } catch (e) { setError(String((e && e.message) || e)) }
+      }
+      const patchAsset = useCallback(async (id, patch) => {
+        await act({ action: 'asset.update', id: id, patch: patch })
+      }, [act])
+      const deleteAsset = useCallback(async (id) => {
+        await act({ action: 'asset.delete', id: id })
+        if (live.current) setDetailId('')
+        flash(tRef.current('notice.deleted'))
+      }, [act, flash])
+      const insertReference = useCallback((asset) => {
+        const actions = inputActions
+        if (!actions || typeof actions.insertText !== 'function' || typeof actions.captureInsertion !== 'function') {
+          return { ok: false, message: tRef.current('error.noComposer') }
+        }
+        try {
+          const span = actions.captureInsertion()
+          const ok = actions.insertText('\n' + referenceText(asset, lib, tRef.current) + '\n', span)
+          if (!ok) return { ok: false, message: tRef.current('error.pushComposer') }
+        } catch (e) {
+          return { ok: false, message: tRef.current('error.pushComposer') }
+        }
+        flash(tRef.current('notice.referenced'))
+        return { ok: true }
+      }, [inputActions, lib, flash])
+
+      const exportManifest = () => {
+        if (!lib || !project) return
+        const out = []
+        out.push('# AI 视频素材清单 — ' + project.name)
+        out.push('')
+        out.push('导出时间：' + new Date().toLocaleString())
+        out.push('')
+        const buckets = [{ id: '', name: tRef.current('node.shared') }].concat(projectNodes.map((n) => ({ id: n.id, name: n.name })))
+        for (const n of buckets) {
+          const list = lib.assets.filter((a) => a.projectId === project.id && a.nodeId === n.id)
+          out.push('## ' + (n.id === '' ? '' : '节点：') + n.name)
+          out.push('')
+          if (list.length === 0) { out.push('（无素材）'); out.push(''); continue }
+          for (const kind of KINDS) {
+            const group = list.filter((a) => a.kind === kind)
+            if (group.length === 0) continue
+            out.push('### ' + tRef.current('kind.' + kind))
+            out.push('')
+            for (const a of group) {
+              const meta = []
+              if (a.width && a.height) meta.push(a.width + '×' + a.height)
+              if (a.duration) meta.push(fmtDuration(a.duration))
+              if (a.size) meta.push(fmtSize(a.size))
+              if (a.tags && a.tags.length) meta.push(a.tags.join('、'))
+              out.push('- **' + (a.title || a.filename) + '** · ' + tRef.current('status.' + a.status) + (meta.length ? ' · ' + meta.join(' · ') : ''))
+              const p = a.originalPath || a.storedPath || ''
+              if (p) out.push('  - 路径：`' + p + '`')
+              if (a.note) out.push('  - 备注：' + String(a.note).replace(/\n/g, ' '))
+              if (a.kind === 'text') {
+                out.push('  - 正文：')
+                out.push('')
+                out.push('```text')
+                out.push(String(a.text || ''))
+                out.push('```')
+                out.push('')
+              }
+            }
+            out.push('')
+          }
+        }
+        const blob = new Blob([out.join('\n')], { type: 'text/markdown;charset=utf-8' })
+        const url = URL.createObjectURL(blob)
+        const anchor = document.createElement('a')
+        anchor.href = url
+        anchor.download = project.name + '_素材清单.md'
+        document.body.appendChild(anchor)
+        anchor.click()
+        document.body.removeChild(anchor)
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }
+
+      /* -------------------------------- render -------------------------------- */
+
+      const header = h('div', { key: 'head', className: ROOT + '-head' }, [
+        h('span', { key: 'title', className: ROOT + '-title' }, t('panel.title')),
+        h('span', { key: 'count', className: ROOT + '-count' }, fill(t, 'count.assets', { n: scopeAssets.length })),
+        h('button', { key: 'export', type: 'button', className: ROOT + '-ghost', onClick: exportManifest, disabled: !project }, t('panel.export')),
+        h('button', { key: 'refresh', type: 'button', className: ROOT + '-ghost', onClick: () => { void load(false) } }, t('panel.refresh')),
+      ])
+
+      const projectBar = h('div', { key: 'projbar', className: ROOT + '-bar' }, [
+        h('span', { key: 'l', className: ROOT + '-barLabel' }, t('project.label')),
+        h('select', { key: 's', className: ROOT + '-select', value: project ? project.id : '', onChange: (e) => { setNodeId(null); setProjectId(e.target.value) }, disabled: projects.length === 0 },
+          projects.length === 0 ? [h('option', { key: 'none', value: '' }, t('empty.noProject'))] : projects.map((p) => h('option', { key: p.id, value: p.id }, p.name))),
+        h('button', { key: 'new', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm({ mode: 'create', id: '', name: '' }) }, t('project.new')),
+        project ? h('button', { key: 'rename', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm({ mode: 'rename', id: project.id, name: project.name }) }, t('project.rename')) : null,
+        project ? h('button', { key: 'del', type: 'button', className: ROOT + '-ghost', onClick: () => { void deleteProject(project) } }, t('project.delete')) : null,
+      ])
+
+      const projectFormRow = projectForm ? h('div', { key: 'pform', className: ROOT + '-formRow' }, [
+        h('input', { key: 'i', className: ROOT + '-input', autoFocus: true, value: projectForm.name, placeholder: t('project.namePlaceholder'),
+          onChange: (e) => setProjectForm({ ...projectForm, name: e.target.value }),
+          onKeyDown: (e) => { if (e.key === 'Enter') void submitProjectForm(); if (e.key === 'Escape') setProjectForm(null) } }),
+        h('button', { key: 'ok', type: 'button', className: ROOT + '-primary', onClick: () => { void submitProjectForm() } }, t('project.confirm')),
+        h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm(null) }, t('project.cancel')),
+      ]) : null
+
+      const nodeBar = h('div', { key: 'nodes', className: ROOT + '-nodes' }, [
+        h('span', { key: 'l', className: ROOT + '-barLabel' }, t('node.label')),
+        h('button', { key: 'shared', type: 'button', className: ROOT + '-nodeChip', 'data-active': sharedSelected ? 'true' : 'false', title: t('node.sharedOption'), onClick: () => setNodeId('') }, t('node.shared')),
+      ].concat(projectNodes.map((n) => h('button', {
+        key: 'n_' + n.id, type: 'button', className: ROOT + '-nodeChip', 'data-active': !sharedSelected && bucketId === n.id ? 'true' : 'false',
+        title: n.name, onClick: () => setNodeId(n.id),
+      }, n.name))).concat([
+        h('button', { key: 'add', type: 'button', className: ROOT + '-nodeChip ' + ROOT + '-nodeAdd', disabled: !project, onClick: () => setNodeForm({ mode: 'create', id: '', name: '' }) }, t('node.new')),
+        !sharedSelected && node ? h('button', { key: 'rn', type: 'button', className: ROOT + '-mini', onClick: () => setNodeForm({ mode: 'rename', id: node.id, name: node.name }) }, t('node.rename')) : null,
+        !sharedSelected && node ? h('button', { key: 'dn', type: 'button', className: ROOT + '-mini', onClick: () => { void deleteNode(node) } }, t('node.delete')) : null,
+      ]))
+
+      const nodeFormRow = nodeForm ? h('div', { key: 'nform', className: ROOT + '-formRow' }, [
+        h('input', { key: 'i', className: ROOT + '-input', autoFocus: true, value: nodeForm.name, placeholder: t('node.namePlaceholder'),
+          onChange: (e) => setNodeForm({ ...nodeForm, name: e.target.value }),
+          onKeyDown: (e) => { if (e.key === 'Enter') void submitNodeForm(); if (e.key === 'Escape') setNodeForm(null) } }),
+        h('button', { key: 'ok', type: 'button', className: ROOT + '-primary', onClick: () => { void submitNodeForm() } }, t('project.confirm')),
+        h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: () => setNodeForm(null) }, t('project.cancel')),
+      ]) : null
+
+      const tabs = h('div', { key: 'tabs', className: ROOT + '-tabs' }, ['all'].concat(KINDS).map((kind) => h('button', {
+        key: kind, type: 'button', className: ROOT + '-tab', 'data-active': kindFilter === kind ? 'true' : 'false',
+        onClick: () => setKindFilter(kind),
+      }, t('kind.' + kind) + ' ' + String(counts[kind] || 0))))
+
+      const filters = h('div', { key: 'filters', className: ROOT + '-filters' }, [
+        h('input', { key: 'q', type: 'search', className: ROOT + '-search', placeholder: t('search.placeholder'), value: search, onChange: (e) => setSearch(e.target.value) }),
+        h('select', { key: 's', className: ROOT + '-select', value: statusFilter, onChange: (e) => setStatusFilter(e.target.value) },
+          ['all'].concat(STATUSES).map((value) => h('option', { key: value, value: value }, t('status.' + value)))),
+      ])
+
+      let body = null
+      if (loading) {
+        body = h('div', { key: 'loading', className: ROOT + '-empty' }, '…')
+      } else if (visible.length === 0) {
+        body = h('div', { key: 'empty', className: ROOT + '-empty' }, [
+          h('span', { key: 't', className: ROOT + '-emptyTitle' }, scopeAssets.length === 0 ? t('empty.title') : t('empty.filtered')),
+          scopeAssets.length === 0 ? h('span', { key: 'b' }, t('empty.body')) : null,
+        ])
+      } else {
+        body = h('div', { key: 'grid', className: ROOT + '-grid' }, visible.map((asset) => h('button', {
+          key: asset.id, type: 'button', className: ROOT + '-card', title: asset.title || asset.filename || '',
+          draggable: true,
+          onDragStart: (e) => {
+            if (!e.dataTransfer) return
+            dragAssetId.current = asset.id
+            e.dataTransfer.effectAllowed = 'copy'
+            e.dataTransfer.setData('text/plain', referenceText(asset, lib, tRef.current))
+          },
+          onDragEnd: () => { dragAssetId.current = '' },
+          onClick: () => setDetailId(asset.id),
+        }, [
+          h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': asset.kind }, cardThumb(asset, t)),
+          h('div', { key: 'title', className: ROOT + '-cardTitle' }, asset.title || asset.filename || t('kind.' + asset.kind)),
+          h('div', { key: 'badges', className: ROOT + '-cardBadges' }, [
+            h('span', { key: 'k', className: ROOT + '-badge', 'data-kind': asset.kind }, t('kind.' + asset.kind)),
+            h('span', { key: 's', className: ROOT + '-badge', 'data-status': asset.status }, t('status.' + asset.status)),
+            asset.nodeId === '' ? h('span', { key: 'shared', className: ROOT + '-badge' }, t('node.shared')) : null,
+          ]),
+          h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
+        ])))
+      }
+
+      const foot = h('div', { key: 'foot', className: ROOT + '-foot' }, [
+        h('input', { key: 'file', ref: fileInput, type: 'file', multiple: true, accept: 'image/*,audio/*,video/*,.txt,.md,.markdown,.srt', style: { display: 'none' },
+          onChange: (e) => { const picked = e.target.files ? Array.from(e.target.files) : []; e.target.value = ''; if (picked.length > 0) void uploadFiles(picked) } }),
+        h('button', { key: 'add', type: 'button', className: ROOT + '-primary', disabled: !!busy || !project, onClick: () => { if (fileInput.current) fileInput.current.click() } }, t('add.files')),
+        h('button', { key: 'text', type: 'button', className: ROOT + '-ghost', disabled: !!busy || !project, onClick: () => setScriptEditor({ mode: 'create', title: '', text: '' }) }, t('add.script')),
+        h('span', { key: 'hint', className: ROOT + '-footHint' }, busy !== '' ? busy : t('add.dropHint')),
+      ])
+
+      return h('div', {
+        className: ROOT,
+        onDragEnter: (e) => { if (dragAssetId.current !== '' || !hasPayload(e)) return; e.preventDefault(); dragDepth.current += 1; setDragOver(true) },
+        onDragOver: (e) => { if (dragAssetId.current !== '' || !hasPayload(e)) return; e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy' },
+        onDragLeave: (e) => { if (dragAssetId.current !== '' || !hasPayload(e)) return; dragDepth.current = Math.max(0, dragDepth.current - 1); if (dragDepth.current === 0) setDragOver(false) },
+        onDrop: (e) => {
+          if (dragAssetId.current !== '') { e.preventDefault(); dragAssetId.current = ''; return }
+          if (!hasPayload(e)) return
+          e.preventDefault(); dragDepth.current = 0; setDragOver(false)
+          const dt = e.dataTransfer
+          if (!dt) return
+          const files = dt.files && dt.files.length > 0 ? Array.from(dt.files) : []
+          if (files.length > 0) { void uploadFiles(files); return }
+          const urls = urlsFromTransfer(dt)
+          if (urls.length > 0) { void importFromUrls(urls); return }
+          setError(tRef.current('error.dropUrl'))
+        },
+      }, [
+        h('style', { key: 'css' }, CSS),
+        header,
+        projectBar,
+        projectFormRow,
+        nodeBar,
+        nodeFormRow,
+        tabs,
+        filters,
+        error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert' }, error) : null,
+        notice !== '' ? h('div', { key: 'notice', className: ROOT + '-notice', role: 'status' }, notice) : null,
+        h('div', { key: 'body', className: ROOT + '-body' }, body),
+        foot,
+        dragOver ? h('div', { key: 'drop', className: ROOT + '-drop' }, t('add.dropHint')) : null,
+        detailAsset ? h(DetailModal, {
+          key: 'detail_' + detailAsset.id,
+          asset: detailAsset, projects: projects, nodes: lib.nodes, t: t,
+          onClose: () => setDetailId(''),
+          onPatch: patchAsset,
+          onDelete: deleteAsset,
+          onReference: insertReference,
+          onEditScript: (asset) => { setDetailId(''); setScriptEditor({ mode: 'edit', id: asset.id, title: asset.title, text: asset.text || '' }) },
+        }) : null,
+        scriptEditor ? h(ScriptEditor, {
+          key: 'script_' + scriptEditor.mode + '_' + (scriptEditor.id || 'new'),
+          editor: scriptEditor, t: t,
+          onClose: () => setScriptEditor(null),
+          onSave: async (title, text) => {
+            if (scriptEditor.mode === 'create') {
+              await act({ action: 'text.create', projectId: project ? project.id : '', nodeId: bucketId, title: title, text: text })
+            } else {
+              await act({ action: 'text.update', id: scriptEditor.id, title: title, text: text })
+            }
+            flash(tRef.current('notice.scriptSaved'))
+            setScriptEditor(null)
+          },
+        }) : null,
+      ])
+    }
+
+    /* --------------------------------- artwork -------------------------------- */
+
+    function Glyph(props) {
+      const size = props.size || 16
+      return h('svg', { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true, style: { display: 'block' } }, [
+        h('rect', { key: 'a', x: 1.5, y: 3, width: 13, height: 10, rx: 2, stroke: 'currentColor', strokeWidth: 1.3 }),
+        h('path', { key: 'b', d: 'M6.6 6.2l3.4 1.8-3.4 1.8V6.2z', fill: 'currentColor' }),
+        h('path', { key: 'c', d: 'M4.2 1.6v2.6M11.8 1.6v2.6', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round' }),
+      ])
+    }
+
+    function VideoAssetsTitle(props) {
+      const t = translator(props)
+      return h(React.Fragment, null, [
+        h('span', { key: 'icon', style: { display: 'inline-flex', marginInlineEnd: 6 } }, h(Glyph, { size: 14 })),
+        h('span', { key: 'label' }, t('tab.title')),
+      ])
+    }
+
+    /* ---------------------------------- apply --------------------------------- */
+
+    return {
+      inject: ['slots', 'sidebarRightTabs', 'sidebarRight', 'locale'],
+      apply(ctx) {
+        const tr = ctx.locale.bind(NS)
+        ctx.effect(() => ctx.locale.register(NS, { zh: ZH, en: EN }), 'video-assets: dictionaries')
+        const definition = {
+          id: PKG,
+          kind: KIND,
+          priority: 'extension',
+          title: () => tr('tab.title'),
+          guide: [{
+            id: 'video-assets',
+            order: 46,
+            title: () => tr('guide.title'),
+            description: () => tr('guide.description'),
+            icon: Glyph,
+          }],
+        }
+        ctx.effect(() => {
+          const disposers = []
+          disposers.push(ctx.sidebarRightTabs.register(definition))
+          disposers.push(ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
+            name: 'sidebar.right.pane.tab',
+            key: PKG,
+            locale: NS,
+            inject: (sessionId) => ({ sessionId: sessionId }),
+          }, VideoAssetsPanel)))
+          disposers.push(ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({
+            name: 'sidebar.right.pane.tab.title',
+            key: PKG,
+            locale: NS,
+          }, VideoAssetsTitle)))
+          return () => {
+            for (let i = disposers.length - 1; i >= 0; i -= 1) {
+              try { disposers[i]() } catch { /* keep releasing the rest */ }
+            }
+          }
+        }, 'video-assets: tab')
+      },
+    }
+  },
+})

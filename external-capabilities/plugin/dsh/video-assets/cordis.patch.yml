@@ -1,0 +1,5 @@
+# AI 视频素材面板：Host 路由 + 素材库存储 + Agent 工具 video_asset；Client 右侧栏 tab。
+# 数据目录：<DSH_HOME>/storages/video-assets/（library.json + files/）。无配置项。
+- insert:
+    - id: dsh-video-assets
+      name: "@lyra_wang/dsh-video-assets"

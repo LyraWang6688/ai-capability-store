@@ -409,3 +409,17 @@ capabilities:
     permissions: "只读取用户主动在侧边栏打开的视频文件完整字节（受 Host maxFileBytes 上限，默认 32 MiB）；Blob URL 仅在当前页面内存，不写磁盘、不联网。需要 DSH 桌面端侧边栏 document preview 与 documentPreviews 服务；浏览器不支持的视频编码会显示错误，可点头部「打开」交给系统播放器。"
     commerce: {charge: free}
     notes: "自研、Store-managed。首次登记（2026-12-17）：全新资产，未进入过版本控制，按 first-publish §0② 直接复制，无历史可迁。实现基于 DSH 0.3.0-rc.3 的 dsh-client-ui-sidebar-documentpreview 公开扩展点（ctx.documentPreviews.register + sidebar.right.tab.document keyed slot），官方 ImageBody 的 bytes-complete → Blob URL 模式。与现有 builtin 的图片、PDF、Office 等 renderer 并列；扩展名 priority=extension。当前尚未在当前 DSH desktop profile 装载验证（首次安装的完整权限确认被拒绝），所以 status 取 limited 而非 available。"
+  video-assets:
+    name: video-assets
+    hosting: store-managed
+    provider: lyrawang
+    type: plugin
+    status: limited
+    provider_path: external-capabilities/providers/lyrawang/README.md
+    version: 0.1.0
+    implementation_path: external-capabilities/plugin/dsh/video-assets
+    auth: "无凭据入仓。不联网、不需要账号或 API Key；素材索引与托管文件存在本机 <DSH_HOME>/storages/video-assets/（library.json + files/）。"
+    capabilities: "DSH 右侧栏「视频素材」tab（guide「AI 视频素材」）：按「项目 → 项目共用 / 节点 → 素材」收集 AI 视频制作素材，四类为文本 / 图片 / 音频 / 视频。项目、节点与项目共用素材支持新建 / 改名 / 删除（有素材时禁止删除），默认自动选最近有素材活动的项目与节点。导入：点击多选文件、拖入本地文件、以及把对话里的文本 / 图片 / 音频 / 视频直接拖进面板（解析拖拽文件、text/uri-list、媒体 src 与链接），落到当前选中的「项目共用」或节点；支持新建 / 编辑文本。素材详情：图片 / 视频 / 音频页内预览（媒体路由支持 HTTP Range，原生 video/audio 控件可拖动进度）、标题、状态（待确认 / 已选用 / 已废弃）、标签、备注、所属项目 / 节点 / 项目共用、复制原始路径、删除。项目共用与节点素材都支持「引用到对话框」：详情里一键引用，或把素材卡片拖到输入框，引用块含类型、标题、路径（文本为正文）与项目/节点。类型与状态筛选、全文搜索、导出 Markdown 清单、4 秒轮询同步。Host 四条同源路由（GET /plugins/video-assets/library、POST /action、POST /upload、GET /media）并注册 Host 工具 video_asset（add / add_text / list / update；shared=true 或 node=项目共用 登记项目级共用素材）。"
+    permissions: "只写本插件自己的 <DSH_HOME>/storages/video-assets/（library.json 与 files/ 下的素材副本），不追加会话事件、不读写其他插件状态、不联网。Host 路由走 DSH 连接鉴权；媒体只按库内 assetId 返回（不接受路径参数）；上传上限 2GB，扩展名白名单（文本 txt/md/markdown/srt、图片、音频、视频）；删除项目 / 节点前要求清空其素材；引用只通过 slot 标准 props 的 inputActions 写入当前会话输入框草稿，不自动发送。"
+    commerce: {charge: free}
+    notes: "自研、Store-managed。定位：AI 视频制作会产生关键帧 / 定妆照 / 背景母版、歌词与提示词文本、歌曲与切片音频、OmniHuman 原片 / 样片 / 成片，散落在临时目录且跨会话；本插件按项目与节点沉淀成可预览、可筛选、可引用的素材库，并让智能体生成后通过 video_asset 自动登记。结构示例：项目「福宝和福莱的定妆照」下「项目共用」放整个项目复用的素材（如邯美皮鞋背景母版 v39），节点「这次的歌曲拍摄」放本次制作素材。0.1.0 首次登记验证：（1）Host 集成测试在临时 DSH_HOME + mock ctx 下用真实 HTTP 跑通（30+ 断言：库读取、默认项目 id 稳定、项目 / 节点创建与重名拒绝、原始上传、图片尺寸解析、ffprobe 时长、媒体 200 / Range 206 / 后缀范围 / 416、文本新建与更新、素材编辑与跨项目移动、项目共用素材的 add / list / update / 上传 / 文本、节点删除不受共用素材阻塞、删除守卫、video_asset 工具 add / add_text / list / update、软删除文件清理、0 字节与未知扩展名拒绝、连接鉴权 401、持久化）；（2）真实 DSH Desktop 0.4.0-rc.1（macOS，浅色主题）实测：新标签页菜单出现「AI 视频素材」；面板内新建项目「福宝和福莱的定妆照」与节点「这次的歌曲拍摄」；调用 video_asset 登记 4 个真实素材（项目共用背景母版图片、节点 KF2A 图片、2A 视频、歌词定稿文本），4 秒轮询后面板自动显示、类型计数正确（全部 3 = 文本 1 + 图片 1 + 视频 1）；图片 / 视频 / 文本详情弹窗与原生播放控件正常，弹窗固定居中不裁剪；（3）点「引用到对话框」把引用块插入当前会话输入框（测试后已清空草稿），拖素材卡片到输入框走同一引用文本。未在 UI 中逐项实测：对话拖入 / 文件选择器上传的真实拖拽手势（Host 上传与 Range 已由 HTTP 测试覆盖）、暗色主题截图、音频播放按钮。status 取 limited：核心面板流程已在真实桌面端验证，但拖拽手势与暗色主题尚未人工/自动化逐项验收。"

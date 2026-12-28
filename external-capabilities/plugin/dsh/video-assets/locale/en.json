@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI video assets panel",
+    "description": "Collect text, images, audio and video of AI video production by project -> shared assets / node in the right sidebar. The \"Video assets\" tab supports creating/renaming/deleting projects, nodes and project-level shared assets; picking or dropping files, dragging text/images/audio/video straight from the chat; creating and editing text; in-page preview of images/video/audio; status (pending/selected/dropped), tags and notes; every asset (including project-level shared ones) can be referenced into the chat composer with one click or by dragging its card into the input; copying paths and exporting a Markdown manifest. The host tool video_asset lets the agent register generated assets automatically (add / add_text / list / update, including shared project assets). Files are copied to <DSH_HOME>/storages/video-assets on this machine; no network access."
+  }
+}
