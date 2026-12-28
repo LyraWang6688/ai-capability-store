@@ -427,12 +427,6 @@ window.__ModuleLoader__.load({
       '.dsh-video-assets-scriptSnippet{padding:8px;font-size:10.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:pre-wrap;word-break:break-word;',
       '  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;width:100%}',
       '.dsh-video-assets-cardTitle{padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.dsh-video-assets-cardBadges{display:flex;align-items:center;gap:3px;padding:0 7px;flex-wrap:wrap}',
-      '.dsh-video-assets-badge{flex:none;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);border-radius:999px;padding:0 5px;font-size:10px;line-height:14px;color:var(--dsw-alias-label-secondary,#b9b9c0)}',
-      '.dsh-video-assets-badge[data-kind="image"]{color:var(--dsw-alias-label-primary,#e8e8ea)}',
-      '.dsh-video-assets-badge[data-status="approved"]{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
-      '.dsh-video-assets-badge[data-status="pending"]{border-style:dashed}',
-      '.dsh-video-assets-badge[data-status="rejected"]{opacity:.55;text-decoration:line-through}',
       '.dsh-video-assets-cardMeta{padding:0 7px;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}',
       '.dsh-video-assets-empty{padding:30px 12px;text-align:center;color:var(--dsw-alias-label-tertiary,#9a9aa2);font-size:12px;line-height:1.7}',
       '.dsh-video-assets-emptyTitle{display:block;font-size:13px;color:var(--dsw-alias-label-secondary,#b9b9c0);margin-bottom:6px}',
@@ -1163,11 +1157,6 @@ window.__ModuleLoader__.load({
         }, [
           h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': asset.kind }, cardThumb(asset, t)),
           h('div', { key: 'title', className: ROOT + '-cardTitle' }, asset.title || asset.filename || t('kind.' + asset.kind)),
-          h('div', { key: 'badges', className: ROOT + '-cardBadges' }, [
-            h('span', { key: 'k', className: ROOT + '-badge', 'data-kind': asset.kind }, t('kind.' + asset.kind)),
-            h('span', { key: 's', className: ROOT + '-badge', 'data-status': asset.status }, t('status.' + asset.status)),
-            asset.taskId === '' ? h('span', { key: 'shared', className: ROOT + '-badge' }, t('task.shared')) : null,
-          ]),
           h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
         ])))
       }

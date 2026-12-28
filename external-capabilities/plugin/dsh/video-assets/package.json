@@ -1,6 +1,6 @@
 {
   "name": "@lyra_wang/dsh-video-assets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AI 视频素材面板：在 DSH 右侧栏按「项目 → 节点」收集 AI 视频制作过程中的图片、脚本、音频和视频。",
   "license": "MIT",
   "type": "module",
