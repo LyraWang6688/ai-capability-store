@@ -416,7 +416,7 @@ capabilities:
     type: plugin
     status: limited
     provider_path: external-capabilities/providers/lyrawang/README.md
-    version: 0.1.1
+    version: 0.1.2
     implementation_path: external-capabilities/plugin/dsh/video-assets
     auth: "无凭据入仓。不联网、不需要账号或 API Key；素材索引与托管文件存在本机 <DSH_HOME>/storages/video-assets/（library.json + files/）。"
     capabilities: "DSH 右侧栏「视频素材」tab（guide「AI 视频素材」）：按项目制收集 AI 视频制作素材——项目 → 母版（所有任务都要参考的共用素材，如定妆照、邯美皮鞋背景母版）/ 任务（如这次的歌曲拍摄）→ 文本 / 图片 / 音频 / 视频。项目、母版与任务支持新建 / 改名 / 删除（有素材时禁止删除并提示数量），默认自动选最近有素材活动的项目与任务。每个任务可填 5 个社交平台发布链接：微信公众号、微信视频号、小红书、汽水音乐、抖音（「发布链接」弹窗保存后显示为可点击芯片，并写入导出清单）。导入：点击多选文件、拖入本地文件、以及把对话里的内容直接拖进面板（选中文本存为文本素材；图片/音频/视频/文本链接按拖拽文件、text/uri-list、媒体 src/链接解析入库）；支持新建 / 编辑文本。素材详情：图片 / 视频 / 音频页内预览（媒体路由支持 HTTP Range、原生控件）、标题、状态（待确认 / 已选用 / 已废弃）、标签、备注、所属项目 / 任务 / 母版、复制原始路径（上传素材显示库内路径）、删除。母版与任务素材都支持「引用到对话框」（详情按钮或拖卡片到输入框）。类型与状态筛选、全文搜索、导出项目清单（含任务发布链接）、4 秒轮询同步。Host 四条同源路由（GET /plugins/video-assets/library、POST /action、POST /upload、GET /media）与 Host 工具 video_asset（add / add_text / list / update / task_update；master=true 或 task=母版 表示母版）。"
