@@ -1,0 +1,5 @@
+# AI 创作工作台：Host 路由 + 素材库存储 + Agent 工具 ai_creation_asset；Client 右侧栏 tab。
+# 数据目录：<DSH_HOME>/storages/video-assets/（library.json + files/）。无配置项。
+- insert:
+    - id: ai-creation-studio
+      name: "@lyra_wang/dsh-ai-creation-studio"

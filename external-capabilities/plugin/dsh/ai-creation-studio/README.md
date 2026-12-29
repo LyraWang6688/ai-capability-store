@@ -1,6 +1,6 @@
-# AI 视频素材面板（video-assets）
+# AI 创作工作台（ai-creation-studio）
 
-DSH 右侧栏里的 AI 视频制作素材库，按项目制管理：**项目 → 母版 / 任务 → 文本、图片、音频、视频**。母版和任务素材一视同仁：都能拖入、都能引用到对话框；每个任务还带 5 个社交平台发布链接。
+DSH 右侧栏里的 AI 创作素材库，按项目制管理：**项目 → 母版 / 任务 → 文本、图片、音频、视频**。母版和任务素材一视同仁：都能拖入、都能引用到对话框；每个任务还带 5 个社交平台发布链接。
 
 ## 结构
 
@@ -14,9 +14,9 @@ DSH 右侧栏里的 AI 视频制作素材库，按项目制管理：**项目 →
 
 ## 入口与用法
 
-右侧栏 tab 名：**视频素材**（guide 标题「AI 视频素材」）。4 秒轮询同步智能体登记的新素材（顶部「刷新」可立即拉取）。
+右侧栏 tab 名：**AI 创作**（guide 与面板标题「AI 创作工作台」）。4 秒轮询同步智能体登记的新素材（顶部「刷新」可立即拉取）。
 
-1. 顶部是**项目卡片**（封面 + 项目名 + 任务数/素材数）；**点击**项目卡片进入项目，点「切换项目」回到项目列表。可新建 / 重命名 / 删除项目（项目里还有素材时不能删）。
+1. 顶部是**项目卡片**（封面 + 项目名 + 任务数/素材数）；**点击**项目卡片进入项目，点「切换项目」回到项目列表。可新建 / 重命名 / 删除项目（项目里还有素材时不能删）。**不会自动生成「默认项目」或「默认任务」**：库为空时显示「还没有项目」，新建项目后也需要自己点「＋ 任务」创建任务。
 2. 进入项目后，**母版固定展示**在项目下方（缩略图条，整个项目通用，不随任务切换）；可点击看详情，也可拖到对话框引用。
 3. **任务卡片**（封面 + 任务名 + 素材数）可点击切换；可新建 / 改名 / 删除任务 / 填发布链接（任务里还有素材时不能删）。
 4. **封面图**：项目卡片和任务卡片各有一张封面；点「设置封面 / 更换封面」从已有图片素材里选一张（可清除）。项目封面从该项目所有图片素材选，任务封面从该任务图片 + 母版图片里选；没有图片素材时显示「暂无封面」。
@@ -32,7 +32,7 @@ DSH 右侧栏里的 AI 视频制作素材库，按项目制管理：**项目 →
 11. **引用到对话框**（母版与任务素材都支持）：详情里点「引用到对话框」，或把素材卡片拖到对话框输入框；文件类引用含【素材引用 · 类型】标题 + 路径 + 项目/任务，文本素材引用含正文。
 12. **导出项目清单**：把当前项目按母版 + 各任务生成 Markdown 清单（任务含发布链接；素材含路径、状态、标签、备注、文本正文）。
 
-## Host 工具 `video_asset`
+## Host 工具 `ai_creation_asset`
 
 | action | 作用 |
 |---|---|
@@ -42,7 +42,7 @@ DSH 右侧栏里的 AI 视频制作素材库，按项目制管理：**项目 →
 | `update` | 按素材 `id` 改标题/状态/标签/备注/正文，或用 `project` / `task` / `master: true` 移动归属 |
 | `task_update` | 设置某任务的 `publishLinks`（`wechat_mp` / `wechat_channels` / `xiaohongshu` / `qishui` / `douyin`，只改传入的键）与 `note` |
 
-`add` / `add_text` 遇到不存在的项目名或任务名自动创建；`master: true` 或 `task: "母版"` 表示母版。`status` 同时用于任务内分区：`pending`（草稿，新素材默认）/ `approved`（定稿）/ `rejected`（已废弃，UI 归入草稿区）。
+`add` / `add_text` 遇到不存在的项目名或任务名自动创建；`master: true` 或 `task: "母版"` 表示母版。不会自动生成默认项目或默认任务：省略 `project` 时用第一个项目（没有则报错）；省略 `task` 时用第一个任务（项目还没有任务时需传 `task` 或 `master: true`）。`status` 同时用于任务内分区：`pending`（草稿，新素材默认）/ `approved`（定稿）/ `rejected`（已废弃，UI 归入草稿区）。
 
 例子：
 
@@ -57,14 +57,14 @@ DSH 右侧栏里的 AI 视频制作素材库，按项目制管理：**项目 →
 
 | 路由 | 说明 |
 |---|---|
-| `GET /plugins/video-assets/library` | 读取整个库（projects / tasks / assets，素材带 `storedPath`） |
-| `POST /plugins/video-assets/action` | `project.create/rename/setCover/delete`、`task.create/rename/update/setCover/delete`（`task.update` 可改 `publishLinks`、`note`、`name`）、`asset.update/delete`、`text.create/update` |
-| `POST /plugins/video-assets/upload?projectId=…&taskId=…&filename=…` | 原始字节流上传；`taskId=__shared__` 表示母版 |
-| `GET /plugins/video-assets/media?assetId=…` | 返回库内文件（只按 assetId；支持 HTTP Range / 206、HEAD、416） |
+| `GET /plugins/ai-creation-studio/library` | 读取整个库（projects / tasks / assets，素材带 `storedPath`） |
+| `POST /plugins/ai-creation-studio/action` | `project.create/rename/setCover/delete`、`task.create/rename/update/setCover/delete`（`task.update` 可改 `publishLinks`、`note`、`name`）、`asset.update/delete`、`text.create/update` |
+| `POST /plugins/ai-creation-studio/upload?projectId=…&taskId=…&filename=…` | 原始字节流上传；`taskId=__shared__` 表示母版 |
+| `GET /plugins/ai-creation-studio/media?assetId=…` | 返回库内文件（只按 assetId；支持 HTTP Range / 206、HEAD、416） |
 
 ## 数据与权限
 
-- 数据目录：`<DSH_HOME>/storages/video-assets/`（默认 `~/.dsh/storages/video-assets/`）：`library.json`（projects / tasks / assets；项目与任务含 `coverAssetId`，任务含 `publishLinks`）+ `files/`（素材副本 `<assetId>.<ext>`）。
+- 数据目录：`<DSH_HOME>/storages/video-assets/`（沿用原存储目录，升级不丢数据；默认 `~/.dsh/storages/video-assets/`）：`library.json`（projects / tasks / assets；项目与任务含 `coverAssetId`，任务含 `publishLinks`）+ `files/`（素材副本 `<assetId>.<ext>`）。
 - 素材入库时复制进 `files/`，`originalPath` 保留来源路径；上传素材的路径显示为库内路径。
 - 不联网、不需要账号或 API Key；只读写本插件自己的数据目录；不追加会话事件、不读写其他插件状态。
 - 上传上限 2 GB；扩展名白名单（文本 txt/md/markdown/srt；图片 png/jpg/jpeg/webp/gif/bmp/svg/tif/tiff/avif；音频 wav/mp3/m4a/aac/flac/ogg/opus/aiff；视频 mp4/mov/m4v/webm/mkv/avi/mpg/mpeg）；文本上限 300,000 字符；发布链接每平台上限 2048 字符。
@@ -82,13 +82,13 @@ DSH 右侧栏里的 AI 视频制作素材库，按项目制管理：**项目 →
 ## 安装（发布后）
 
 ```bash
-dsh plugin --profile desktop add @lyra_wang/dsh-video-assets
+dsh plugin --profile desktop add @lyra_wang/dsh-ai-creation-studio
 ```
 
 ## 文件
 
-- `index.js` — Host：存储（library.json + files/）、四条路由、`video_asset` 工具（add / add_text / list / update / task_update）、图片尺寸与 ffprobe 时长探测、数据迁移。
+- `index.js` — Host：存储（library.json + files/）、四条路由、`ai_creation_asset` 工具（add / add_text / list / update / task_update）、图片尺寸与 ffprobe 时长探测、数据迁移。
 - `client.js` — Client：右侧栏 tab 面板，中英 locale，主题 token 样式，任务发布链接弹窗，卡片拖拽与引用输入框，未保存确认 / Esc 关闭等。
 - `locale/zh.json`、`locale/en.json` — 插件元信息。
-- `cordis.patch.yml` — `id: dsh-video-assets` 插入插件。
+- `cordis.patch.yml` — `id: ai-creation-studio` 插入插件。
 - `icon.svg` — 插件图标。
