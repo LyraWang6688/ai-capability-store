@@ -1,5 +1,5 @@
 /**
- * Host half of the AI video assets panel (video-assets).
+ * Host half of the AI creation panel (video-assets).
  *
  * Hierarchy: project -> task -> asset (image | script | audio | video).
  * Data lives in <DSH_HOME>/storages/video-assets/: library.json + files/ (copies).
@@ -27,8 +27,6 @@ const FILES_DIR = join(STORE_DIR, 'files')
 const KINDS = ['text', 'image', 'audio', 'video']
 const STATUSES = ['pending', 'approved', 'rejected']
 const PLATFORMS = ['wechat_mp', 'wechat_channels', 'xiaohongshu', 'qishui', 'douyin']
-const DEFAULT_PROJECT = '默认项目'
-const DEFAULT_TASK = '默认任务'
 const LIMITS = {
   projectName: 80,
   taskName: 80,
@@ -108,16 +106,8 @@ function makeTask(projectId, name) {
   const ts = nowIso()
   return { id: newId('n'), projectId, name, note: '', coverAssetId: '', publishLinks: emptyLinks(), createdAt: ts, updatedAt: ts }
 }
-/** Stable first-run ids so an un-persisted empty library reads the same twice. */
-function freshDefault() {
-  const ts = nowIso()
-  const project = { id: 'p_default', name: DEFAULT_PROJECT, note: '', coverAssetId: '', createdAt: ts, updatedAt: ts }
-  const task = { id: 'n_default', projectId: project.id, name: DEFAULT_TASK, note: '', coverAssetId: '', publishLinks: emptyLinks(), createdAt: ts, updatedAt: ts }
-  return { project, task }
-}
 function emptyLibrary() {
-  const { project, task } = freshDefault()
-  return { version: 1, projects: [project], tasks: [task], assets: [], updatedAt: nowIso() }
+  return { version: 1, projects: [], tasks: [], assets: [], updatedAt: nowIso() }
 }
 /** '' / '__shared__' / 'shared' / '母版' all mean the project-level shared bucket. */
 function isSharedRef(value) {
@@ -176,18 +166,10 @@ function normalizeLibrary(raw) {
     if (typeof asset.taskId !== 'string') asset.taskId = typeof asset.nodeId === 'string' ? asset.nodeId : ''
     if ('nodeId' in asset) delete asset.nodeId
   }
-  if (lib.projects.length === 0) {
-    const seeded = freshDefault()
-    lib.projects.push(seeded.project)
-    lib.tasks.push(seeded.task)
-  }
   const projectIds = new Set(lib.projects.map((p) => p.id))
   lib.tasks = lib.tasks.filter((n) => projectIds.has(n.projectId))
-  for (const project of lib.projects) {
-    if (!lib.tasks.some((n) => n.projectId === project.id)) lib.tasks.push(makeTask(project.id, DEFAULT_TASK))
-  }
   for (const asset of lib.assets) {
-    if (!projectIds.has(asset.projectId)) asset.projectId = lib.projects[0].id
+    if (!projectIds.has(asset.projectId) && lib.projects.length > 0) asset.projectId = lib.projects[0].id
     const tasks = lib.tasks.filter((n) => n.projectId === asset.projectId)
     if (typeof asset.taskId !== 'string') asset.taskId = ''
     if (asset.taskId !== '' && !tasks.some((n) => n.id === asset.taskId)) asset.taskId = ''
@@ -265,17 +247,27 @@ function findTask(lib, projectId, ref) {
 }
 function ensureProject(lib, ref) {
   const key = cleanRef(ref)
-  const existing = key === '' ? lib.projects[0] : findProject(lib, key)
+  if (key === '') {
+    const first = lib.projects[0] || null
+    if (!first) throw new Error('还没有项目，请先指定项目名称')
+    return first
+  }
+  const existing = findProject(lib, key)
   if (existing) return existing
-  const project = makeProject(key || DEFAULT_PROJECT)
+  const project = makeProject(key)
   lib.projects.push(project)
-  lib.tasks.push(makeTask(project.id, DEFAULT_TASK))
   return project
 }
 function ensureTask(lib, project, ref) {
-  const existing = findTask(lib, project.id, ref)
+  const key = cleanRef(ref)
+  if (key === '') {
+    const first = tasksOf(lib, project.id)[0] || null
+    if (!first) throw new Error('这个项目还没有任务，请指定任务名称（或 master:true 放到母版）')
+    return first
+  }
+  const existing = findTask(lib, project.id, key)
   if (existing) return existing
-  const task = makeTask(project.id, cleanRef(ref) || DEFAULT_TASK)
+  const task = makeTask(project.id, key)
   lib.tasks.push(task)
   return task
 }
@@ -561,7 +553,6 @@ async function applyAction(body) {
     assertUniqueProject(lib, name)
     const project = makeProject(name)
     lib.projects.push(project)
-    lib.tasks.push(makeTask(project.id, DEFAULT_TASK))
     result = { project }
   } else if (action === 'project.rename') {
     const project = findProject(lib, body.id)
@@ -584,11 +575,6 @@ async function applyAction(body) {
     const taskIds = new Set(tasksOf(lib, project.id).map((n) => n.id))
     lib.tasks = lib.tasks.filter((n) => !taskIds.has(n.id))
     lib.projects = lib.projects.filter((p) => p.id !== project.id)
-    if (lib.projects.length === 0) {
-      const seeded = freshDefault()
-      lib.projects.push(seeded.project)
-      lib.tasks.push(seeded.task)
-    }
     result = { deleted: project.id }
   } else if (action === 'task.create') {
     const project = lib.projects.find((p) => p.id === body.projectId)
@@ -631,7 +617,6 @@ async function applyAction(body) {
     if (!task) throw new Error('任务不存在')
     if (lib.assets.some((a) => a.taskId === task.id)) throw new Error('任务里还有素材，清空素材后才能删除任务')
     lib.tasks = lib.tasks.filter((n) => n.id !== task.id)
-    if (!lib.tasks.some((n) => n.projectId === task.projectId)) lib.tasks.push(makeTask(task.projectId, DEFAULT_TASK))
     result = { deleted: task.id }
   } else if (action === 'asset.update') {
     const asset = lib.assets.find((a) => a.id === body.id)
@@ -876,13 +861,13 @@ export function apply(ctx) {
   /* ----------------------------- agent tool ----------------------------- */
   const tool = {
     name: 'video_asset',
-    description: 'Register and browse assets in the user\'s "AI 视频素材" panel (DSH right sidebar). Assets are organised as project -> (母版 masters | 任务 task) -> asset, with asset kinds text / image / audio / video. Use action=add to register a local file (copied into the panel\'s managed library, original path kept), action=add_text to save text content (lyrics, storyboard, prompt), action=list to browse assets/tasks, action=update to change an asset\'s title/status (pending | approved | rejected)/tags/note/project/task, action=task_update to set a task\'s social publish links (微信公众号 / 微信视频号 / 小红书 / 汽水音乐 / 抖音) or note. Projects and tasks are created on demand by name when adding. Masters (母版) are assets every task references, e.g. character sheets or the storefront background master: register them with master=true (or task="母版"). Task-specific material goes under a task name such as "这次的歌曲拍摄". Example: project="福宝和福莱", master=true for the common background, task="这次的歌曲拍摄" for the shot clips.',
+    description: 'Register and browse assets in the user\'s "AI 创作" panel (DSH right sidebar). Assets are organised as project -> (母版 masters | 任务 task) -> asset, with asset kinds text / image / audio / video. Use action=add to register a local file (copied into the panel\'s managed library, original path kept), action=add_text to save text content (lyrics, storyboard, prompt), action=list to browse assets/tasks, action=update to change an asset\'s title/status (pending | approved | rejected)/tags/note/project/task, action=task_update to set a task\'s social publish links (微信公众号 / 微信视频号 / 小红书 / 汽水音乐 / 抖音) or note. Projects and tasks are created on demand by name when adding. Masters (母版) are assets every task references, e.g. character sheets or the storefront background master: register them with master=true (or task="母版"). Task-specific material goes under a task name such as "这次的歌曲拍摄". Example: project="福宝和福莱", master=true for the common background, task="这次的歌曲拍摄" for the shot clips.',
     parameters: {
       type: 'object',
       properties: {
         action: { type: 'string', enum: ['add', 'add_text', 'list', 'update', 'task_update'], description: 'add: register a local file by path. add_text: save a text asset (lyrics, storyboard, prompt). list: query assets and tasks. update: modify an existing asset. task_update: set a task\'s publishLinks/note.' },
-        project: { type: 'string', description: 'Project name or id. For add/add_text a missing project name is created. For list: filter by project. Default: 默认项目.' },
-        task: { type: 'string', description: 'Task name or id inside the project. For add/add_text a missing task name is created. For list: filter by task name; pass 母版 (or master=true) to list only project-level master assets. For task_update: the task to update. Default: the project\'s first task.' },
+        project: { type: 'string', description: 'Project name or id. For add/add_text a missing project name is created. For list: filter by project; if omitted uses the first project (no default project is auto-created).' },
+        task: { type: 'string', description: 'Task name or id inside the project. For add/add_text a missing task name is created; if omitted uses the first task, and a project with no tasks requires a task name or master=true (no default task is auto-created). For list: filter by task name; pass 母版 (or master=true) to list only project-level master assets. For task_update: the task to update. Default: the project\'s first task.' },
         master: { type: 'boolean', description: 'true puts the asset (or moves an updated asset) into 母版 (project-level masters shared by all tasks), e.g. a background master or character sheet.' },
         path: { type: 'string', description: 'Absolute path of the local file to register (action=add).' },
         kind: { type: 'string', enum: ['text', 'image', 'audio', 'video'], description: 'Asset kind; inferred from the extension when omitted.' },

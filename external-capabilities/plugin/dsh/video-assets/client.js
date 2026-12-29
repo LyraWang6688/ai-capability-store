@@ -24,11 +24,11 @@ window.__ModuleLoader__.load({
     /* --------------------------------- copy --------------------------------- */
 
     const ZH = {
-      'tab.title': '视频素材',
-      'tab.description': 'AI 视频制作素材库：文本、图片、音频、视频',
-      'guide.title': 'AI 视频素材',
-      'guide.description': '按项目、母版与任务收集 AI 视频制作中的文本、图片、音频、视频',
-      'panel.title': 'AI 视频素材',
+      'tab.title': 'AI 创作',
+      'tab.description': 'AI 创作素材库：文本、图片、音频、视频',
+      'guide.title': 'AI 创作',
+      'guide.description': '按项目、母版与任务收集 AI 创作中的文本、图片、音频、视频',
+      'panel.title': 'AI 创作',
       'panel.refresh': '刷新',
       'panel.export': '导出项目清单',
       'project.label': '项目',
@@ -72,6 +72,7 @@ window.__ModuleLoader__.load({
       'detail.stageLabel': '分区',
       'error.selectTask': '请先点击一个任务卡片，再添加素材',
       'empty.selectTask': '点击上方任务卡片查看素材',
+      'empty.noTask': '这个项目还没有任务，点「＋ 任务」新建一个',
       'kind.all': '全部',
       'kind.image': '图片',
       'kind.text': '文本',
@@ -168,11 +169,11 @@ window.__ModuleLoader__.load({
     }
 
     const EN = {
-      'tab.title': 'Video assets',
-      'tab.description': 'AI video production library: text, images, audio, video',
-      'guide.title': 'AI video assets',
-      'guide.description': 'Collect text, images, audio and video of AI video production by project, masters and task',
-      'panel.title': 'AI video assets',
+      'tab.title': 'AI Creation',
+      'tab.description': 'AI creation library: text, images, audio, video',
+      'guide.title': 'AI Creation',
+      'guide.description': 'Collect text, images, audio and video of AI creation by project, masters and task',
+      'panel.title': 'AI Creation',
       'panel.refresh': 'Refresh',
       'panel.export': 'Export project list',
       'project.label': 'Project',
@@ -216,6 +217,7 @@ window.__ModuleLoader__.load({
       'detail.stageLabel': 'Zone',
       'error.selectTask': 'Select a task card first, then add assets',
       'empty.selectTask': 'Click a task card above to view its assets',
+      'empty.noTask': 'No tasks in this project yet — click "+ Task" to create one',
       'kind.all': 'All',
       'kind.image': 'Image',
       'kind.text': 'Text',
@@ -1102,7 +1104,7 @@ window.__ModuleLoader__.load({
       const exportManifest = () => {
         if (!lib || !project) return
         const out = []
-        out.push('# AI 视频素材清单 — ' + project.name)
+        out.push('# AI 创作素材清单 — ' + project.name)
         out.push('')
         out.push('导出时间：' + new Date().toLocaleString())
         out.push('')
@@ -1258,7 +1260,9 @@ window.__ModuleLoader__.load({
         h('button', { key: 'new', type: 'button', className: ROOT + '-ghost', onClick: () => setTaskForm({ mode: 'create', id: '', name: '' }) }, t('task.new')),
       ]) : null
 
-      const taskCards = project ? h('div', { key: 'tasks', className: ROOT + '-strip' }, projectTasks.map((n) => {
+      const taskCards = !project ? null : projectTasks.length === 0
+        ? h('div', { key: 'noTasks', className: ROOT + '-stripEmpty' }, t('empty.noTask'))
+        : h('div', { key: 'tasks', className: ROOT + '-strip' }, projectTasks.map((n) => {
         const cover = lib && n.coverAssetId ? lib.assets.find((a) => a.id === n.coverAssetId) : null
         const count = lib ? lib.assets.filter((a) => a.taskId === n.id).length : 0
         return h('button', {
@@ -1269,7 +1273,7 @@ window.__ModuleLoader__.load({
           h('div', { key: 'title', className: ROOT + '-cardTitle' }, n.name),
           h('div', { key: 'meta', className: ROOT + '-cardMeta' }, fill(t, 'task.meta', { n: String(count) })),
         ])
-      })) : null
+      }))
 
       const taskActions = task ? h('div', { key: 'tacts', className: ROOT + '-bar' }, [
         h('button', { key: 'cover', type: 'button', className: ROOT + '-mini', onClick: () => setCoverPicker({ kind: 'task', id: task.id, title: fill(t, 'cover.titleTask', { name: task.name }) }) }, taskCover ? t('cover.change') : t('cover.set')),
@@ -1318,7 +1322,7 @@ window.__ModuleLoader__.load({
       } else if (!project) {
         body = h('div', { key: 'pickProject', className: ROOT + '-empty' }, t('project.selectHint'))
       } else if (!task) {
-        body = h('div', { key: 'pickTask', className: ROOT + '-empty' }, t('empty.selectTask'))
+        body = h('div', { key: 'pickTask', className: ROOT + '-empty' }, projectTasks.length === 0 ? t('empty.noTask') : t('empty.selectTask'))
       } else if (visible.length === 0 && (kindFilter !== 'all' || search.trim() !== '')) {
         body = h('div', { key: 'empty', className: ROOT + '-empty' }, [
           h('span', { key: 't', className: ROOT + '-emptyTitle' }, t('empty.filtered')),
@@ -1347,7 +1351,7 @@ window.__ModuleLoader__.load({
           onChange: (e) => { const picked = e.target.files ? Array.from(e.target.files) : []; e.target.value = ''; if (picked.length > 0) void uploadFiles(picked) } }),
         h('button', { key: 'add', type: 'button', className: ROOT + '-primary', disabled: !!busy || !project || !task, onClick: () => { if (fileInput.current) fileInput.current.click() } }, t('add.files')),
         h('button', { key: 'text', type: 'button', className: ROOT + '-ghost', disabled: !!busy || !project || !task, onClick: () => setScriptEditor({ mode: 'create', title: '', text: '' }) }, t('add.script')),
-        h('span', { key: 'hint', className: ROOT + '-footHint' }, busy !== '' ? busy : (!project ? t('project.selectHint') : (!task ? t('empty.selectTask') : fill(t, 'foot.target', { project: project.name, bucket: task.name }) + ' · ' + t('add.dropHint')))),
+        h('span', { key: 'hint', className: ROOT + '-footHint' }, busy !== '' ? busy : (!project ? t('project.selectHint') : (!task ? (projectTasks.length === 0 ? t('empty.noTask') : t('empty.selectTask')) : fill(t, 'foot.target', { project: project.name, bucket: task.name }) + ' · ' + t('add.dropHint')))),
       ])
 
       return h('div', {

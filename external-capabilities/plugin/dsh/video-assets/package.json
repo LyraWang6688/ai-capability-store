@@ -1,7 +1,7 @@
 {
   "name": "@lyra_wang/dsh-video-assets",
-  "version": "0.1.2",
-  "description": "AI 视频素材面板：在 DSH 右侧栏按「项目 → 母版 / 任务」收集 AI 视频制作过程中的文本、图片、音频和视频；项目和任务带封面，任务内分草稿/定稿。",
+  "version": "0.1.3",
+  "description": "AI 创作面板：在 DSH 右侧栏按「项目 → 母版 / 任务」收集 AI 创作中的文本、图片、音频和视频；项目和任务带封面，任务内分草稿/定稿。",
   "license": "MIT",
   "type": "module",
   "keywords": [
