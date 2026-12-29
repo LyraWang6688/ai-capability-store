@@ -47,13 +47,13 @@ window.__ModuleLoader__.load({
       'task.new': '＋ 任务',
       'task.rename': '改名',
       'task.delete': '删除',
+      'task.back': '← 返回项目',
       'task.namePlaceholder': '任务名称，比如：这次的歌曲拍摄',
       'task.nameRequired': '请输入任务名称',
       'task.meta': '{n} 个素材',
       'task.selectHint': '点击一个任务卡片，查看它的素材',
       'task.shared': '母版',
       'task.sharedOption': '母版（整个项目通用）',
-      'master.fixedHint': '固定展示 · 整个项目通用',
       'cover.set': '设置封面',
       'cover.change': '更换封面',
       'cover.titleProject': '设置项目封面 · {name}',
@@ -71,7 +71,7 @@ window.__ModuleLoader__.load({
       'zone.emptyFinal': '定稿区还没有素材',
       'detail.stageLabel': '分区',
       'error.selectTask': '请先点击一个任务卡片，再添加素材',
-      'empty.selectTask': '点击上方任务卡片查看素材',
+      'empty.selectTask': '点击任务卡片进入任务页',
       'empty.noTask': '这个项目还没有任务，点「＋ 任务」新建一个',
       'kind.all': '全部',
       'kind.image': '图片',
@@ -113,6 +113,8 @@ window.__ModuleLoader__.load({
       'detail.close': '关闭',
       'detail.editScript': '编辑文本',
       'detail.noPreview': '这个文件类型暂不支持预览',
+      'preview.detail': '详情',
+      'error.audioPlay': '音频播放失败',
       'script.newTitle': '新建文本',
       'script.editTitle': '编辑文本',
       'script.titlePlaceholder': '文本标题：歌词 / 分镜 / 提示词…',
@@ -192,13 +194,13 @@ window.__ModuleLoader__.load({
       'task.new': '+ Task',
       'task.rename': 'Rename',
       'task.delete': 'Delete',
+      'task.back': '← Back to project',
       'task.namePlaceholder': 'Task name, e.g. this song shoot',
       'task.nameRequired': 'Enter a task name',
       'task.meta': '{n} assets',
       'task.selectHint': 'Click a task card to view its assets',
       'task.shared': 'Shared',
       'task.sharedOption': 'Shared across the project',
-      'master.fixedHint': 'Always shown · shared by the project',
       'cover.set': 'Set cover',
       'cover.change': 'Change cover',
       'cover.titleProject': 'Project cover · {name}',
@@ -216,7 +218,7 @@ window.__ModuleLoader__.load({
       'zone.emptyFinal': 'No finals yet',
       'detail.stageLabel': 'Zone',
       'error.selectTask': 'Select a task card first, then add assets',
-      'empty.selectTask': 'Click a task card above to view its assets',
+      'empty.selectTask': 'Click a task card to open its page',
       'empty.noTask': 'No tasks in this project yet — click "+ Task" to create one',
       'kind.all': 'All',
       'kind.image': 'Image',
@@ -258,6 +260,8 @@ window.__ModuleLoader__.load({
       'detail.close': 'Close',
       'detail.editScript': 'Edit text',
       'detail.noPreview': 'Preview is not supported for this file type',
+      'preview.detail': 'Details',
+      'error.audioPlay': 'Audio playback failed',
       'script.newTitle': 'New text',
       'script.editTitle': 'Edit text',
       'script.titlePlaceholder': 'Text title: lyrics / storyboard / prompt…',
@@ -485,10 +489,14 @@ window.__ModuleLoader__.load({
       '.dsh-ai-creation-studio-projectCover img{width:100%;height:100%;object-fit:cover;display:block}',
       '.dsh-ai-creation-studio-projectName{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.dsh-ai-creation-studio-masterStrip{flex:none;display:flex;gap:6px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:thin}',
+      '.dsh-ai-creation-studio-masterThumbBtn{all:unset;cursor:pointer;box-sizing:border-box;position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;background:var(--dsw-alias-bg-layer-2,#26262a);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);display:flex;align-items:center;justify-content:center}',
+      '.dsh-ai-creation-studio-masterThumbBtn:hover{border-color:var(--dsw-alias-border-l1,#ffffff33)}',
+      '.dsh-ai-creation-studio-masterThumbBtn img,.dsh-ai-creation-studio-masterThumbBtn video{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}',
       '.dsh-ai-creation-studio-masterCard{all:unset;cursor:pointer;flex:0 0 72px;display:flex;flex-direction:column;gap:2px;min-width:0}',
       '.dsh-ai-creation-studio-masterThumb{width:72px;height:72px;border-radius:8px;overflow:hidden;background:var(--dsw-alias-bg-layer-2,#26262a);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);display:flex;align-items:center;justify-content:center}',
       '.dsh-ai-creation-studio-masterThumb img,.dsh-ai-creation-studio-masterThumb video{width:100%;height:100%;object-fit:contain;display:block}',
       '.dsh-ai-creation-studio-masterName{font-size:10px;line-height:1.3;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-ai-creation-studio-masterNameBtn{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;font-size:10px;line-height:1.3;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}',
       '.dsh-ai-creation-studio-zoneHead{display:flex;align-items:center;gap:6px;padding:6px 0 4px;font-size:12px;font-weight:600}',
       '.dsh-ai-creation-studio-zoneCount{font-weight:400;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
       '.dsh-ai-creation-studio-zoneEmpty{font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);padding:2px 0 8px;line-height:1.6}',
@@ -508,6 +516,11 @@ window.__ModuleLoader__.load({
       '  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;width:100%}',
       '.dsh-ai-creation-studio-cardTitle{padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.dsh-ai-creation-studio-cardMeta{padding:0 7px;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}',
+      '.dsh-ai-creation-studio-thumbBtn{all:unset;cursor:pointer;position:relative;box-sizing:border-box;width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--dsw-alias-bg-layer-2,#26262a);overflow:hidden}',
+      '.dsh-ai-creation-studio-cardTitleBtn{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}',
+      '.dsh-ai-creation-studio-audioProg{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff26;pointer-events:none}',
+      '.dsh-ai-creation-studio-audioProgBar{display:block;height:100%;background:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);transition:width .2s linear}',
+      '.dsh-ai-creation-studio-glyphPlaying{color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
       '.dsh-ai-creation-studio-empty{padding:30px 12px;text-align:center;color:var(--dsw-alias-label-tertiary,#9a9aa2);font-size:12px;line-height:1.7}',
       '.dsh-ai-creation-studio-emptyTitle{display:block;font-size:13px;color:var(--dsw-alias-label-secondary,#b9b9c0);margin-bottom:6px}',
       '.dsh-ai-creation-studio-err{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin:4px 12px;padding:6px 8px;border-radius:var(--dsw-radius-sm,8px);border:0.5px solid var(--dsw-alias-state-error-primary,#f56c6c);color:var(--dsw-alias-state-error-primary,#f56c6c);font-size:11.5px;word-break:break-word}',
@@ -519,6 +532,13 @@ window.__ModuleLoader__.load({
       '.dsh-ai-creation-studio-drop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;',
       '  background:var(--dsw-alias-bg-layer-1,#1f1f22);opacity:.94;color:var(--dsw-alias-label-primary,#e8e8ea);font-size:13px;border:1px dashed var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);border-radius:var(--dsw-radius-md,12px);pointer-events:none}',
       '.dsh-ai-creation-studio-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:#00000080}',
+      '.dsh-ai-creation-studio-lightbox{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:#000000d9}',
+      '.dsh-ai-creation-studio-lightboxHead{display:flex;align-items:center;gap:8px;width:min(760px,96vw)}',
+      '.dsh-ai-creation-studio-lightboxTitle{flex:1;min-width:0;font-size:12.5px;color:#e8e8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-ai-creation-studio-lightboxHead .dsh-ai-creation-studio-ghost{color:#e8e8ea;background:#ffffff14}',
+      '.dsh-ai-creation-studio-lightboxMedia{display:flex;align-items:center;justify-content:center;max-width:96vw}',
+      '.dsh-ai-creation-studio-lightboxImg{max-width:96vw;max-height:82vh;object-fit:contain;border-radius:8px;display:block}',
+      '.dsh-ai-creation-studio-lightboxVideo{max-width:96vw;max-height:82vh;border-radius:8px;display:block}',
       '.dsh-ai-creation-studio-modal{box-sizing:border-box;width:min(520px,94vw);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:8px;',
       '  padding:14px;border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-layer-2,#26262b);color:var(--dsw-alias-label-primary,#e8e8ea);',
       '  border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);font-size:12.5px;line-height:1.5;box-shadow:0 12px 40px #00000059}',
@@ -823,10 +843,32 @@ window.__ModuleLoader__.load({
       ])
     }
 
-    function cardThumb(asset, t) {
+    function PreviewModal(props) {
+      const t = props.t
+      const asset = props.asset
+      useEffect(() => {
+        const onKey = (event) => { if (event.key === 'Escape') { event.preventDefault(); props.onClose() } }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+      })
+      const media = asset.kind === 'image'
+        ? h('img', { key: 'img', src: MEDIA + asset.id, alt: asset.title || '', className: ROOT + '-lightboxImg' })
+        : asset.kind === 'video'
+          ? h('video', { key: 'video', src: MEDIA + asset.id, controls: true, autoPlay: true, playsInline: true, className: ROOT + '-lightboxVideo' })
+          : h('audio', { key: 'audio', src: MEDIA + asset.id, controls: true, autoPlay: true, className: ROOT + '-previewAudio' })
+      return h('div', { className: ROOT + '-lightbox', onClick: (e) => { if (e.target === e.currentTarget) props.onClose() } }, [
+        h('div', { key: 'head', className: ROOT + '-lightboxHead' }, [
+          h('span', { key: 't', className: ROOT + '-lightboxTitle' }, asset.title || asset.filename || ''),
+          h('button', { key: 'd', type: 'button', className: ROOT + '-ghost', onClick: () => props.onDetail(asset) }, t('preview.detail')),
+          h('button', { key: 'x', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('detail.close')),
+        ]),
+        h('div', { key: 'media', className: ROOT + '-lightboxMedia' }, media),
+      ])
+    }
+    function cardThumb(asset, t, playing) {
       if (asset.kind === 'image') return h('img', { src: MEDIA + asset.id, alt: asset.title || '', loading: 'lazy', draggable: false, className: ROOT + '-thumbImg' })
       if (asset.kind === 'video') return h('video', { src: MEDIA + asset.id, muted: true, preload: 'metadata', playsInline: true, draggable: false, className: ROOT + '-thumbVideo' })
-      if (asset.kind === 'audio') return h('span', { className: ROOT + '-glyph' }, '♪')
+      if (asset.kind === 'audio') return h('span', { className: ROOT + '-glyph' + (playing ? ' ' + ROOT + '-glyphPlaying' : '') }, '♪')
       if (asset.kind === 'text') return h('span', { className: ROOT + '-scriptSnippet' }, String(asset.text || '').slice(0, 70) || t('kind.text'))
       return h('span', { className: ROOT + '-glyph' }, '?')
     }
@@ -852,6 +894,10 @@ window.__ModuleLoader__.load({
       const [kindFilter, setKindFilter] = useState('all')
       const [search, setSearch] = useState('')
       const [detailId, setDetailId] = useState('')
+      const [previewId, setPreviewId] = useState('')
+      const [playingId, setPlayingId] = useState('')
+      const [playingProgress, setPlayingProgress] = useState(0)
+      const audioRef = useRef(null)
       const [scriptEditor, setScriptEditor] = useState(null)
       const [projectForm, setProjectForm] = useState(null)
       const [taskForm, setTaskForm] = useState(null)
@@ -873,6 +919,68 @@ window.__ModuleLoader__.load({
         if (noticeTimer.current) clearTimeout(noticeTimer.current)
         noticeTimer.current = setTimeout(() => { if (live.current) setNotice('') }, 3200)
       }, [])
+
+      const stopAudio = useCallback(() => {
+        const el = audioRef.current
+        if (el) {
+          try { el.pause(); el.removeAttribute('src'); el.load() } catch {}
+          audioRef.current = null
+        }
+        setPlayingId('')
+        setPlayingProgress(0)
+      }, [])
+
+      const toggleAudio = useCallback((asset) => {
+        if (audioRef.current && playingId === asset.id) { stopAudio(); return }
+        if (audioRef.current) { try { audioRef.current.pause() } catch {} audioRef.current = null }
+        setPlayingProgress(0)
+        let el
+        try { el = new Audio(MEDIA + asset.id) } catch (e) { setPlayingId(''); setError(tRef.current('error.audioPlay')); return }
+        audioRef.current = el
+        el.addEventListener('timeupdate', () => {
+          if (audioRef.current !== el) return
+          if (el.duration && isFinite(el.duration)) setPlayingProgress(Math.min(100, Math.round((el.currentTime / el.duration) * 100)))
+        })
+        el.addEventListener('ended', () => {
+          if (audioRef.current !== el) return
+          audioRef.current = null
+          setPlayingId('')
+          setPlayingProgress(0)
+        })
+        el.addEventListener('error', () => {
+          if (audioRef.current !== el) return
+          audioRef.current = null
+          setPlayingId('')
+          setPlayingProgress(0)
+          setError(tRef.current('error.audioPlay'))
+        })
+        setPlayingId(asset.id)
+        try {
+          const p = el.play()
+          if (p && typeof p.catch === 'function') p.catch(() => {
+            if (audioRef.current !== el) return
+            audioRef.current = null
+            setPlayingId('')
+            setPlayingProgress(0)
+            setError(tRef.current('error.audioPlay'))
+          })
+        } catch (e) {
+          audioRef.current = null
+          setPlayingId('')
+          setPlayingProgress(0)
+          setError(tRef.current('error.audioPlay'))
+        }
+      }, [playingId, stopAudio])
+
+      const openAsset = useCallback((asset) => {
+        if (asset.kind === 'image' || asset.kind === 'video') {
+          if (audioRef.current) stopAudio()
+          setPreviewId(asset.id)
+          return
+        }
+        if (asset.kind === 'audio') { toggleAudio(asset); return }
+        setDetailId(asset.id)
+      }, [stopAudio, toggleAudio])
 
       const load = useCallback(async (silent) => {
         try {
@@ -897,6 +1005,7 @@ window.__ModuleLoader__.load({
           live.current = false
           clearInterval(timer)
           if (noticeTimer.current) clearTimeout(noticeTimer.current)
+          if (audioRef.current) { try { audioRef.current.pause() } catch {} audioRef.current = null }
         }
       }, [load])
 
@@ -953,6 +1062,7 @@ window.__ModuleLoader__.load({
         }).sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')))
       }, [scopeAssets, kindFilter, search])
       const detailAsset = detailId !== '' && lib ? lib.assets.find((a) => a.id === detailId) : null
+      const previewAsset = previewId !== '' && lib ? lib.assets.find((a) => a.id === previewId) : null
 
       const uploadFiles = useCallback(async (files) => {
         const list = Array.from(files || [])
@@ -1161,7 +1271,7 @@ window.__ModuleLoader__.load({
       const projectAssetCount = lib && project ? lib.assets.filter((a) => a.projectId === project.id).length : 0
       const header = h('div', { key: 'head', className: ROOT + '-head' }, [
         h('span', { key: 'title', className: ROOT + '-title' }, t('panel.title')),
-        h('span', { key: 'count', className: ROOT + '-count' }, fill(t, 'count.assets', { n: scopeAssets.length })),
+        h('span', { key: 'count', className: ROOT + '-count' }, fill(t, 'count.assets', { n: task ? scopeAssets.length : projectAssetCount })),
         h('button', { key: 'export', type: 'button', className: ROOT + '-ghost', onClick: exportManifest, disabled: !project }, t('panel.export')),
         h('button', { key: 'refresh', type: 'button', className: ROOT + '-ghost', onClick: () => { void load(false) } }, t('panel.refresh')),
       ])
@@ -1169,22 +1279,28 @@ window.__ModuleLoader__.load({
       const projectCover = project && project.coverAssetId && lib ? lib.assets.find((a) => a.id === project.coverAssetId) : null
       const taskCover = task && task.coverAssetId && lib ? lib.assets.find((a) => a.id === task.coverAssetId) : null
 
-      const renderAssetCard = (asset, extraClass) => h('button', {
-        key: asset.id, type: 'button', className: ROOT + '-card' + (extraClass ? ' ' + extraClass : ''), title: asset.title || asset.filename || '',
-        draggable: true,
-        onDragStart: (e) => {
-          if (!e.dataTransfer) return
-          dragAssetId.current = asset.id
-          e.dataTransfer.effectAllowed = 'copy'
-          e.dataTransfer.setData('text/plain', referenceText(asset, lib, tRef.current))
-        },
-        onDragEnd: () => { dragAssetId.current = '' },
-        onClick: () => setDetailId(asset.id),
-      }, [
-        h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': asset.kind }, cardThumb(asset, t)),
-        h('div', { key: 'title', className: ROOT + '-cardTitle' }, asset.title || asset.filename || t('kind.' + asset.kind)),
-        h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
-      ])
+      const renderAssetCard = (asset, extraClass) => {
+        const playing = playingId === asset.id
+        return h('div', {
+          key: asset.id, className: ROOT + '-card' + (extraClass ? ' ' + extraClass : ''), title: asset.title || asset.filename || '',
+          draggable: true,
+          onDragStart: (e) => {
+            if (!e.dataTransfer) return
+            dragAssetId.current = asset.id
+            e.dataTransfer.effectAllowed = 'copy'
+            e.dataTransfer.setData('text/plain', referenceText(asset, lib, tRef.current))
+          },
+          onDragEnd: () => { dragAssetId.current = '' },
+          onClick: () => setDetailId(asset.id),
+        }, [
+          h('button', { key: 'thumb', type: 'button', className: ROOT + '-thumbBtn', 'data-kind': asset.kind, title: asset.title || asset.filename || '', onClick: (e) => { e.stopPropagation(); openAsset(asset) } }, [
+            cardThumb(asset, t, playing),
+            playing ? h('span', { key: 'ap', className: ROOT + '-audioProg' }, h('span', { key: 'b', className: ROOT + '-audioProgBar', style: { width: playingProgress + '%' } })) : null,
+          ]),
+          h('button', { key: 'title', type: 'button', className: ROOT + '-cardTitleBtn', title: asset.title || asset.filename || '', onClick: (e) => { e.stopPropagation(); setDetailId(asset.id) } }, asset.title || asset.filename || t('kind.' + asset.kind)),
+          h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
+        ])
+      }
 
       const projectCards = !project ? h('div', { key: 'projects' }, [
         h('div', { key: 'ph', className: ROOT + '-sectionHead' }, [
@@ -1200,7 +1316,7 @@ window.__ModuleLoader__.load({
               const assetsN = lib ? lib.assets.filter((a) => a.projectId === p.id).length : 0
               return h('button', {
                 key: p.id, type: 'button', className: ROOT + '-card', title: p.name,
-                onClick: () => { setProjectId(p.id); setTaskId(null); setKindFilter('all'); setSearch(''); setError(''); setDetailId(''); setProjectForm(null); setTaskForm(null) },
+                onClick: () => { if (audioRef.current) stopAudio(); setProjectId(p.id); setTaskId(null); setKindFilter('all'); setSearch(''); setError(''); setDetailId(''); setPreviewId(''); setProjectForm(null); setTaskForm(null) },
               }, [
                 h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': 'image' }, cover ? h('img', { src: MEDIA + cover.id, alt: p.name, loading: 'lazy', draggable: false, className: ROOT + '-thumbImg' }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, t('cover.noneShort'))),
                 h('div', { key: 'title', className: ROOT + '-cardTitle' }, p.name),
@@ -1212,7 +1328,7 @@ window.__ModuleLoader__.load({
       const projectHead = project ? h('div', { key: 'projectHead', className: ROOT + '-projectHead' }, [
         h('div', { key: 'cover', className: ROOT + '-projectCover' }, projectCover ? h('img', { src: MEDIA + projectCover.id, alt: '', draggable: false }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, '—')),
         h('span', { key: 'name', className: ROOT + '-projectName', title: project.name }, project.name),
-        h('button', { key: 'back', type: 'button', className: ROOT + '-ghost', onClick: () => { setProjectId(''); setTaskId(null); setProjectForm(null); setTaskForm(null); setError('') } }, t('project.switch')),
+        h('button', { key: 'back', type: 'button', className: ROOT + '-ghost', onClick: () => { if (audioRef.current) stopAudio(); setProjectId(''); setTaskId(null); setProjectForm(null); setTaskForm(null); setError(''); setPreviewId('') } }, t('project.switch')),
       ]) : null
 
       const projectActions = project ? h('div', { key: 'pacts', className: ROOT + '-bar' }, [
@@ -1232,26 +1348,31 @@ window.__ModuleLoader__.load({
       const masterSection = project ? h('div', { key: 'masters' }, [
         h('div', { key: 'mh', className: ROOT + '-sectionHead' }, [
           h('span', { key: 't', className: ROOT + '-sectionTitle' }, t('task.shared')),
-          h('span', { key: 'h', className: ROOT + '-sectionHint' }, t('master.fixedHint')),
+          h('span', { key: 'h', className: ROOT + '-sectionHint' }, ''),
           h('span', { key: 'c', className: ROOT + '-zoneCount' }, fill(t, 'count.assets', { n: String(masterAssets.length) })),
         ]),
         masterAssets.length === 0
           ? h('div', { key: 'me', className: ROOT + '-stripEmpty' }, t('empty.titleShared'))
-          : h('div', { key: 'mg', className: ROOT + '-masterStrip' }, masterAssets.map((a) => h('button', {
-              key: a.id, type: 'button', className: ROOT + '-masterCard', title: a.title || a.filename || '',
-              draggable: true,
-              onDragStart: (e) => {
-                if (!e.dataTransfer) return
-                dragAssetId.current = a.id
-                e.dataTransfer.effectAllowed = 'copy'
-                e.dataTransfer.setData('text/plain', referenceText(a, lib, tRef.current))
-              },
-              onDragEnd: () => { dragAssetId.current = '' },
-              onClick: () => setDetailId(a.id),
-            }, [
-              h('div', { key: 'thumb', className: ROOT + '-masterThumb' }, cardThumb(a, t)),
-              h('span', { key: 'name', className: ROOT + '-masterName' }, a.title || a.filename || t('kind.' + a.kind)),
-            ]))),
+          : h('div', { key: 'mg', className: ROOT + '-masterStrip' }, masterAssets.map((a) => {
+              const playing = playingId === a.id
+              return h('div', {
+                key: a.id, className: ROOT + '-masterCard', title: a.title || a.filename || '',
+                draggable: true,
+                onDragStart: (e) => {
+                  if (!e.dataTransfer) return
+                  dragAssetId.current = a.id
+                  e.dataTransfer.effectAllowed = 'copy'
+                  e.dataTransfer.setData('text/plain', referenceText(a, lib, tRef.current))
+                },
+                onDragEnd: () => { dragAssetId.current = '' },
+              }, [
+                h('button', { key: 'thumb', type: 'button', className: ROOT + '-masterThumbBtn', title: a.title || a.filename || '', onClick: () => openAsset(a) }, [
+                  cardThumb(a, t, playing),
+                  playing ? h('span', { key: 'ap', className: ROOT + '-audioProg' }, h('span', { key: 'b', className: ROOT + '-audioProgBar', style: { width: playingProgress + '%' } })) : null,
+                ]),
+                h('button', { key: 'name', type: 'button', className: ROOT + '-masterNameBtn', title: a.title || a.filename || '', onClick: () => setDetailId(a.id) }, a.title || a.filename || t('kind.' + a.kind)),
+              ])
+            })),
       ]) : null
 
       const taskSectionHead = project ? h('div', { key: 'th', className: ROOT + '-sectionHead' }, [
@@ -1267,7 +1388,7 @@ window.__ModuleLoader__.load({
         const count = lib ? lib.assets.filter((a) => a.taskId === n.id).length : 0
         return h('button', {
           key: n.id, type: 'button', className: ROOT + '-card ' + ROOT + '-stripCard', 'data-active': task && task.id === n.id ? 'true' : 'false', title: n.name,
-          onClick: () => { setTaskId(n.id); setKindFilter('all'); setSearch(''); setError(''); },
+          onClick: () => { if (audioRef.current) stopAudio(); setTaskId(n.id); setTaskForm(null); setKindFilter('all'); setSearch(''); setError(''); setPreviewId(''); },
         }, [
           h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': 'image' }, cover ? h('img', { src: MEDIA + cover.id, alt: n.name, loading: 'lazy', draggable: false, className: ROOT + '-thumbImg' }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, t('cover.noneShort'))),
           h('div', { key: 'title', className: ROOT + '-cardTitle' }, n.name),
@@ -1293,7 +1414,7 @@ window.__ModuleLoader__.load({
       const projectBlock = !project
         ? h('div', { key: 'projectPicker' }, [projectCards, projectFormRow])
         : h('div', { key: 'projectCurrent' }, [projectHead, projectActions, projectFormRow])
-      const taskBlock = project ? h('div', { key: 'taskCurrent' }, [taskSectionHead, taskCards, taskFormRow, taskActions]) : null
+      const taskBlock = project ? h('div', { key: 'taskCurrent' }, [taskSectionHead, taskCards, taskFormRow]) : null
 
       const taskLinks = task && task.publishLinks ? PLATFORMS.filter((k) => String(task.publishLinks[k] || '').trim() !== '') : []
       const linksRow = taskLinks.length > 0 ? h('div', { key: 'tasklinks', className: ROOT + '-linksRow' }, [
@@ -1306,6 +1427,15 @@ window.__ModuleLoader__.load({
             : h('span', { key: k, className: ROOT + '-linkChip', title: url }, label)
         }),
       ]) : null
+
+      const taskPageHead = task ? h('div', { key: 'taskHead', className: ROOT + '-projectHead' }, [
+        h('button', { key: 'back', type: 'button', className: ROOT + '-ghost', onClick: () => { if (audioRef.current) stopAudio(); setTaskId(null); setTaskForm(null); setKindFilter('all'); setSearch(''); setError(''); setDetailId(''); setPreviewId('') } }, t('task.back')),
+        h('div', { key: 'cover', className: ROOT + '-projectCover' }, taskCover ? h('img', { src: MEDIA + taskCover.id, alt: '', draggable: false }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, '—')),
+        h('span', { key: 'name', className: ROOT + '-projectName', title: task.name }, task.name),
+      ]) : null
+
+      const taskPage = task && project ? h('div', { key: 'taskPage' }, [taskPageHead, taskActions, taskFormRow, linksRow]) : null
+      const pageBlocks = task && project ? [taskPage] : [projectBlock, masterSection, taskBlock]
 
       const tabs = task ? h('div', { key: 'tabs', className: ROOT + '-tabs' }, ['all'].concat(KINDS).map((kind) => h('button', {
         key: kind, type: 'button', className: ROOT + '-tab', 'data-active': kindFilter === kind ? 'true' : 'false',
@@ -1378,10 +1508,7 @@ window.__ModuleLoader__.load({
       }, [
         h('style', { key: 'css' }, CSS),
         header,
-        projectBlock,
-        masterSection,
-        taskBlock,
-        linksRow,
+        ...pageBlocks,
         tabs,
         filters,
         error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert' }, [h('span', { key: 't' }, error + (error.includes(t('error.dropType')) || error.includes(t('error.drop')) ? ' · ' + t('error.dropHint') : '')), h('button', { key: 'x', type: 'button', className: ROOT + '-errX', onClick: () => setError('') }, t('error.dismiss'))]) : null,
@@ -1407,6 +1534,12 @@ window.__ModuleLoader__.load({
             flash(assetId ? tRef.current('notice.coverSaved') : tRef.current('notice.coverCleared'))
             setCoverPicker(null)
           },
+        }) : null,
+        previewAsset ? h(PreviewModal, {
+          key: 'preview_' + previewAsset.id,
+          asset: previewAsset, t: t,
+          onClose: () => setPreviewId(''),
+          onDetail: (asset) => { setPreviewId(''); setDetailId(asset.id) },
         }) : null,
         detailAsset ? h(DetailModal, {
           key: 'detail_' + detailAsset.id,
