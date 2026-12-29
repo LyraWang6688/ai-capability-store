@@ -94,7 +94,7 @@ function safeExt(filename) { const ext = extOf(filename); return /^\.[a-z0-9]{1,
 
 function makeProject(name) {
   const ts = nowIso()
-  return { id: newId('p'), name, note: '', createdAt: ts, updatedAt: ts }
+  return { id: newId('p'), name, note: '', coverAssetId: '', createdAt: ts, updatedAt: ts }
 }
 function emptyLinks() { return { wechat_mp: '', wechat_channels: '', xiaohongshu: '', qishui: '', douyin: '' } }
 function normalizeLinks(value) {
@@ -106,13 +106,13 @@ function normalizeLinks(value) {
 }
 function makeTask(projectId, name) {
   const ts = nowIso()
-  return { id: newId('n'), projectId, name, note: '', publishLinks: emptyLinks(), createdAt: ts, updatedAt: ts }
+  return { id: newId('n'), projectId, name, note: '', coverAssetId: '', publishLinks: emptyLinks(), createdAt: ts, updatedAt: ts }
 }
 /** Stable first-run ids so an un-persisted empty library reads the same twice. */
 function freshDefault() {
   const ts = nowIso()
-  const project = { id: 'p_default', name: DEFAULT_PROJECT, note: '', createdAt: ts, updatedAt: ts }
-  const task = { id: 'n_default', projectId: project.id, name: DEFAULT_TASK, note: '', publishLinks: emptyLinks(), createdAt: ts, updatedAt: ts }
+  const project = { id: 'p_default', name: DEFAULT_PROJECT, note: '', coverAssetId: '', createdAt: ts, updatedAt: ts }
+  const task = { id: 'n_default', projectId: project.id, name: DEFAULT_TASK, note: '', coverAssetId: '', publishLinks: emptyLinks(), createdAt: ts, updatedAt: ts }
   return { project, task }
 }
 function emptyLibrary() {
@@ -126,6 +126,38 @@ function isSharedRef(value) {
   return key === '' || key === '__shared__' || key === 'shared' || key === 'project' || key === '母版' || key === '共用'
 }
 
+/** Cover = an existing image asset of the same project (master or task image). Empty clears it. */
+function setCoverRef(lib, owner, assetId, projectId) {
+  const id = cleanRef(assetId, 160)
+  if (id !== '') {
+    const asset = lib.assets.find((a) => a.id === id)
+    if (!asset) throw new Error('封面素材不存在')
+    if (asset.kind !== 'image') throw new Error('封面只能选图片素材')
+    if (asset.projectId !== projectId) throw new Error('封面只能选本项目的图片素材')
+  }
+  owner.coverAssetId = id
+  owner.updatedAt = nowIso()
+}
+
+/** Drop references whose image was deleted or moved to another project. */
+function pruneCovers(lib) {
+  const byId = new Map(lib.assets.map((a) => [a.id, a]))
+  for (const project of lib.projects) {
+    const id = project.coverAssetId
+    if (id) {
+      const asset = byId.get(id)
+      if (!asset || asset.kind !== 'image' || asset.projectId !== project.id) project.coverAssetId = ''
+    }
+  }
+  for (const task of lib.tasks) {
+    const id = task.coverAssetId
+    if (id) {
+      const asset = byId.get(id)
+      if (!asset || asset.kind !== 'image' || asset.projectId !== task.projectId) task.coverAssetId = ''
+    }
+  }
+}
+
 function normalizeLibrary(raw) {
   const lib = raw && typeof raw === 'object' ? raw : {}
   lib.version = 1
@@ -137,6 +169,7 @@ function normalizeLibrary(raw) {
   lib.assets = Array.isArray(lib.assets) ? lib.assets.filter((a) => a && typeof a.id === 'string') : []
   for (const task of lib.tasks) {
     if (typeof task.note !== 'string') task.note = ''
+    if (typeof task.coverAssetId !== 'string') task.coverAssetId = ''
     task.publishLinks = normalizeLinks(task.publishLinks)
   }
   for (const asset of lib.assets) {
@@ -163,6 +196,10 @@ function normalizeLibrary(raw) {
     if (typeof asset.note !== 'string') asset.note = ''
     if (typeof asset.title !== 'string') asset.title = asset.filename || '未命名素材'
   }
+  for (const project of lib.projects) {
+    if (typeof project.coverAssetId !== 'string') project.coverAssetId = ''
+  }
+  pruneCovers(lib)
   return lib
 }
 
@@ -490,7 +527,7 @@ function assetNodeName(lib, asset) { const n = lib.tasks.find((x) => x.id === as
 function toolTask(lib, task) {
   const project = lib.projects.find((p) => p.id === task.projectId)
   return {
-    id: task.id, project: project ? project.name : '', name: task.name, note: task.note || '',
+    id: task.id, project: project ? project.name : '', name: task.name, note: task.note || '', coverAssetId: task.coverAssetId || '',
     publishLinks: normalizeLinks(task.publishLinks), createdAt: task.createdAt, updatedAt: task.updatedAt,
   }
 }
@@ -534,6 +571,11 @@ async function applyAction(body) {
     assertUniqueProject(lib, name, project.id)
     project.name = name
     project.updatedAt = nowIso()
+    result = { project }
+  } else if (action === 'project.setCover') {
+    const project = lib.projects.find((p) => p.id === body.id)
+    if (!project) throw new Error('项目不存在')
+    setCoverRef(lib, project, body.assetId, project.id)
     result = { project }
   } else if (action === 'project.delete') {
     const project = lib.projects.find((p) => p.id === body.id)
@@ -579,6 +621,11 @@ async function applyAction(body) {
     if (body.publishLinks !== undefined) task.publishLinks = normalizeLinks({ ...task.publishLinks, ...(body.publishLinks || {}) })
     task.updatedAt = nowIso()
     result = { task }
+  } else if (action === 'task.setCover') {
+    const task = lib.tasks.find((n) => n.id === body.id)
+    if (!task) throw new Error('任务不存在')
+    setCoverRef(lib, task, body.assetId, task.projectId)
+    result = { task }
   } else if (action === 'task.delete') {
     const task = lib.tasks.find((n) => n.id === body.id)
     if (!task) throw new Error('任务不存在')
@@ -590,6 +637,7 @@ async function applyAction(body) {
     const asset = lib.assets.find((a) => a.id === body.id)
     if (!asset) throw new Error('素材不存在')
     patchAsset(lib, asset, body.patch || {})
+    pruneCovers(lib)
     result = { asset: toolAsset(lib, asset) }
   } else if (action === 'asset.delete') {
     const index = lib.assets.findIndex((a) => a.id === body.id)
@@ -598,6 +646,7 @@ async function applyAction(body) {
     if (asset.storedFile && /^[A-Za-z0-9_.-]+$/.test(asset.storedFile) && !asset.storedFile.includes('..')) {
       await unlink(join(FILES_DIR, asset.storedFile)).catch(() => {})
     }
+    pruneCovers(lib)
     result = { deleted: asset.id }
   } else if (action === 'text.create') {
     const project = findProject(lib, body.projectId)
@@ -884,8 +933,8 @@ export function apply(ctx) {
         })
         return { ok: true, action, ...out }
       }
-      if (action === 'list') {
-        const lib = await readLibrary()
+  if (action === 'list') {
+    const lib = await readLibrary()
         let list = lib.assets
         if (a.project) { const project = findProject(lib, a.project); list = project ? list.filter((x) => x.projectId === project.id) : [] }
         if (a.master === true || a.shared === true || (a.task !== undefined && isSharedRef(a.task))) {
@@ -907,7 +956,7 @@ export function apply(ctx) {
         return {
           ok: true, action, total: list.length,
           projects: lib.projects.map((p) => ({
-            id: p.id, name: p.name,
+            id: p.id, name: p.name, coverAssetId: p.coverAssetId || '',
             tasks: tasksOf(lib, p.id).map((n) => toolTask(lib, n)),
           })),
           assets: list.slice(0, limit).map((x) => toolAsset(lib, x)),
@@ -925,6 +974,7 @@ export function apply(ctx) {
           if (a.master === true || a.shared === true) patch.shared = true
           if (a.task !== undefined) patch.task = a.task
           patchAsset(lib, asset, patch)
+          pruneCovers(lib)
           await writeLibrary(lib)
           return { asset: toolAsset(lib, asset) }
         })

@@ -39,14 +39,39 @@ window.__ModuleLoader__.load({
       'project.confirm': '确定',
       'project.cancel': '取消',
       'project.nameRequired': '请输入项目名称',
+      'project.meta': '{tasks} 个任务 · {assets} 个素材',
+      'project.switch': '切换项目',
+      'project.selectHint': '点击一个项目卡片，进入项目查看母版与任务',
+      'project.newHint': '还没有项目，点「＋ 项目」新建一个',
       'task.label': '任务',
       'task.new': '＋ 任务',
       'task.rename': '改名',
       'task.delete': '删除',
       'task.namePlaceholder': '任务名称，比如：这次的歌曲拍摄',
       'task.nameRequired': '请输入任务名称',
+      'task.meta': '{n} 个素材',
+      'task.selectHint': '点击一个任务卡片，查看它的素材',
       'task.shared': '母版',
       'task.sharedOption': '母版（整个项目通用）',
+      'master.fixedHint': '固定展示 · 整个项目通用',
+      'cover.set': '设置封面',
+      'cover.change': '更换封面',
+      'cover.titleProject': '设置项目封面 · {name}',
+      'cover.titleTask': '设置任务封面 · {name}',
+      'cover.hint': '从已有图片素材里选一张作为封面',
+      'cover.clear': '清除封面',
+      'cover.close': '关闭',
+      'cover.noneShort': '暂无封面',
+      'cover.none': '还没有可选的图片素材，先添加图片再来设置封面。',
+      'notice.coverSaved': '封面已保存',
+      'notice.coverCleared': '封面已清除',
+      'zone.draft': '草稿',
+      'zone.final': '定稿',
+      'zone.emptyDraft': '草稿区还没有素材',
+      'zone.emptyFinal': '定稿区还没有素材',
+      'detail.stageLabel': '分区',
+      'error.selectTask': '请先点击一个任务卡片，再添加素材',
+      'empty.selectTask': '点击上方任务卡片查看素材',
       'kind.all': '全部',
       'kind.image': '图片',
       'kind.text': '文本',
@@ -158,14 +183,39 @@ window.__ModuleLoader__.load({
       'project.confirm': 'OK',
       'project.cancel': 'Cancel',
       'project.nameRequired': 'Enter a project name',
+      'project.meta': '{tasks} tasks · {assets} assets',
+      'project.switch': 'All projects',
+      'project.selectHint': 'Click a project card to open its masters and tasks',
+      'project.newHint': 'No project yet; click "+ Project" to create one',
       'task.label': 'Task',
       'task.new': '+ Task',
       'task.rename': 'Rename',
       'task.delete': 'Delete',
       'task.namePlaceholder': 'Task name, e.g. this song shoot',
       'task.nameRequired': 'Enter a task name',
+      'task.meta': '{n} assets',
+      'task.selectHint': 'Click a task card to view its assets',
       'task.shared': 'Shared',
       'task.sharedOption': 'Shared across the project',
+      'master.fixedHint': 'Always shown · shared by the project',
+      'cover.set': 'Set cover',
+      'cover.change': 'Change cover',
+      'cover.titleProject': 'Project cover · {name}',
+      'cover.titleTask': 'Task cover · {name}',
+      'cover.hint': 'Pick one of the existing image assets as the cover',
+      'cover.clear': 'Clear cover',
+      'cover.close': 'Close',
+      'cover.noneShort': 'No cover',
+      'cover.none': 'No image assets yet. Add an image first, then pick a cover.',
+      'notice.coverSaved': 'Cover saved',
+      'notice.coverCleared': 'Cover cleared',
+      'zone.draft': 'Drafts',
+      'zone.final': 'Finals',
+      'zone.emptyDraft': 'No drafts yet',
+      'zone.emptyFinal': 'No finals yet',
+      'detail.stageLabel': 'Zone',
+      'error.selectTask': 'Select a task card first, then add assets',
+      'empty.selectTask': 'Click a task card above to view its assets',
       'kind.all': 'All',
       'kind.image': 'Image',
       'kind.text': 'Text',
@@ -420,6 +470,34 @@ window.__ModuleLoader__.load({
       '.dsh-video-assets-card{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-width:0;padding:0 0 6px;',
       '  border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-layer-1,#1f1f22);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);overflow:hidden}',
       '.dsh-video-assets-card:hover{border-color:var(--dsw-alias-border-l1,#ffffff33)}',
+      '.dsh-video-assets-card[data-active="true"]{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);box-shadow:0 0 0 1px var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-video-assets-strip{flex:none;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 12px 6px;scrollbar-width:thin}',
+      '.dsh-video-assets-stripCard{flex:0 0 100px}',
+      '.dsh-video-assets-stripEmpty{flex:none;padding:2px 12px 8px;font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-coverEmpty{font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-sectionHead{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px 4px}',
+      '.dsh-video-assets-sectionTitle{flex:none;font-size:12px;font-weight:600}',
+      '.dsh-video-assets-sectionHint{flex:1;min-width:0;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-video-assets-projectHead{flex:none;display:flex;align-items:center;gap:8px;padding:2px 12px 4px}',
+      '.dsh-video-assets-projectCover{flex:none;width:40px;height:40px;border-radius:8px;overflow:hidden;background:var(--dsw-alias-bg-layer-2,#26262a);display:flex;align-items:center;justify-content:center}',
+      '.dsh-video-assets-projectCover img{width:100%;height:100%;object-fit:cover;display:block}',
+      '.dsh-video-assets-projectName{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-video-assets-masterStrip{flex:none;display:flex;gap:6px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:thin}',
+      '.dsh-video-assets-masterCard{all:unset;cursor:pointer;flex:0 0 72px;display:flex;flex-direction:column;gap:2px;min-width:0}',
+      '.dsh-video-assets-masterThumb{width:72px;height:72px;border-radius:8px;overflow:hidden;background:var(--dsw-alias-bg-layer-2,#26262a);border:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);display:flex;align-items:center;justify-content:center}',
+      '.dsh-video-assets-masterThumb img,.dsh-video-assets-masterThumb video{width:100%;height:100%;object-fit:contain;display:block}',
+      '.dsh-video-assets-masterName{font-size:10px;line-height:1.3;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.dsh-video-assets-zoneHead{display:flex;align-items:center;gap:6px;padding:6px 0 4px;font-size:12px;font-weight:600}',
+      '.dsh-video-assets-zoneCount{font-weight:400;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-video-assets-zoneEmpty{font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);padding:2px 0 8px;line-height:1.6}',
+      '.dsh-video-assets-coverGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:320px;overflow:auto;padding:2px}',
+      '.dsh-video-assets-coverChoice{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:10px;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1a);background:var(--dsw-alias-bg-layer-1,#1f1f22);overflow:hidden;min-width:0}',
+      '.dsh-video-assets-coverChoice:hover{border-color:var(--dsw-alias-border-l1,#ffffff33)}',
+      '.dsh-video-assets-coverChoice[data-active="true"]{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);box-shadow:0 0 0 1px var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-video-assets-coverChoice[disabled]{opacity:.6}',
+      '.dsh-video-assets-coverChoiceThumb{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--dsw-alias-bg-layer-2,#26262a);overflow:hidden}',
+      '.dsh-video-assets-coverChoiceThumb img{width:100%;height:100%;object-fit:contain;display:block}',
+      '.dsh-video-assets-coverChoiceTitle{padding:4px 6px 6px;font-size:11px;line-height:1.3;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.dsh-video-assets-thumb{position:relative;width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;',
       '  background:var(--dsw-alias-bg-layer-2,#26262a);overflow:hidden}',
       '.dsh-video-assets-thumbImg,.dsh-video-assets-thumbVideo{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}',
@@ -559,6 +637,42 @@ window.__ModuleLoader__.load({
       ])
     }
 
+    function CoverModal(props) {
+      const t = props.t
+      const [saving, setSaving] = useState('')
+      const [error, setError] = useState('')
+      const choose = async (assetId) => {
+        if (saving !== '') return
+        setSaving(assetId === '' ? '__clear__' : assetId)
+        setError('')
+        try { await props.onSave(assetId) } catch (e) { setError(String((e && e.message) || e)); setSaving('') }
+      }
+      return h('div', { className: ROOT + '-overlay', onClick: (e) => { if (e.target === e.currentTarget) props.onClose() } }, [
+        h('div', { key: 'modal', className: ROOT + '-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.title }, [
+          h('div', { key: 'head', className: ROOT + '-modalHead' }, [
+            h('span', { key: 'title', className: ROOT + '-modalTitle' }, props.title),
+            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('cover.close')),
+          ]),
+          h('div', { key: 'hint', className: ROOT + '-saved' }, t('cover.hint')),
+          props.images.length === 0
+            ? h('div', { key: 'empty', className: ROOT + '-empty' }, t('cover.none'))
+            : h('div', { key: 'grid', className: ROOT + '-coverGrid' }, props.images.map((asset) => h('button', {
+                key: asset.id, type: 'button', className: ROOT + '-coverChoice', 'data-active': asset.id === props.currentId ? 'true' : 'false',
+                title: asset.title || asset.filename || '', disabled: saving !== '', onClick: () => { void choose(asset.id) },
+              }, [
+                h('div', { key: 'thumb', className: ROOT + '-coverChoiceThumb' }, h('img', { src: MEDIA + asset.id, alt: asset.title || '', loading: 'lazy', draggable: false })),
+                h('span', { key: 'title', className: ROOT + '-coverChoiceTitle' }, asset.title || asset.filename || ''),
+              ]))),
+          error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert', style: { margin: 0 } }, error) : null,
+          h('div', { key: 'acts', className: ROOT + '-modalActions' }, [
+            props.currentId ? h('button', { key: 'clear', type: 'button', className: ROOT + '-ghost', disabled: saving !== '', onClick: () => { void choose('') } }, saving === '__clear__' ? t('script.saving') : t('cover.clear')) : null,
+            h('span', { key: 'spacer', style: { flex: 1 } }),
+            h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: props.onClose }, t('cover.close')),
+          ]),
+        ]),
+      ])
+    }
+
     function DetailModal(props) {
       const t = props.t
       const asset = props.asset
@@ -663,13 +777,13 @@ window.__ModuleLoader__.load({
             h('span', { key: 'l', className: ROOT + '-label' }, t('detail.titleLabel')),
             h('input', { key: 'i', className: ROOT + '-input', value: title, onChange: (e) => { setTitle(e.target.value); setSaved(false) } }),
           ]),
-          h('div', { key: 'f2', className: ROOT + '-field' }, [
-            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.statusLabel')),
-            h('div', { key: 's', className: ROOT + '-statusGroup' }, STATUSES.map((value) => h('button', {
-              key: value, type: 'button', className: ROOT + '-statusBtn', 'data-active': status === value ? 'true' : 'false',
-              onClick: () => { setStatus(value); setSaved(false) },
-            }, t('status.' + value)))),
-          ]),
+          taskId !== '' ? h('div', { key: 'f2', className: ROOT + '-field' }, [
+            h('span', { key: 'l', className: ROOT + '-label' }, t('detail.stageLabel')),
+            h('div', { key: 's', className: ROOT + '-statusGroup' }, [
+              h('button', { key: 'draft', type: 'button', className: ROOT + '-statusBtn', 'data-active': status !== 'approved' ? 'true' : 'false', onClick: () => { setStatus('pending'); setSaved(false) } }, t('zone.draft')),
+              h('button', { key: 'final', type: 'button', className: ROOT + '-statusBtn', 'data-active': status === 'approved' ? 'true' : 'false', onClick: () => { setStatus('approved'); setSaved(false) } }, t('zone.final')),
+            ]),
+          ]) : null,
           h('label', { key: 'f3', className: ROOT + '-field' }, [
             h('span', { key: 'l', className: ROOT + '-label' }, t('detail.tagsLabel')),
             h('input', { key: 'i', className: ROOT + '-input', value: tags, onChange: (e) => { setTags(e.target.value); setSaved(false) } }),
@@ -734,13 +848,13 @@ window.__ModuleLoader__.load({
       const [projectId, setProjectId] = useState('')
       const [taskId, setTaskId] = useState(null)
       const [kindFilter, setKindFilter] = useState('all')
-      const [statusFilter, setStatusFilter] = useState('all')
       const [search, setSearch] = useState('')
       const [detailId, setDetailId] = useState('')
       const [scriptEditor, setScriptEditor] = useState(null)
       const [projectForm, setProjectForm] = useState(null)
       const [taskForm, setTaskForm] = useState(null)
       const [linksEditor, setLinksEditor] = useState(null)
+      const [coverPicker, setCoverPicker] = useState(null)
       const [busy, setBusy] = useState('')
       const [dragOver, setDragOver] = useState(false)
       const fileInput = useRef(null)
@@ -786,34 +900,12 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         if (!lib) return
-        setProjectId((current) => {
-          if (lib.projects.some((p) => p.id === current)) return current
-          const activityOf = (p) => {
-            let at = String(p.updatedAt || p.createdAt || '')
-            for (const a of lib.assets) {
-              if (a.projectId === p.id && String(a.updatedAt || '') > at) at = String(a.updatedAt || '')
-            }
-            return at
-          }
-          const ranked = lib.projects.slice().sort((a, b) => activityOf(b).localeCompare(activityOf(a)))
-          return ranked[0] ? ranked[0].id : ''
-        })
+        setProjectId((current) => (current && lib.projects.some((p) => p.id === current) ? current : ''))
       }, [lib])
       useEffect(() => {
-        if (!lib || !projectId) return
-        const tasks = tasksOfLib(lib).filter((n) => n.projectId === projectId)
-        setTaskId((current) => {
-          if (current === '') return ''
-          if (current && tasks.some((n) => n.id === current)) return current
-          if (tasks.length === 0) return ''
-          let best = tasks[0]
-          let bestAt = ''
-          for (const n of tasks) {
-            const latest = lib.assets.reduce((at, a) => (a.projectId === projectId && a.taskId === n.id && String(a.updatedAt || '') > at) ? String(a.updatedAt || '') : at, '')
-            if (latest > bestAt) { bestAt = latest; best = n }
-          }
-          return best.id
-        })
+        if (!projectId) { setTaskId(null); return }
+        if (!lib) return
+        setTaskId((current) => (current && tasksOfLib(lib).some((n) => n.id === current && n.projectId === projectId) ? current : null))
       }, [lib, projectId])
 
       const act = useCallback(async (body) => {
@@ -829,16 +921,19 @@ window.__ModuleLoader__.load({
       }, [])
 
       const projects = lib ? lib.projects : []
-      const project = projects.find((p) => p.id === projectId) || projects[0] || null
+      const project = projects.find((p) => p.id === projectId) || null
       const projectTasks = lib ? tasksOfLib(lib).filter((n) => n.projectId === (project ? project.id : '')) : []
-      const sharedSelected = taskId === ''
-      const task = sharedSelected ? null : (projectTasks.find((n) => n.id === taskId) || projectTasks[0] || null)
-      const bucketId = sharedSelected ? '' : (task ? task.id : '')
+      const task = taskId ? (projectTasks.find((n) => n.id === taskId) || null) : null
+      const bucketId = task ? task.id : ''
 
       const scopeAssets = useMemo(() => {
+        if (!lib || !project || !task) return []
+        return lib.assets.filter((a) => a.projectId === project.id && a.taskId === task.id)
+      }, [lib, project, task])
+      const masterAssets = useMemo(() => {
         if (!lib || !project) return []
-        return lib.assets.filter((a) => a.projectId === project.id && a.taskId === bucketId)
-      }, [lib, project, bucketId])
+        return lib.assets.filter((a) => a.projectId === project.id && a.taskId === '').sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')))
+      }, [lib, project])
       const counts = useMemo(() => {
         const c = { all: scopeAssets.length, text: 0, image: 0, audio: 0, video: 0 }
         for (const a of scopeAssets) { if (c[a.kind] !== undefined) c[a.kind] += 1 }
@@ -848,27 +943,24 @@ window.__ModuleLoader__.load({
         const q = search.trim().toLowerCase()
         return scopeAssets.filter((a) => {
           if (kindFilter !== 'all' && a.kind !== kindFilter) return false
-          if (statusFilter !== 'all' && a.status !== statusFilter) return false
           if (q !== '') {
             const hay = [a.title, a.filename, a.note, (a.tags || []).join(' '), a.kind === 'text' ? String(a.text || '').slice(0, 4000) : ''].join('\n').toLowerCase()
             if (!hay.includes(q)) return false
           }
           return true
         }).sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')))
-      }, [scopeAssets, kindFilter, statusFilter, search])
+      }, [scopeAssets, kindFilter, search])
       const detailAsset = detailId !== '' && lib ? lib.assets.find((a) => a.id === detailId) : null
 
       const uploadFiles = useCallback(async (files) => {
         const list = Array.from(files || [])
         if (list.length === 0) return
         const currentLib = lib
-        const proj = currentLib ? currentLib.projects.find((p) => p.id === projectId) || currentLib.projects[0] : null
+        const proj = currentLib && projectId ? currentLib.projects.find((p) => p.id === projectId) : null
         if (!proj) { setError(tRef.current('empty.noProject')); return }
-        const sharedBucket = taskId === ''
-        const targetTasks = currentLib.tasks.filter((n) => n.projectId === proj.id)
-        const targetNode = sharedBucket ? null : (targetTasks.find((n) => n.id === taskId) || targetTasks[0])
-        if (!sharedBucket && !targetNode) return
-        const targetNodeValue = sharedBucket ? '' : targetNode.id
+        const targetNode = currentLib.tasks.find((n) => n.projectId === proj.id && n.id === taskId) || null
+        if (!targetNode) { setError(tRef.current('error.selectTask')); return }
+        const targetNodeValue = targetNode.id
         for (const file of list) {
           const name = file.name || '未命名文件'
           setBusy(fill(tRef.current, 'add.uploading', { name: name }))
@@ -879,7 +971,7 @@ window.__ModuleLoader__.load({
               const text = await file.text()
               await act({ action: 'text.create', projectId: proj.id, taskId: targetNodeValue, title: name.replace(/\.[^.]+$/, ''), text: text })
             } else {
-              const q = new URLSearchParams({ projectId: proj.id, taskId: sharedBucket ? '__shared__' : targetNode.id, filename: name })
+              const q = new URLSearchParams({ projectId: proj.id, taskId: targetNode.id, filename: name })
               const response = await fetch(API + '/upload?' + q.toString(), {
                 method: 'POST',
                 headers: { 'content-type': file.type || 'application/octet-stream' },
@@ -921,12 +1013,11 @@ window.__ModuleLoader__.load({
       const importDroppedText = useCallback(async (rawText) => {
         const text = String(rawText || '').replace(/\r\n/g, '\n').trim()
         if (text === '') return
-        const proj = lib ? (lib.projects.find((p) => p.id === projectId) || lib.projects[0]) : null
+        const proj = lib && projectId ? lib.projects.find((p) => p.id === projectId) : null
         if (!proj) { setError(tRef.current('empty.noProject')); return }
-        const sharedBucket = taskId === ''
-        const targetTasks = tasksOfLib(lib).filter((n) => n.projectId === proj.id)
-        const target = sharedBucket ? null : (targetTasks.find((n) => n.id === taskId) || targetTasks[0])
-        const targetTaskValue = sharedBucket ? '' : (target ? target.id : '')
+        const target = tasksOfLib(lib).find((n) => n.projectId === proj.id && n.id === taskId) || null
+        if (!target) { setError(tRef.current('error.selectTask')); return }
+        const targetTaskValue = target.id
         const firstLine = text.split('\n')[0].trim()
         const title = firstLine.slice(0, 30) || tRef.current('text.droppedTitle')
         setBusy(tRef.current('add.importing'))
@@ -1073,14 +1164,60 @@ window.__ModuleLoader__.load({
         h('button', { key: 'refresh', type: 'button', className: ROOT + '-ghost', onClick: () => { void load(false) } }, t('panel.refresh')),
       ])
 
-      const projectBar = h('div', { key: 'projbar', className: ROOT + '-bar' }, [
-        h('span', { key: 'l', className: ROOT + '-barLabel' }, t('project.label')),
-        h('select', { key: 's', className: ROOT + '-select', value: project ? project.id : '', onChange: (e) => { setTaskId(null); setProjectId(e.target.value) }, disabled: projects.length === 0 },
-          projects.length === 0 ? [h('option', { key: 'none', value: '' }, t('empty.noProject'))] : projects.map((p) => h('option', { key: p.id, value: p.id }, p.name))),
-        h('button', { key: 'new', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm({ mode: 'create', id: '', name: '' }) }, t('project.new')),
-        project ? h('button', { key: 'rename', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm({ mode: 'rename', id: project.id, name: project.name }) }, t('project.rename')) : null,
-        project ? h('button', { key: 'del', type: 'button', className: ROOT + '-ghost', disabled: projectAssetCount > 0, title: projectAssetCount > 0 ? fill(t, 'project.deleteBlocked', { n: projectAssetCount }) : t('project.delete'), onClick: () => { void deleteProject(project) } }, t('project.delete')) : null,
+      const projectCover = project && project.coverAssetId && lib ? lib.assets.find((a) => a.id === project.coverAssetId) : null
+      const taskCover = task && task.coverAssetId && lib ? lib.assets.find((a) => a.id === task.coverAssetId) : null
+
+      const renderAssetCard = (asset, extraClass) => h('button', {
+        key: asset.id, type: 'button', className: ROOT + '-card' + (extraClass ? ' ' + extraClass : ''), title: asset.title || asset.filename || '',
+        draggable: true,
+        onDragStart: (e) => {
+          if (!e.dataTransfer) return
+          dragAssetId.current = asset.id
+          e.dataTransfer.effectAllowed = 'copy'
+          e.dataTransfer.setData('text/plain', referenceText(asset, lib, tRef.current))
+        },
+        onDragEnd: () => { dragAssetId.current = '' },
+        onClick: () => setDetailId(asset.id),
+      }, [
+        h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': asset.kind }, cardThumb(asset, t)),
+        h('div', { key: 'title', className: ROOT + '-cardTitle' }, asset.title || asset.filename || t('kind.' + asset.kind)),
+        h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
       ])
+
+      const projectCards = !project ? h('div', { key: 'projects' }, [
+        h('div', { key: 'ph', className: ROOT + '-sectionHead' }, [
+          h('span', { key: 't', className: ROOT + '-sectionTitle' }, t('project.label')),
+          h('span', { key: 'h', className: ROOT + '-sectionHint' }, ''),
+          h('button', { key: 'new', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm({ mode: 'create', id: '', name: '' }) }, t('project.new')),
+        ]),
+        projects.length === 0
+          ? h('div', { key: 'none', className: ROOT + '-empty' }, [h('span', { key: 't', className: ROOT + '-emptyTitle' }, t('empty.noProject')), h('span', { key: 'h' }, t('project.newHint'))])
+          : h('div', { key: 'pgrid', className: ROOT + '-grid', style: { padding: '2px 12px 8px' } }, projects.map((p) => {
+              const cover = lib && p.coverAssetId ? lib.assets.find((a) => a.id === p.coverAssetId) : null
+              const tasksN = lib ? tasksOfLib(lib).filter((n) => n.projectId === p.id).length : 0
+              const assetsN = lib ? lib.assets.filter((a) => a.projectId === p.id).length : 0
+              return h('button', {
+                key: p.id, type: 'button', className: ROOT + '-card', title: p.name,
+                onClick: () => { setProjectId(p.id); setTaskId(null); setKindFilter('all'); setSearch(''); setError(''); setDetailId(''); setProjectForm(null); setTaskForm(null) },
+              }, [
+                h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': 'image' }, cover ? h('img', { src: MEDIA + cover.id, alt: p.name, loading: 'lazy', draggable: false, className: ROOT + '-thumbImg' }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, t('cover.noneShort'))),
+                h('div', { key: 'title', className: ROOT + '-cardTitle' }, p.name),
+                h('div', { key: 'meta', className: ROOT + '-cardMeta' }, fill(t, 'project.meta', { tasks: String(tasksN), assets: String(assetsN) })),
+              ])
+            })),
+      ]) : null
+
+      const projectHead = project ? h('div', { key: 'projectHead', className: ROOT + '-projectHead' }, [
+        h('div', { key: 'cover', className: ROOT + '-projectCover' }, projectCover ? h('img', { src: MEDIA + projectCover.id, alt: '', draggable: false }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, '—')),
+        h('span', { key: 'name', className: ROOT + '-projectName', title: project.name }, project.name),
+        h('button', { key: 'back', type: 'button', className: ROOT + '-ghost', onClick: () => { setProjectId(''); setTaskId(null); setProjectForm(null); setTaskForm(null); setError('') } }, t('project.switch')),
+      ]) : null
+
+      const projectActions = project ? h('div', { key: 'pacts', className: ROOT + '-bar' }, [
+        h('button', { key: 'cover', type: 'button', className: ROOT + '-mini', onClick: () => setCoverPicker({ kind: 'project', id: project.id, title: fill(t, 'cover.titleProject', { name: project.name }) }) }, projectCover ? t('cover.change') : t('cover.set')),
+        h('button', { key: 'rename', type: 'button', className: ROOT + '-mini', onClick: () => setProjectForm({ mode: 'rename', id: project.id, name: project.name }) }, t('project.rename')),
+        h('button', { key: 'del', type: 'button', className: ROOT + '-mini', disabled: projectAssetCount > 0, title: projectAssetCount > 0 ? fill(t, 'project.deleteBlocked', { n: projectAssetCount }) : t('project.delete'), onClick: () => { void deleteProject(project) } }, t('project.delete')),
+      ]) : null
 
       const projectFormRow = projectForm ? h('div', { key: 'pform', className: ROOT + '-formRow' }, [
         h('input', { key: 'i', className: ROOT + '-input', autoFocus: true, value: projectForm.name, placeholder: t('project.namePlaceholder'),
@@ -1090,18 +1227,56 @@ window.__ModuleLoader__.load({
         h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: () => setProjectForm(null) }, t('project.cancel')),
       ]) : null
 
-      const taskBar = h('div', { key: 'tasks', className: ROOT + '-tasks' }, [
-        h('span', { key: 'l', className: ROOT + '-barLabel' }, t('task.label')),
-        h('button', { key: 'shared', type: 'button', className: ROOT + '-nodeChip', 'data-active': sharedSelected ? 'true' : 'false', title: t('task.sharedOption'), onClick: () => setTaskId('') }, t('task.shared')),
-      ].concat(projectTasks.map((n) => h('button', {
-        key: 'n_' + n.id, type: 'button', className: ROOT + '-nodeChip', 'data-active': !sharedSelected && bucketId === n.id ? 'true' : 'false',
-        title: n.name, onClick: () => setTaskId(n.id),
-      }, n.name))).concat([
-        h('button', { key: 'add', type: 'button', className: ROOT + '-nodeChip ' + ROOT + '-nodeAdd', disabled: !project, onClick: () => setTaskForm({ mode: 'create', id: '', name: '' }) }, t('task.new')),
-        !sharedSelected && task ? h('button', { key: 'links', type: 'button', className: ROOT + '-mini', onClick: () => setLinksEditor(task) }, t('task.links')) : null,
-        !sharedSelected && task ? h('button', { key: 'rn', type: 'button', className: ROOT + '-mini', onClick: () => setTaskForm({ mode: 'rename', id: task.id, name: task.name }) }, t('task.rename')) : null,
-        !sharedSelected && task ? h('button', { key: 'dn', type: 'button', className: ROOT + '-mini', disabled: scopeAssets.length > 0, title: scopeAssets.length > 0 ? fill(t, 'task.deleteBlocked', { n: scopeAssets.length }) : t('task.delete'), onClick: () => { void deleteTask(task) } }, t('task.delete')) : null,
-      ]))
+      const masterSection = project ? h('div', { key: 'masters' }, [
+        h('div', { key: 'mh', className: ROOT + '-sectionHead' }, [
+          h('span', { key: 't', className: ROOT + '-sectionTitle' }, t('task.shared')),
+          h('span', { key: 'h', className: ROOT + '-sectionHint' }, t('master.fixedHint')),
+          h('span', { key: 'c', className: ROOT + '-zoneCount' }, fill(t, 'count.assets', { n: String(masterAssets.length) })),
+        ]),
+        masterAssets.length === 0
+          ? h('div', { key: 'me', className: ROOT + '-stripEmpty' }, t('empty.titleShared'))
+          : h('div', { key: 'mg', className: ROOT + '-masterStrip' }, masterAssets.map((a) => h('button', {
+              key: a.id, type: 'button', className: ROOT + '-masterCard', title: a.title || a.filename || '',
+              draggable: true,
+              onDragStart: (e) => {
+                if (!e.dataTransfer) return
+                dragAssetId.current = a.id
+                e.dataTransfer.effectAllowed = 'copy'
+                e.dataTransfer.setData('text/plain', referenceText(a, lib, tRef.current))
+              },
+              onDragEnd: () => { dragAssetId.current = '' },
+              onClick: () => setDetailId(a.id),
+            }, [
+              h('div', { key: 'thumb', className: ROOT + '-masterThumb' }, cardThumb(a, t)),
+              h('span', { key: 'name', className: ROOT + '-masterName' }, a.title || a.filename || t('kind.' + a.kind)),
+            ]))),
+      ]) : null
+
+      const taskSectionHead = project ? h('div', { key: 'th', className: ROOT + '-sectionHead' }, [
+        h('span', { key: 't', className: ROOT + '-sectionTitle' }, t('task.label')),
+        h('span', { key: 'h', className: ROOT + '-sectionHint' }, ''),
+        h('button', { key: 'new', type: 'button', className: ROOT + '-ghost', onClick: () => setTaskForm({ mode: 'create', id: '', name: '' }) }, t('task.new')),
+      ]) : null
+
+      const taskCards = project ? h('div', { key: 'tasks', className: ROOT + '-strip' }, projectTasks.map((n) => {
+        const cover = lib && n.coverAssetId ? lib.assets.find((a) => a.id === n.coverAssetId) : null
+        const count = lib ? lib.assets.filter((a) => a.taskId === n.id).length : 0
+        return h('button', {
+          key: n.id, type: 'button', className: ROOT + '-card ' + ROOT + '-stripCard', 'data-active': task && task.id === n.id ? 'true' : 'false', title: n.name,
+          onClick: () => { setTaskId(n.id); setKindFilter('all'); setSearch(''); setError(''); },
+        }, [
+          h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': 'image' }, cover ? h('img', { src: MEDIA + cover.id, alt: n.name, loading: 'lazy', draggable: false, className: ROOT + '-thumbImg' }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, t('cover.noneShort'))),
+          h('div', { key: 'title', className: ROOT + '-cardTitle' }, n.name),
+          h('div', { key: 'meta', className: ROOT + '-cardMeta' }, fill(t, 'task.meta', { n: String(count) })),
+        ])
+      })) : null
+
+      const taskActions = task ? h('div', { key: 'tacts', className: ROOT + '-bar' }, [
+        h('button', { key: 'cover', type: 'button', className: ROOT + '-mini', onClick: () => setCoverPicker({ kind: 'task', id: task.id, title: fill(t, 'cover.titleTask', { name: task.name }) }) }, taskCover ? t('cover.change') : t('cover.set')),
+        h('button', { key: 'links', type: 'button', className: ROOT + '-mini', onClick: () => setLinksEditor(task) }, t('task.links')),
+        h('button', { key: 'rn', type: 'button', className: ROOT + '-mini', onClick: () => setTaskForm({ mode: 'rename', id: task.id, name: task.name }) }, t('task.rename')),
+        h('button', { key: 'dn', type: 'button', className: ROOT + '-mini', disabled: scopeAssets.length > 0, title: scopeAssets.length > 0 ? fill(t, 'task.deleteBlocked', { n: scopeAssets.length }) : t('task.delete'), onClick: () => { void deleteTask(task) } }, t('task.delete')),
+      ]) : null
 
       const taskFormRow = taskForm ? h('div', { key: 'nform', className: ROOT + '-formRow' }, [
         h('input', { key: 'i', className: ROOT + '-input', autoFocus: true, value: taskForm.name, placeholder: t('task.namePlaceholder'),
@@ -1111,7 +1286,12 @@ window.__ModuleLoader__.load({
         h('button', { key: 'cancel', type: 'button', className: ROOT + '-ghost', onClick: () => setTaskForm(null) }, t('project.cancel')),
       ]) : null
 
-      const taskLinks = !sharedSelected && task && task.publishLinks ? PLATFORMS.filter((k) => String(task.publishLinks[k] || '').trim() !== '') : []
+      const projectBlock = !project
+        ? h('div', { key: 'projectPicker' }, [projectCards, projectFormRow])
+        : h('div', { key: 'projectCurrent' }, [projectHead, projectActions, projectFormRow])
+      const taskBlock = project ? h('div', { key: 'taskCurrent' }, [taskSectionHead, taskCards, taskFormRow, taskActions]) : null
+
+      const taskLinks = task && task.publishLinks ? PLATFORMS.filter((k) => String(task.publishLinks[k] || '').trim() !== '') : []
       const linksRow = taskLinks.length > 0 ? h('div', { key: 'tasklinks', className: ROOT + '-linksRow' }, [
         h('span', { key: 'l', className: ROOT + '-barLabel' }, t('task.links')),
         ...taskLinks.map((k) => {
@@ -1123,50 +1303,51 @@ window.__ModuleLoader__.load({
         }),
       ]) : null
 
-      const tabs = h('div', { key: 'tabs', className: ROOT + '-tabs' }, ['all'].concat(KINDS).map((kind) => h('button', {
+      const tabs = task ? h('div', { key: 'tabs', className: ROOT + '-tabs' }, ['all'].concat(KINDS).map((kind) => h('button', {
         key: kind, type: 'button', className: ROOT + '-tab', 'data-active': kindFilter === kind ? 'true' : 'false',
         onClick: () => setKindFilter(kind),
-      }, t('kind.' + kind) + ' ' + String(counts[kind] || 0))))
+      }, t('kind.' + kind) + ' ' + String(counts[kind] || 0)))) : null
 
-      const filters = h('div', { key: 'filters', className: ROOT + '-filters' }, [
+      const filters = task ? h('div', { key: 'filters', className: ROOT + '-filters' }, [
         h('input', { key: 'q', type: 'search', className: ROOT + '-search', placeholder: t('search.placeholder'), value: search, onChange: (e) => setSearch(e.target.value) }),
-        h('select', { key: 's', className: ROOT + '-select', value: statusFilter, onChange: (e) => setStatusFilter(e.target.value) },
-          ['all'].concat(STATUSES).map((value) => h('option', { key: value, value: value }, t('status.' + value)))),
-      ])
+      ]) : null
 
       let body = null
       if (loading) {
         body = h('div', { key: 'loading', className: ROOT + '-empty' }, '…')
-      } else if (visible.length === 0) {
+      } else if (!project) {
+        body = h('div', { key: 'pickProject', className: ROOT + '-empty' }, t('project.selectHint'))
+      } else if (!task) {
+        body = h('div', { key: 'pickTask', className: ROOT + '-empty' }, t('empty.selectTask'))
+      } else if (visible.length === 0 && (kindFilter !== 'all' || search.trim() !== '')) {
         body = h('div', { key: 'empty', className: ROOT + '-empty' }, [
-          h('span', { key: 't', className: ROOT + '-emptyTitle' }, scopeAssets.length === 0 ? (sharedSelected ? t('empty.titleShared') : t('empty.title')) : t('empty.filtered')),
-          scopeAssets.length === 0 ? h('span', { key: 'b' }, t('empty.body')) : null,
+          h('span', { key: 't', className: ROOT + '-emptyTitle' }, t('empty.filtered')),
         ])
       } else {
-        body = h('div', { key: 'grid', className: ROOT + '-grid' }, visible.map((asset) => h('button', {
-          key: asset.id, type: 'button', className: ROOT + '-card', title: asset.title || asset.filename || '',
-          draggable: true,
-          onDragStart: (e) => {
-            if (!e.dataTransfer) return
-            dragAssetId.current = asset.id
-            e.dataTransfer.effectAllowed = 'copy'
-            e.dataTransfer.setData('text/plain', referenceText(asset, lib, tRef.current))
-          },
-          onDragEnd: () => { dragAssetId.current = '' },
-          onClick: () => setDetailId(asset.id),
-        }, [
-          h('div', { key: 'thumb', className: ROOT + '-thumb', 'data-kind': asset.kind }, cardThumb(asset, t)),
-          h('div', { key: 'title', className: ROOT + '-cardTitle' }, asset.title || asset.filename || t('kind.' + asset.kind)),
-          h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
-        ])))
+        const zone = (key, title, list, emptyText) => h('div', { key: 'zone_' + key }, [
+          h('div', { key: 'h', className: ROOT + '-zoneHead' }, [
+            h('span', { key: 't' }, title),
+            h('span', { key: 'c', className: ROOT + '-zoneCount' }, String(list.length)),
+          ]),
+          list.length === 0
+            ? h('div', { key: 'e', className: ROOT + '-zoneEmpty' }, emptyText)
+            : h('div', { key: 'g', className: ROOT + '-grid' }, list.map((a) => renderAssetCard(a))),
+        ])
+        const draftVisible = visible.filter((a) => a.status !== 'approved')
+        const finalVisible = visible.filter((a) => a.status === 'approved')
+        body = h('div', { key: 'zones' }, [
+          zone('draft', t('zone.draft'), draftVisible, t('zone.emptyDraft')),
+          scopeAssets.length === 0 ? h('div', { key: 'zoneHint', className: ROOT + '-zoneEmpty' }, t('empty.body')) : null,
+          zone('final', t('zone.final'), finalVisible, t('zone.emptyFinal')),
+        ])
       }
 
       const foot = h('div', { key: 'foot', className: ROOT + '-foot' }, [
         h('input', { key: 'file', ref: fileInput, type: 'file', multiple: true, accept: 'image/*,audio/*,video/*,.txt,.md,.markdown,.srt', style: { display: 'none' },
           onChange: (e) => { const picked = e.target.files ? Array.from(e.target.files) : []; e.target.value = ''; if (picked.length > 0) void uploadFiles(picked) } }),
-        h('button', { key: 'add', type: 'button', className: ROOT + '-primary', disabled: !!busy || !project, onClick: () => { if (fileInput.current) fileInput.current.click() } }, t('add.files')),
-        h('button', { key: 'text', type: 'button', className: ROOT + '-ghost', disabled: !!busy || !project, onClick: () => setScriptEditor({ mode: 'create', title: '', text: '' }) }, t('add.script')),
-        h('span', { key: 'hint', className: ROOT + '-footHint' }, busy !== '' ? busy : fill(t, 'foot.target', { project: project ? project.name : '—', bucket: sharedSelected ? t('task.shared') : (task ? task.name : '—') }) + ' · ' + t('add.dropHint')),
+        h('button', { key: 'add', type: 'button', className: ROOT + '-primary', disabled: !!busy || !project || !task, onClick: () => { if (fileInput.current) fileInput.current.click() } }, t('add.files')),
+        h('button', { key: 'text', type: 'button', className: ROOT + '-ghost', disabled: !!busy || !project || !task, onClick: () => setScriptEditor({ mode: 'create', title: '', text: '' }) }, t('add.script')),
+        h('span', { key: 'hint', className: ROOT + '-footHint' }, busy !== '' ? busy : (!project ? t('project.selectHint') : (!task ? t('empty.selectTask') : fill(t, 'foot.target', { project: project.name, bucket: task.name }) + ' · ' + t('add.dropHint')))),
       ])
 
       return h('div', {
@@ -1193,10 +1374,9 @@ window.__ModuleLoader__.load({
       }, [
         h('style', { key: 'css' }, CSS),
         header,
-        projectBar,
-        projectFormRow,
-        taskBar,
-        taskFormRow,
+        projectBlock,
+        masterSection,
+        taskBlock,
         linksRow,
         tabs,
         filters,
@@ -1205,6 +1385,25 @@ window.__ModuleLoader__.load({
         h('div', { key: 'body', className: ROOT + '-body' }, body),
         foot,
         dragOver ? h('div', { key: 'drop', className: ROOT + '-drop' }, t('add.dropHint')) : null,
+        coverPicker && lib ? h(CoverModal, {
+          key: 'cover_' + coverPicker.kind + '_' + coverPicker.id,
+          title: coverPicker.title, t: t,
+          images: lib.assets.filter((a) => {
+            if (a.kind !== 'image') return false
+            if (coverPicker.kind === 'project') return a.projectId === coverPicker.id
+            return a.projectId === (project ? project.id : '') && (a.taskId === '' || a.taskId === coverPicker.id)
+          }).sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || ''))),
+          currentId: coverPicker.kind === 'project'
+            ? (((lib.projects.find((p) => p.id === coverPicker.id) || {}).coverAssetId) || '')
+            : (((lib.tasks.find((n) => n.id === coverPicker.id) || {}).coverAssetId) || ''),
+          onClose: () => setCoverPicker(null),
+          onSave: async (assetId) => {
+            if (coverPicker.kind === 'project') await act({ action: 'project.setCover', id: coverPicker.id, assetId: assetId })
+            else await act({ action: 'task.setCover', id: coverPicker.id, assetId: assetId })
+            flash(assetId ? tRef.current('notice.coverSaved') : tRef.current('notice.coverCleared'))
+            setCoverPicker(null)
+          },
+        }) : null,
         detailAsset ? h(DetailModal, {
           key: 'detail_' + detailAsset.id,
           asset: detailAsset, projects: projects, tasks: tasksOfLib(lib), t: t,
