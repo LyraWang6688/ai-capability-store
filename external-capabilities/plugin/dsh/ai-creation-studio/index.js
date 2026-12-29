@@ -1,16 +1,16 @@
 /**
- * Host half of the AI creation panel (video-assets).
+ * Host half of the AI Creation Studio panel (ai-creation-studio).
  *
  * Hierarchy: project -> task -> asset (image | script | audio | video).
  * Data lives in <DSH_HOME>/storages/video-assets/: library.json + files/ (copies).
  *
  * Routes (all behind the host connection auth, same as pending-queue):
- *   GET  /plugins/video-assets/library         -> { ok, library }
- *   POST /plugins/video-assets/action          -> JSON mutations, returns { ok, library, result }
- *   POST /plugins/video-assets/upload?projectId=..&taskId=..&filename=..  -> raw body upload
- *   GET  /plugins/video-assets/media?assetId=.. -> stored file, supports Range
+ *   GET  /plugins/ai-creation-studio/library         -> { ok, library }
+ *   POST /plugins/ai-creation-studio/action          -> JSON mutations, returns { ok, library, result }
+ *   POST /plugins/ai-creation-studio/upload?projectId=..&taskId=..&filename=..  -> raw body upload
+ *   GET  /plugins/ai-creation-studio/media?assetId=.. -> stored file, supports Range
  *
- * Agent tool: video_asset (add | add_text | list | update).
+ * Agent tool: ai_creation_asset (add | add_text | list | update).
  */
 import { execFile } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
@@ -19,7 +19,7 @@ import { copyFile, mkdir, open, readFile, rename, stat, unlink, writeFile } from
 import { homedir } from 'node:os'
 import { basename, extname, join } from 'node:path'
 
-const ROUTE_BASE = '/plugins/video-assets'
+const ROUTE_BASE = '/plugins/ai-creation-studio'
 const STORE_DIR = join(process.env.DSH_HOME || join(homedir(), '.dsh'), 'storages', 'video-assets')
 const LIBRARY_FILE = join(STORE_DIR, 'library.json')
 const FILES_DIR = join(STORE_DIR, 'files')
@@ -734,7 +734,7 @@ export function apply(ctx) {
       const lib = await readLibrary()
       sendJson(res, 200, { ok: true, library: publicLibrary(lib) })
     } catch (error) {
-      ctx.logger?.warn?.('video-assets: read failed: ' + error.message)
+      ctx.logger?.warn?.('ai-creation-studio: read failed: ' + error.message)
       sendJson(res, 400, { ok: false, message: error.message || String(error) })
     }
   }
@@ -747,7 +747,7 @@ export function apply(ctx) {
       const { lib, result } = await withLock(() => applyAction(body))
       sendJson(res, 200, { ok: true, library: publicLibrary(lib), result })
     } catch (error) {
-      ctx.logger?.warn?.('video-assets: action failed: ' + error.message)
+      ctx.logger?.warn?.('ai-creation-studio: action failed: ' + error.message)
       sendJson(res, 400, { ok: false, message: error.message || String(error) })
     }
   }
@@ -787,7 +787,7 @@ export function apply(ctx) {
       sendJson(res, 200, { ok: true, library: publicLibrary(out.lib), result: { asset: toolAsset(out.lib, out.asset) } })
     } catch (error) {
       if (tempPath !== '') await unlink(tempPath).catch(() => {})
-      ctx.logger?.warn?.('video-assets: upload failed: ' + error.message)
+      ctx.logger?.warn?.('ai-creation-studio: upload failed: ' + error.message)
       sendJson(res, 400, { ok: false, message: error.message || String(error) })
     }
   }
@@ -853,15 +853,15 @@ export function apply(ctx) {
     }
   }
 
-  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/library', handler: libraryHandler }), 'video-assets: library route')
-  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/action', handler: actionHandler }), 'video-assets: action route')
-  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/upload', handler: uploadHandler }), 'video-assets: upload route')
-  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/media', handler: mediaHandler }), 'video-assets: media route')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/library', handler: libraryHandler }), 'ai-creation-studio: library route')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/action', handler: actionHandler }), 'ai-creation-studio: action route')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/upload', handler: uploadHandler }), 'ai-creation-studio: upload route')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/media', handler: mediaHandler }), 'ai-creation-studio: media route')
 
   /* ----------------------------- agent tool ----------------------------- */
   const tool = {
-    name: 'video_asset',
-    description: 'Register and browse assets in the user\'s "AI 创作" panel (DSH right sidebar). Assets are organised as project -> (母版 masters | 任务 task) -> asset, with asset kinds text / image / audio / video. Use action=add to register a local file (copied into the panel\'s managed library, original path kept), action=add_text to save text content (lyrics, storyboard, prompt), action=list to browse assets/tasks, action=update to change an asset\'s title/status (pending | approved | rejected)/tags/note/project/task, action=task_update to set a task\'s social publish links (微信公众号 / 微信视频号 / 小红书 / 汽水音乐 / 抖音) or note. Projects and tasks are created on demand by name when adding. Masters (母版) are assets every task references, e.g. character sheets or the storefront background master: register them with master=true (or task="母版"). Task-specific material goes under a task name such as "这次的歌曲拍摄". Example: project="福宝和福莱", master=true for the common background, task="这次的歌曲拍摄" for the shot clips.',
+    name: 'ai_creation_asset',
+    description: 'Register and browse assets in the user\'s "AI 创作工作台" panel (DSH right sidebar). Assets are organised as project -> (母版 masters | 任务 task) -> asset, with asset kinds text / image / audio / video. Use action=add to register a local file (copied into the panel\'s managed library, original path kept), action=add_text to save text content (lyrics, storyboard, prompt), action=list to browse assets/tasks, action=update to change an asset\'s title/status (pending | approved | rejected)/tags/note/project/task, action=task_update to set a task\'s social publish links (微信公众号 / 微信视频号 / 小红书 / 汽水音乐 / 抖音) or note. Projects and tasks are created on demand by name when adding. Masters (母版) are assets every task references, e.g. character sheets or the storefront background master: register them with master=true (or task="母版"). Task-specific material goes under a task name such as "这次的歌曲拍摄". Example: project="福宝和福莱", master=true for the common background, task="这次的歌曲拍摄" for the shot clips.',
     parameters: {
       type: 'object',
       properties: {
@@ -893,7 +893,7 @@ export function apply(ctx) {
       const action = String(a.action || '')
       const sessionId = cleanText(String((exec && (exec.sessionId || (exec.agent && exec.agent.id))) || ''), LIMITS.sessionId)
       if (action === 'add') {
-        if (!a.path) throw new Error('video_asset add requires path')
+        if (!a.path) throw new Error('ai_creation_asset add requires path')
         const out = await withLock(async () => {
           const lib = await readLibrary()
           const project = ensureProject(lib, a.project)
@@ -906,7 +906,7 @@ export function apply(ctx) {
         return { ok: true, action, ...out }
       }
       if (action === 'add_text') {
-        if (typeof a.text !== 'string' || a.text.trim() === '') throw new Error('video_asset add_text requires non-empty text')
+        if (typeof a.text !== 'string' || a.text.trim() === '') throw new Error('ai_creation_asset add_text requires non-empty text')
         const out = await withLock(async () => {
           const lib = await readLibrary()
           const project = ensureProject(lib, a.project)
@@ -948,7 +948,7 @@ export function apply(ctx) {
         }
       }
       if (action === 'update') {
-        if (!a.id) throw new Error('video_asset update requires id')
+        if (!a.id) throw new Error('ai_creation_asset update requires id')
         const out = await withLock(async () => {
           const lib = await readLibrary()
           const asset = lib.assets.find((x) => x.id === a.id)
@@ -984,8 +984,8 @@ export function apply(ctx) {
     },
   }
   try {
-    ctx.effect(() => ctx.tools.register(tool), 'video-assets: agent tool')
+    ctx.effect(() => ctx.tools.register(tool), 'ai-creation-studio: agent tool')
   } catch (error) {
-    ctx.logger?.warn?.('video-assets: tool registration failed: ' + (error && error.message ? error.message : String(error)))
+    ctx.logger?.warn?.('ai-creation-studio: tool registration failed: ' + (error && error.message ? error.message : String(error)))
   }
 }
