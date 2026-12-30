@@ -437,3 +437,18 @@ capabilities:
     permissions: "读取当前会话 workspaceFiles 能读到的文件文本（逐页读全，最多 200 页）；写入当前会话输入框草稿（可撤销引用块）；不写文件、不联网、不存凭据。"
     commerce: {charge: free}
     notes: "自研、Store-managed。2026-12-16 首次登记（全新资产，未进过版本控制）。实现：注册 sidebar.right.tab.document.actions 槽位（owner.absolutePath）+ 会话标准 props 的 inputActions.insertQuote；文件内容用 ctx.remote.workspaceFiles.read(sessionId, absolutePath, {offset}) 分页读到 eof。已在 DSH 桌面端实测：文档预览头部出现「引用到输入框」按钮。status 取 limited：必须先打开一个文本类文件的文档预览才有按钮。"
+
+  agent-toolbox:
+    name: agent-toolbox
+    hosting: store-managed
+    provider: lyrawang
+    type: plugin
+    status: limited
+    provider_path: external-capabilities/providers/lyrawang/README.md
+    version: 0.1.0
+    implementation_path: external-capabilities/plugin/dsh/agent-toolbox
+    auth: "无凭据入仓，不需要账号或 API Key。只读取本机 DSH Host 的只读信息（mcpManager 服务器与状态及工具名探测、skills 技能目录、当前会话工作目录、当前 profile 的 package.json 依赖、本机 PATH 命令是否存在）。"
+    capabilities: "DSH 右侧栏「工具箱」tab（guide 与面板标题「智能体工具箱」）：首页 5 张分类卡片（MCP / CLI / Skill / Computer Use / Connector，显示实时数量与分类说明），点击卡片进入该分类的本机具体工具清单并支持搜索。MCP 列出 mcpManager 的服务器与连接状态，后台探测并缓存每个服务器的具体工具名（mcp__<server>__<tool>）；CLI 分「终端 / Shell（bash、terminal_*、run_code）」与「本机命令（curl、git、gh、jq、sqlite3、ffmpeg、lark-cli、node/npm/pnpm/npx、python3/pip3/uv 等，按 PATH 实时检测路径与可用性）」；Skill 实时读取运行时技能目录（按当前会话 cwd 包含项目级技能；名称、简介、来源、路径）；Computer Use 展示 cua 桌面操控工具与能力；Connector 列出飞书、腾讯文档、企业微信、微信支付、公众号草稿、剪映，显示安装包版本、本机证据与底层形态（如 MCP）。「分类说明」弹窗解释各类边界、MCP 与 Connector 重叠，以及未列入卡片的 DSH 内置底座工具与界面类插件。"
+    permissions: "只读：仅注册 GET /plugins/agent-toolbox/snapshot（由 DSH webServer 连接准入保护，未登录返回 401；查询参数 sessionId 取当前会话 cwd、refresh=1 强制重探），不写文件、不改配置、不安装/启停插件、不执行外部命令（只检查 PATH 上文件是否存在）。MCP 工具名通过 mcpManager.probe 仅对已连接（connected）的服务器后台探测并内存缓存（成功 5 分钟、失败 2 分钟；未连接不探测），skills.list({cwd}) 实时读取；不读取任何凭据。"
+    commerce: {charge: free}
+    notes: "自研、Store-managed。2026-12-30 首次登记（全新资产，未进过版本控制，按 first-publish §0② 直接复制）。Host/Client 两半参照 ai-creation-studio 的 sidebar.right.pane.tab 注册方式与 --dsw-* 主题 token。已在 DSH 桌面端以 link 方式 install_bundle 安装测试：application=applied，Slots.listSubTree 显示 sidebar.right.pane.tab 与 title slot 的 @lyra_wang/dsh-agent-toolbox occupant active。Host 快照在 mock 服务下验证通过（MCP probe 后返回 mcp__<server>__<tool>、CLI 检测 30 条命令）。UI 评审后已修正：Host profile 回退（真实 Host 环境无 DSH_PROFILE_DIR）、按会话 cwd 取项目级技能、首包加载/失败/静默刷新反馈、MCP 探测仅限已连接服务器并支持强制重探、说明弹窗不再出现内置文件工具名、Connector 状态本地化、焦点可见与主题 token。视觉截图尚未取得（新建浏览器 401、桌面窗口被用户占用），故 status 取 limited。"

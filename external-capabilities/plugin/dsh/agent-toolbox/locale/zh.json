@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "智能体工具箱",
+    "description": "在右侧栏用 5 张卡片盘点本机智能体可用的工具：MCP（含浏览器自动化：Chrome DevTools、Playwright、剪映、腾讯文档、公众号草稿及其具体工具）、CLI（终端 / Shell 运行环境：bash、terminal_*、run_code + 本机命令：curl、git、jq、sqlite3、ffmpeg、lark-cli、gh、python3、node/pnpm…，按 PATH 实时检测）、Skill（运行时技能目录：名称、简介、来源与路径）、Computer Use（cua 桌面操控：选择应用、读无障碍状态、截图、点击与键盘输入）、Connector（飞书、腾讯文档、企业微信、微信支付、公众号草稿、剪映）。点击卡片进入该分类的具体工具清单，支持搜索与「分类说明」；只读盘点，每 8 秒刷新，不写文件、不改配置。"
+  }
+}

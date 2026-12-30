@@ -1,0 +1,5 @@
+# 智能体工具箱：Host 只读路由 /plugins/agent-toolbox/snapshot + Client 右侧栏 tab（5 类卡片）。
+# 无配置项、无凭据、不写文件。
+- insert:
+    - id: agent-toolbox
+      name: "@lyra_wang/dsh-agent-toolbox"
