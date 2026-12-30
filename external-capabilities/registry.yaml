@@ -452,3 +452,18 @@ capabilities:
     permissions: "只读：仅注册 GET /plugins/agent-toolbox/snapshot（由 DSH webServer 连接准入保护，未登录返回 401；查询参数 sessionId 取当前会话 cwd、refresh=1 强制重探），不写文件、不改配置、不安装/启停插件、不执行外部命令（只检查 PATH 上文件是否存在）。MCP 工具名通过 mcpManager.probe 仅对已连接（connected）的服务器后台探测并内存缓存（成功 5 分钟、失败 2 分钟；未连接不探测），skills.list({cwd}) 实时读取；不读取任何凭据。"
     commerce: {charge: free}
     notes: "自研、Store-managed。2026-12-30 首次登记（全新资产，未进过版本控制，按 first-publish §0② 直接复制）。Host/Client 两半参照 ai-creation-studio 的 sidebar.right.pane.tab 注册方式与 --dsw-* 主题 token。已在 DSH 桌面端以 link 方式 install_bundle 安装测试：application=applied，Slots.listSubTree 显示 sidebar.right.pane.tab 与 title slot 的 @lyra_wang/dsh-agent-toolbox occupant active。Host 快照在 mock 服务下验证通过（MCP probe 后返回 mcp__<server>__<tool>、CLI 检测 30 条命令）。UI 评审后已修正：Host profile 回退（真实 Host 环境无 DSH_PROFILE_DIR）、按会话 cwd 取项目级技能、首包加载/失败/静默刷新反馈、MCP 探测仅限已连接服务器并支持强制重探、说明弹窗不再出现内置文件工具名、Connector 状态本地化、焦点可见与主题 token。视觉截图尚未取得（新建浏览器 401、桌面窗口被用户占用），故 status 取 limited。"
+
+  model-hub:
+    name: model-hub
+    hosting: store-managed
+    provider: lyrawang
+    type: plugin
+    status: limited
+    provider_path: external-capabilities/providers/lyrawang/README.md
+    version: 0.1.0
+    implementation_path: external-capabilities/plugin/dsh/model-hub
+    auth: "无凭据入仓，不需要账号或 API Key；不联网、不调用模型 API。只读取本机 DSH 默认模型、本机配置文件/环境变量中是否存在模型凭证（只看有无，不返回或保存密钥值）、本地模型服务端口。"
+    capabilities: "DSH 右侧栏「模型台」tab（guide 与面板标题「模型汇总台」）：首页 3 张卡片——本机模型（本地部署：Ollama / LM Studio / llama.cpp 等）、云端模型（DeepSeek、Kimi、阿里云百炼、火山方舟等）、模型评测。模型按模态分 6 类：文本 / 图片 / 音频 / 视频 / 向量·检索 / 3D·世界（参考阿里云百炼与火山方舟公开分类；3D/世界先留位）；状态标签：在用 / 已接入未用 / 未接入；每张模型记录名称、厂商、平台、位置、模态、状态、模型/接入点、在哪用、说明、评分（综合 + 质量/速度/成本/中文/工具调用/多模态，0–5）、优点、缺点、推荐/不推荐场景、来源、备注与更新时间。支持在详情/弹窗中新增模型与编辑评测（保存到 <DSH_HOME>/storages/model-hub/library.json，写入前按时间戳备份保留最近 5 份）。首页底部显示本机只读检测：DSH 默认模型、4 家 provider 凭证有无、本地模型服务。"
+    permissions: "只读检测 + 本地编辑：路由 GET /plugins/model-hub/library、POST /plugins/model-hub/action（由 DSH webServer 连接准入保护）。不联网、不调用模型 API、不读取/展示密钥值、不修改 DSH 默认模型或其他软件配置。编辑器写入白名单字段，限制文本长度与列表条数（最多 8 条、每条 200 字）；库文件损坏时拒绝读取和写入，不会静默覆盖；只写本插件自己的 <DSH_HOME>/storages/model-hub/library.json 及备份。"
+    commerce: {charge: free}
+    notes: "自研、Store-managed。2026-12-30 首次登记（全新资产，未进过版本控制，按 first-publish §0② 直接复制）。Host/Client 参照 agent-toolbox / ai-creation-studio 的 sidebar.right.pane.tab 注册方式与 --dsw-* 主题 token。初始种子 4 个云端模型基于本机检测：DeepSeek（DSH 默认 deepseek-flash）、豆包（teaming-bot/.env.local 的火山方舟接入点）、Kimi（~/.zshrc KIMI_API_KEY，已接入未用）、阿里云百炼（~/.bailian API Key + OAuth，已接入未用）；本机模型为 0。UI 评审后修复：库损坏不覆盖、保存与轮询竞态、详情失效回退、编辑器上限与分数校验、Esc 关闭、tabs/chips aria、检测缓存/并行端口探测/DSH_HOME 一致、3D 预留空态。已验证：Host mock 测试（GET/POST/损坏拒绝/备份）、validate_store、tag-audit --package、slots active。视觉截图未取得（新建浏览器 401、桌面窗口被占用），故 status 取 limited。"
