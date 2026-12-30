@@ -128,6 +128,7 @@ window.__ModuleLoader__.load({
       'notice.deleted': '已删除',
       'notice.projectCreated': '项目已创建',
       'notice.nodeCreated': '任务已创建',
+      'card.reference': '引用到输入框',
       'detail.reference': '引用到对话框',
       'detail.referenced': '已引用到对话框',
       'error.noComposer': '当前没有可用的输入框（请打开对话视图后重试）',
@@ -275,6 +276,7 @@ window.__ModuleLoader__.load({
       'notice.deleted': 'Deleted',
       'notice.projectCreated': 'Project created',
       'notice.nodeCreated': 'Task created',
+      'card.reference': 'Quote to input',
       'detail.reference': 'Reference in chat',
       'detail.referenced': 'Referenced in chat',
       'error.noComposer': 'No composer is available here (open the chat view and retry)',
@@ -516,6 +518,8 @@ window.__ModuleLoader__.load({
       '  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;width:100%}',
       '.dsh-ai-creation-studio-cardTitle{padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.dsh-ai-creation-studio-cardMeta{padding:0 7px;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}',
+      '.dsh-ai-creation-studio-cardRef{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:2px 7px 0;height:24px;padding:0 6px;border-radius:var(--dsw-radius-sm,8px);font-size:11px;line-height:1;white-space:nowrap;border:0.5px solid var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-ai-creation-studio-cardRef:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
       '.dsh-ai-creation-studio-thumbBtn{all:unset;cursor:pointer;position:relative;box-sizing:border-box;width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--dsw-alias-bg-layer-2,#26262a);overflow:hidden}',
       '.dsh-ai-creation-studio-cardTitleBtn{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}',
       '.dsh-ai-creation-studio-audioProg{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff26;pointer-events:none}',
@@ -802,8 +806,8 @@ window.__ModuleLoader__.load({
           taskId !== '' ? h('div', { key: 'f2', className: ROOT + '-field' }, [
             h('span', { key: 'l', className: ROOT + '-label' }, t('detail.stageLabel')),
             h('div', { key: 's', className: ROOT + '-statusGroup' }, [
-              h('button', { key: 'draft', type: 'button', className: ROOT + '-statusBtn', 'data-active': status !== 'approved' ? 'true' : 'false', onClick: () => { setStatus('pending'); setSaved(false) } }, t('zone.draft')),
               h('button', { key: 'final', type: 'button', className: ROOT + '-statusBtn', 'data-active': status === 'approved' ? 'true' : 'false', onClick: () => { setStatus('approved'); setSaved(false) } }, t('zone.final')),
+              h('button', { key: 'draft', type: 'button', className: ROOT + '-statusBtn', 'data-active': status !== 'approved' ? 'true' : 'false', onClick: () => { setStatus('pending'); setSaved(false) } }, t('zone.draft')),
             ]),
           ]) : null,
           h('label', { key: 'f3', className: ROOT + '-field' }, [
@@ -1299,6 +1303,7 @@ window.__ModuleLoader__.load({
           ]),
           h('button', { key: 'title', type: 'button', className: ROOT + '-cardTitleBtn', title: asset.title || asset.filename || '', onClick: (e) => { e.stopPropagation(); setDetailId(asset.id) } }, asset.title || asset.filename || t('kind.' + asset.kind)),
           h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
+          h('button', { key: 'ref', type: 'button', className: ROOT + '-cardRef', title: t('card.reference'), onClick: (e) => { e.stopPropagation(); const res = insertReference(asset); if (res && !res.ok) setError(res.message || t('error.pushComposer')) } }, t('card.reference')),
         ])
       }
 
@@ -1470,9 +1475,9 @@ window.__ModuleLoader__.load({
         const draftVisible = visible.filter((a) => a.status !== 'approved')
         const finalVisible = visible.filter((a) => a.status === 'approved')
         body = h('div', { key: 'zones' }, [
+          zone('final', t('zone.final'), finalVisible, t('zone.emptyFinal')),
           zone('draft', t('zone.draft'), draftVisible, t('zone.emptyDraft')),
           scopeAssets.length === 0 ? h('div', { key: 'zoneHint', className: ROOT + '-zoneEmpty' }, t('empty.body')) : null,
-          zone('final', t('zone.final'), finalVisible, t('zone.emptyFinal')),
         ])
       }
 
