@@ -1,6 +1,6 @@
 {
   "name": "@lyra_wang/dsh-ai-creation-studio",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "AI 创作工作台：在 DSH 右侧栏按「项目 → 母版 / 任务」收集 AI 创作中的文本、图片、音频和视频；项目和任务带封面，任务内分草稿/定稿。",
   "license": "MIT",
   "type": "module",
