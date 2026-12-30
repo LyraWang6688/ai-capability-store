@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent Toolbox",
+    "description": "Five cards in the right sidebar inventory the tools the agent can use on this machine: MCP (incl. browser automation: Chrome DevTools, Playwright, Jianying, Tencent Docs, WeChat drafts and their concrete tools), CLI (terminal / Shell runtime: bash, terminal_*, run_code plus local commands: curl, git, jq, sqlite3, ffmpeg, lark-cli, gh, python3, node/pnpm…, checked live on PATH), Skill (runtime skill catalog: name, summary, source and path), Computer Use (cua desktop control: pick apps, read accessibility state, screenshot, click and type), Connector (Feishu, Tencent Docs, WeCom, WeChat Pay, WeChat Official Account drafts, Jianying). Click a card for that category's concrete tools with search and a classification note; read-only inventory refreshed every 8 seconds, no files written, no configuration changed."
+  }
+}
