@@ -128,7 +128,20 @@ window.__ModuleLoader__.load({
       'notice.deleted': '已删除',
       'notice.projectCreated': '项目已创建',
       'notice.nodeCreated': '任务已创建',
-      'card.reference': '引用到输入框',
+      'card.reference': '引用',
+      'card.copy': '复制',
+      'card.delete': '删除',
+      'card.move': '移动',
+      'card.moveToDraft': '移到草稿',
+      'card.moveToFinal': '移到定稿',
+      'notice.copiedImage': '已复制图片',
+      'notice.copiedText': '已复制文本',
+      'notice.copiedPath': '已复制文件路径',
+      'notice.copiedImagePath': '已复制原图路径（浏览器不允许写入图片）',
+      'notice.movedToDraft': '已移到草稿',
+      'notice.movedToFinal': '已移到定稿',
+      'confirm.deleteAsset': '删除素材「{name}」？此操作不可恢复',
+      'error.copyFailed': '复制失败：{msg}',
       'detail.reference': '引用到对话框',
       'detail.referenced': '已引用到对话框',
       'error.noComposer': '当前没有可用的输入框（请打开对话视图后重试）',
@@ -276,7 +289,20 @@ window.__ModuleLoader__.load({
       'notice.deleted': 'Deleted',
       'notice.projectCreated': 'Project created',
       'notice.nodeCreated': 'Task created',
-      'card.reference': 'Quote to input',
+      'card.reference': 'Reference',
+      'card.copy': 'Copy',
+      'card.delete': 'Delete',
+      'card.move': 'Move',
+      'card.moveToDraft': 'Move to draft',
+      'card.moveToFinal': 'Move to final',
+      'notice.copiedImage': 'Image copied',
+      'notice.copiedText': 'Text copied',
+      'notice.copiedPath': 'File path copied',
+      'notice.copiedImagePath': 'Image path copied (the browser blocked writing the image)',
+      'notice.movedToDraft': 'Moved to draft',
+      'notice.movedToFinal': 'Moved to final',
+      'confirm.deleteAsset': 'Delete asset "{name}"? This cannot be undone.',
+      'error.copyFailed': 'Copy failed: {msg}',
       'detail.reference': 'Reference in chat',
       'detail.referenced': 'Referenced in chat',
       'error.noComposer': 'No composer is available here (open the chat view and retry)',
@@ -518,8 +544,11 @@ window.__ModuleLoader__.load({
       '  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;width:100%}',
       '.dsh-ai-creation-studio-cardTitle{padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.dsh-ai-creation-studio-cardMeta{padding:0 7px;font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}',
-      '.dsh-ai-creation-studio-cardRef{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:2px 7px 0;height:24px;padding:0 6px;border-radius:var(--dsw-radius-sm,8px);font-size:11px;line-height:1;white-space:nowrap;border:0.5px solid var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
-      '.dsh-ai-creation-studio-cardRef:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-ai-creation-studio-cardActions{display:flex;gap:4px;margin:2px 7px 0}',
+      '.dsh-ai-creation-studio-cardAct{all:unset;cursor:pointer;box-sizing:border-box;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;height:24px;padding:0 2px;border-radius:var(--dsw-radius-sm,8px);font-size:11px;line-height:1;white-space:nowrap;border:0.5px solid var(--dsw-alias-border-l1,#ffffff33);color:var(--dsw-alias-label-secondary,#b9b9c0)}',
+      '.dsh-ai-creation-studio-cardAct:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-ai-creation-studio-cardActPrimary{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-ai-creation-studio-cardActDanger{border-color:rgba(245,108,108,.65);color:var(--dsw-alias-state-error-primary,#f56c6c)}',
       '.dsh-ai-creation-studio-thumbBtn{all:unset;cursor:pointer;position:relative;box-sizing:border-box;width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--dsw-alias-bg-layer-2,#26262a);overflow:hidden}',
       '.dsh-ai-creation-studio-cardTitleBtn{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;padding:0 7px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-primary,#e8e8ea);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}',
       '.dsh-ai-creation-studio-audioProg{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff26;pointer-events:none}',
@@ -1215,6 +1244,75 @@ window.__ModuleLoader__.load({
         return { ok: true }
       }, [inputActions, lib, flash])
 
+      const copyAsset = useCallback(async (asset) => {
+        const tNow = tRef.current
+        try {
+          if (asset.kind === 'image') {
+            const path = asset.originalPath || asset.storedPath || (MEDIA + asset.id)
+            const canWriteImage = !!(navigator.clipboard && typeof navigator.clipboard.write === 'function' && typeof window.ClipboardItem === 'function')
+            if (canWriteImage) {
+              try {
+                const pngBlob = (async () => {
+                  const res = await fetch(MEDIA + asset.id, { cache: 'no-store' })
+                  if (!res.ok) throw new Error('HTTP ' + res.status)
+                  const blob = await res.blob()
+                  if (blob.type === 'image/png') return blob
+                  const bitmap = await createImageBitmap(blob)
+                  const canvas = document.createElement('canvas')
+                  canvas.width = bitmap.width; canvas.height = bitmap.height
+                  const context = canvas.getContext('2d')
+                  if (!context) throw new Error('canvas unavailable')
+                  context.drawImage(bitmap, 0, 0)
+                  if (typeof bitmap.close === 'function') bitmap.close()
+                  const out = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+                  if (!out) throw new Error('png conversion failed')
+                  return out
+                })()
+                await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': pngBlob })])
+                flash(tNow('notice.copiedImage'))
+                setError('')
+                return
+              } catch {}
+            }
+            if (path && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(path)
+              flash(tNow('notice.copiedImagePath'))
+              setError('')
+              return
+            }
+            throw new Error('clipboard unavailable')
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            if (asset.kind === 'text') {
+              await navigator.clipboard.writeText(String(asset.text || ''))
+              flash(tNow('notice.copiedText'))
+              setError('')
+              return
+            }
+            const path = asset.originalPath || asset.storedPath || ''
+            await navigator.clipboard.writeText(path)
+            flash(tNow('notice.copiedPath'))
+            setError('')
+            return
+          }
+          throw new Error('clipboard unavailable')
+        } catch (e) {
+          setError(fill(tNow, 'error.copyFailed', { msg: String((e && e.message) || e) }))
+        }
+      }, [flash])
+      const moveAsset = useCallback(async (asset) => {
+        const next = asset.status === 'approved' ? 'pending' : 'approved'
+        try {
+          await patchAsset(asset.id, { status: next })
+          flash(tRef.current(next === 'pending' ? 'notice.movedToDraft' : 'notice.movedToFinal'))
+          setError('')
+        } catch (e) { setError(String((e && e.message) || e)) }
+      }, [patchAsset, flash])
+      const deleteAssetWithConfirm = useCallback(async (asset) => {
+        const name = asset.title || asset.filename || ''
+        if (!window.confirm(fill(tRef.current, 'confirm.deleteAsset', { name }))) return
+        try { await deleteAsset(asset.id); setError('') } catch (e) { setError(String((e && e.message) || e)) }
+      }, [deleteAsset])
       const exportManifest = () => {
         if (!lib || !project) return
         const out = []
@@ -1303,7 +1401,12 @@ window.__ModuleLoader__.load({
           ]),
           h('button', { key: 'title', type: 'button', className: ROOT + '-cardTitleBtn', title: asset.title || asset.filename || '', onClick: (e) => { e.stopPropagation(); setDetailId(asset.id) } }, asset.title || asset.filename || t('kind.' + asset.kind)),
           h('div', { key: 'meta', className: ROOT + '-cardMeta' }, metaLine(asset, t)),
-          h('button', { key: 'ref', type: 'button', className: ROOT + '-cardRef', title: t('card.reference'), onClick: (e) => { e.stopPropagation(); const res = insertReference(asset); if (res && !res.ok) setError(res.message || t('error.pushComposer')) } }, t('card.reference')),
+          h('div', { key: 'acts', className: ROOT + '-cardActions' }, [
+            h('button', { key: 'ref', type: 'button', className: ROOT + '-cardAct ' + ROOT + '-cardActPrimary', title: t('card.reference'), onClick: (e) => { e.stopPropagation(); const res = insertReference(asset); if (res && !res.ok) setError(res.message || t('error.pushComposer')) } }, t('card.reference')),
+            h('button', { key: 'copy', type: 'button', className: ROOT + '-cardAct', title: t('card.copy'), onClick: (e) => { e.stopPropagation(); void copyAsset(asset) } }, t('card.copy')),
+            h('button', { key: 'del', type: 'button', className: ROOT + '-cardAct ' + ROOT + '-cardActDanger', title: t('card.delete'), onClick: (e) => { e.stopPropagation(); void deleteAssetWithConfirm(asset) } }, t('card.delete')),
+            h('button', { key: 'move', type: 'button', className: ROOT + '-cardAct', title: asset.status === 'approved' ? t('card.moveToDraft') : t('card.moveToFinal'), onClick: (e) => { e.stopPropagation(); void moveAsset(asset) } }, t('card.move')),
+          ]),
         ])
       }
 
