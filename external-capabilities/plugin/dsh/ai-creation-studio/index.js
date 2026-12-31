@@ -9,8 +9,11 @@
  *   POST /plugins/ai-creation-studio/action          -> JSON mutations, returns { ok, library, result }
  *   POST /plugins/ai-creation-studio/upload?projectId=..&taskId=..&filename=..  -> raw body upload
  *   GET  /plugins/ai-creation-studio/media?assetId=.. -> stored file, supports Range
+ *   GET  /plugins/ai-creation-studio/boards?taskId=.. | ?boardId=.. -> board list / one board
+ *   POST /plugins/ai-creation-studio/boards            -> create | save | rename | delete (many boards per task)
  *
- * Agent tool: ai_creation_asset (add | add_text | list | update).
+ * Agent tools: ai_creation_asset (add | add_text | list | update | task_update) and
+ *              ai_creation_board (list | get | create | add | update | delete).
  */
 import { execFile } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
@@ -22,6 +25,7 @@ import { basename, extname, join } from 'node:path'
 const ROUTE_BASE = '/plugins/ai-creation-studio'
 const STORE_DIR = join(process.env.DSH_HOME || join(homedir(), '.dsh'), 'storages', 'video-assets')
 const LIBRARY_FILE = join(STORE_DIR, 'library.json')
+const BOARDS_FILE = join(STORE_DIR, 'boards.json')
 const FILES_DIR = join(STORE_DIR, 'files')
 
 const KINDS = ['text', 'image', 'audio', 'video']
@@ -217,6 +221,188 @@ async function writeLibrary(lib) {
   const tmp = LIBRARY_FILE + '.' + process.pid + '.' + randomUUID().slice(0, 8) + '.tmp'
   await writeFile(tmp, JSON.stringify(lib, null, 2), 'utf8')
   await rename(tmp, LIBRARY_FILE)
+}
+
+/* --------------------------------- boards -------------------------------- */
+/** Per-task whiteboards: free-form vector elements kept in boards.json (not in library.json, so the 4s asset poll stays light). */
+const BOARD_KINDS = ['stroke', 'line', 'arrow', 'rect', 'ellipse', 'text', 'image']
+const BOARD_LIMITS = { elements: 4000, points: 4000, text: 4000, title: 120, size: 8000 }
+
+function emptyBoards() { return { version: 1, boards: [], updatedAt: nowIso() } }
+function boardClamp(value, lo, hi, fallback) {
+  const n = Number(value)
+  if (!Number.isFinite(n)) return fallback
+  return Math.min(hi, Math.max(lo, n))
+}
+function boardColor(value, fallback) {
+  const s = typeof value === 'string' ? value.trim() : ''
+  return /^[#a-zA-Z0-9(),. %-]{1,40}$/.test(s) ? s : fallback
+}
+function normalizeBoardElement(raw) {
+  const e = raw && typeof raw === 'object' ? raw : {}
+  const type = String(e.type || '')
+  if (!BOARD_KINDS.includes(type)) return null
+  const id = /^[A-Za-z0-9_-]{1,40}$/.test(String(e.id || '')) ? String(e.id) : 'e_' + randomUUID().slice(0, 8)
+  const color = boardColor(e.color, '')
+  if (type === 'stroke') {
+    const points = []
+    for (const p of Array.isArray(e.points) ? e.points.slice(0, BOARD_LIMITS.points) : []) {
+      if (!Array.isArray(p) || p.length < 2) continue
+      points.push([boardClamp(p[0], -4000, 12000, 0), boardClamp(p[1], -4000, 12000, 0)])
+    }
+    if (points.length < 2) return null
+    return { id, type, points, color: color || '#e5484d', width: boardClamp(e.width, 1, 40, 4) }
+  }
+  if (type === 'line' || type === 'arrow') {
+    return { id, type,
+      x1: boardClamp(e.x1, -4000, 12000, 0), y1: boardClamp(e.y1, -4000, 12000, 0),
+      x2: boardClamp(e.x2, -4000, 12000, 0), y2: boardClamp(e.y2, -4000, 12000, 0),
+      color: color || '#e5484d', width: boardClamp(e.width, 1, 40, 4) }
+  }
+  if (type === 'rect' || type === 'ellipse') {
+    return { id, type,
+      x: boardClamp(e.x, -4000, 12000, 0), y: boardClamp(e.y, -4000, 12000, 0),
+      w: boardClamp(e.w, 1, BOARD_LIMITS.size, 120), h: boardClamp(e.h, 1, BOARD_LIMITS.size, 80),
+      color: color || '#e5484d', fill: boardColor(e.fill, ''), width: boardClamp(e.width, 1, 40, 4) }
+  }
+  if (type === 'text') {
+    const text = cleanText(e.text, BOARD_LIMITS.text)
+    if (text === '') return null
+    return { id, type, x: boardClamp(e.x, -4000, 12000, 0), y: boardClamp(e.y, -4000, 12000, 0), text, color: color || '#1f2328', size: boardClamp(e.size, 10, 160, 30) }
+  }
+  const assetId = String(e.assetId || '')
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(assetId)) return null
+  return { id, type, assetId,
+    x: boardClamp(e.x, -4000, 12000, 0), y: boardClamp(e.y, -4000, 12000, 0),
+    w: boardClamp(e.w, 10, BOARD_LIMITS.size, 400), h: boardClamp(e.h, 10, BOARD_LIMITS.size, 400) }
+}
+function normalizeBoardElements(list, keepIds) {
+  const out = []
+  const seen = new Set(keepIds || [])
+  for (const raw of Array.isArray(list) ? list.slice(0, BOARD_LIMITS.elements) : []) {
+    const el = normalizeBoardElement(raw)
+    if (!el) continue
+    if (seen.has(el.id)) el.id = 'e_' + randomUUID().slice(0, 8)
+    seen.add(el.id)
+    out.push(el)
+  }
+  return out
+}
+function normalizeBoard(raw) {
+  const b = raw && typeof raw === 'object' ? raw : {}
+  const ts = nowIso()
+  return {
+    id: /^[A-Za-z0-9_-]{1,40}$/.test(String(b.id || '')) ? String(b.id) : newId('b'),
+    projectId: String(b.projectId || ''),
+    taskId: String(b.taskId || ''),
+    title: cleanText(b.title, BOARD_LIMITS.title) || '未命名画板',
+    width: boardClamp(b.width, 320, 4000, 1600),
+    height: boardClamp(b.height, 320, 4000, 1000),
+    elements: normalizeBoardElements(b.elements),
+    createdAt: typeof b.createdAt === 'string' ? b.createdAt : ts,
+    updatedAt: typeof b.updatedAt === 'string' ? b.updatedAt : ts,
+  }
+}
+function normalizeBoards(raw) {
+  const store = raw && typeof raw === 'object' ? raw : {}
+  const out = emptyBoards()
+  out.updatedAt = typeof store.updatedAt === 'string' ? store.updatedAt : out.updatedAt
+  const seen = new Set()
+  for (const rawBoard of Array.isArray(store.boards) ? store.boards : []) {
+    const board = normalizeBoard(rawBoard)
+    if (seen.has(board.id)) board.id = newId('b')
+    seen.add(board.id)
+    out.boards.push(board)
+  }
+  return out
+}
+function boardMeta(board) {
+  return { id: board.id, projectId: board.projectId, taskId: board.taskId, title: board.title,
+    width: board.width, height: board.height, elementCount: Array.isArray(board.elements) ? board.elements.length : 0,
+    createdAt: board.createdAt, updatedAt: board.updatedAt }
+}
+async function readBoards() {
+  await ensureStore()
+  let text
+  try { text = await readFile(BOARDS_FILE, 'utf8') } catch (error) { if (error && error.code === 'ENOENT') return emptyBoards(); throw error }
+  try { return normalizeBoards(JSON.parse(text)) } catch (error) { throw new Error('画板文件损坏，无法解析：' + error.message) }
+}
+async function writeBoards(store) {
+  await ensureStore()
+  store.updatedAt = nowIso()
+  const tmp = BOARDS_FILE + '.' + process.pid + '.' + randomUUID().slice(0, 8) + '.tmp'
+  await writeFile(tmp, JSON.stringify(store, null, 2), 'utf8')
+  await rename(tmp, BOARDS_FILE)
+}
+function boardWithAssets(board, lib) {
+  const byId = new Map(lib.assets.map((a) => [a.id, a]))
+  const images = {}
+  for (const el of board.elements) {
+    if (el.type !== 'image' || images[el.assetId]) continue
+    const asset = byId.get(el.assetId)
+    images[el.assetId] = asset ? { id: asset.id, title: asset.title, filename: asset.filename, kind: asset.kind, project: assetProjectName(lib, asset), task: asset.taskId ? assetNodeName(lib, asset) : '母版', width: asset.width || 0, height: asset.height || 0, originalPath: asset.originalPath || '' } : null
+  }
+  return { ...board, images }
+}
+async function applyBoardAction(body) {
+  const action = String((body && body.action) || '')
+  const store = await readBoards()
+  let result = null
+  const findBoard = () => {
+    const board = store.boards.find((b) => b.id === String(body.boardId || ''))
+    if (!board) throw new Error('画板不存在')
+    return board
+  }
+  if (action === 'create') {
+    const lib = await readLibrary()
+    const project = findProject(lib, body.projectId)
+    if (!project) throw new Error('项目不存在')
+    const task = findTask(lib, project.id, body.taskId)
+    if (!task) throw new Error('任务不存在')
+    const ts = nowIso()
+    const board = { id: newId('b'), projectId: project.id, taskId: task.id,
+      title: cleanText(body.title, BOARD_LIMITS.title) || '未命名画板',
+      width: 1600, height: 1000, elements: [], createdAt: ts, updatedAt: ts }
+    store.boards.push(board)
+    result = { board: boardMeta(board) }
+  } else if (action === 'save') {
+    const board = findBoard()
+    if (body.baseUpdatedAt && body.baseUpdatedAt !== board.updatedAt) throw new Error('画板已被更新，请先刷新画板再改')
+    if (body.title !== undefined) { const title = cleanText(body.title, BOARD_LIMITS.title); if (title !== '') board.title = title }
+    if (Array.isArray(body.elements)) board.elements = normalizeBoardElements(body.elements)
+    board.updatedAt = nowIso()
+    result = { board: boardMeta(board) }
+  } else if (action === 'add') {
+    const board = findBoard()
+    const existingIds = board.elements.map((el) => el.id)
+    const added = normalizeBoardElements(body.elements, existingIds)
+    const room = Math.max(0, BOARD_LIMITS.elements - board.elements.length)
+    board.elements = board.elements.concat(added.slice(0, room))
+    board.updatedAt = nowIso()
+    result = { board: boardMeta(board), added: Math.min(added.length, room) }
+  } else if (action === 'update') {
+    const board = findBoard()
+    if (body.title !== undefined) { const title = cleanText(body.title, BOARD_LIMITS.title); if (title !== '') board.title = title }
+    if (Array.isArray(body.elements)) board.elements = normalizeBoardElements(body.elements)
+    board.updatedAt = nowIso()
+    result = { board: boardMeta(board) }
+  } else if (action === 'rename') {
+    const board = findBoard()
+    const title = cleanText(body.title, BOARD_LIMITS.title)
+    if (title === '') throw new Error('画板名不能为空')
+    board.title = title
+    board.updatedAt = nowIso()
+    result = { board: boardMeta(board) }
+  } else if (action === 'delete') {
+    const index = store.boards.findIndex((b) => b.id === String(body.boardId || ''))
+    if (index < 0) throw new Error('画板不存在')
+    const [board] = store.boards.splice(index, 1)
+    result = { deleted: board.id }
+  } else {
+    throw new Error('未知画板 action：' + action)
+  }
+  await writeBoards(store)
+  return { result }
 }
 
 function publicLibrary(lib) {
@@ -732,7 +918,12 @@ export function apply(ctx) {
     if (!guard(req, res)) return
     try {
       const lib = await readLibrary()
-      sendJson(res, 200, { ok: true, library: publicLibrary(lib) })
+      let boards = []
+      try {
+        const taskIds = new Set(lib.tasks.map((n) => n.id))
+        boards = (await readBoards()).boards.filter((b) => taskIds.has(b.taskId)).map(boardMeta)
+      } catch {}
+      sendJson(res, 200, { ok: true, library: publicLibrary(lib), boards })
     } catch (error) {
       ctx.logger?.warn?.('ai-creation-studio: read failed: ' + error.message)
       sendJson(res, 400, { ok: false, message: error.message || String(error) })
@@ -749,6 +940,37 @@ export function apply(ctx) {
     } catch (error) {
       ctx.logger?.warn?.('ai-creation-studio: action failed: ' + error.message)
       sendJson(res, 400, { ok: false, message: error.message || String(error) })
+    }
+  }
+
+  const boardsHandler = async (req, res) => {
+    if (req.method !== 'GET' && req.method !== 'POST') { sendJson(res, 405, { ok: false, message: 'method not allowed' }); return }
+    if (!guard(req, res)) return
+    try {
+      if (req.method === 'GET') {
+        const url = new URL(req.url || '/', 'http://127.0.0.1')
+        const store = await readBoards()
+        const boardId = String(url.searchParams.get('boardId') || '')
+        if (boardId !== '') {
+          const board = store.boards.find((b) => b.id === boardId)
+          if (!board) throw new Error('画板不存在')
+          sendJson(res, 200, { ok: true, board })
+        } else {
+          const taskId = String(url.searchParams.get('taskId') || '')
+          const projectId = String(url.searchParams.get('projectId') || '')
+          const boards = store.boards
+            .filter((b) => (taskId === '' || b.taskId === taskId) && (projectId === '' || b.projectId === projectId))
+            .map(boardMeta)
+          sendJson(res, 200, { ok: true, boards })
+        }
+        return
+      }
+      const body = await readJsonBody(req)
+      const { result } = await withLock(() => applyBoardAction(body))
+      sendJson(res, 200, { ok: true, result })
+    } catch (error) {
+      ctx.logger?.warn?.('ai-creation-studio: boards failed: ' + (error && error.message ? error.message : String(error)))
+      sendJson(res, 400, { ok: false, message: (error && error.message) || String(error) })
     }
   }
 
@@ -855,6 +1077,7 @@ export function apply(ctx) {
 
   ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/library', handler: libraryHandler }), 'ai-creation-studio: library route')
   ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/action', handler: actionHandler }), 'ai-creation-studio: action route')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/boards', handler: boardsHandler }), 'ai-creation-studio: boards route')
   ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/upload', handler: uploadHandler }), 'ai-creation-studio: upload route')
   ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: ROUTE_BASE + '/media', handler: mediaHandler }), 'ai-creation-studio: media route')
 
@@ -987,5 +1210,75 @@ export function apply(ctx) {
     ctx.effect(() => ctx.tools.register(tool), 'ai-creation-studio: agent tool')
   } catch (error) {
     ctx.logger?.warn?.('ai-creation-studio: tool registration failed: ' + (error && error.message ? error.message : String(error)))
+  }
+
+  const boardTool = {
+    name: 'ai_creation_board',
+    description: 'Read and draw on the per-task whiteboards (画板) of the user\'s "AI 创作工作台" panel (DSH right sidebar). A task can have several boards (e.g. 人物结构 / 镜头走位). Canvas is 1600×1000 logical px. Element schema: stroke {type:"stroke", points:[[x,y],...], color, width}; line or arrow {type:"line"|"arrow", x1,y1,x2,y2, color, width}; rect or ellipse {type:"rect"|"ellipse", x,y,w,h, color, fill?, width}; text {type:"text", x,y,text, color, size}; image {type:"image", assetId, x,y,w,h} (assetId must be an image asset of the same project, e.g. a master character sheet or a task keyframe). Colors are CSS colors; coordinates are top-left origin. Actions: list (boards of a project/task), get (one board with elements plus resolved image asset info), create (new empty board on a task), add (append elements), update (replace elements and/or rename), delete. Use this to read what the user drew and to sketch shot plans/annotations for the user to confirm.',
+    parameters: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', enum: ['list', 'get', 'create', 'add', 'update', 'delete'] },
+        project: { type: 'string', description: 'Project name or id (list / create).' },
+        task: { type: 'string', description: 'Task name or id inside the project (list / create).' },
+        boardId: { type: 'string', description: 'Board id (get / add / update / delete).' },
+        title: { type: 'string', description: 'Board title (create / update).' },
+        elements: { type: 'array', items: { type: 'object' }, description: 'Elements to append (add) or replace with (update). See the tool description for the element schema.' },
+      },
+      required: ['action'],
+      additionalProperties: false,
+    },
+    output: {
+      schema: { type: 'object', additionalProperties: true },
+      render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
+    },
+    async execute(args) {
+      const a = args && typeof args === 'object' ? args : {}
+      const action = String(a.action || '')
+      if (action === 'list') {
+        const lib = await readLibrary()
+        const store = await readBoards()
+        const taskIds = new Set(lib.tasks.map((n) => n.id))
+        const project = a.project ? findProject(lib, a.project) : null
+        let task = null
+        if (a.task) task = project ? findTask(lib, project.id, a.task) : (lib.tasks.find((n) => n.id === a.task || n.name === a.task) || null)
+        const boards = store.boards
+          .filter((b) => taskIds.has(b.taskId))
+          .filter((b) => (project ? b.projectId === project.id : true))
+          .filter((b) => (task ? b.taskId === task.id : true))
+          .map((b) => ({ ...boardMeta(b), project: assetProjectName(lib, { projectId: b.projectId }), task: assetNodeName(lib, { taskId: b.taskId }) }))
+        return { ok: true, action, total: boards.length, boards }
+      }
+      if (action === 'get') {
+        if (!a.boardId) throw new Error('ai_creation_board get requires boardId')
+        const lib = await readLibrary()
+        const store = await readBoards()
+        const board = store.boards.find((b) => b.id === String(a.boardId))
+        if (!board) throw new Error('画板不存在')
+        return { ok: true, action, board: boardWithAssets(board, lib) }
+      }
+      if (action === 'create') {
+        const lib = await readLibrary()
+        const project = findProject(lib, a.project)
+        if (!project) throw new Error('项目不存在')
+        const task = findTask(lib, project.id, a.task === undefined ? '' : a.task)
+        if (!task) throw new Error('任务不存在')
+        const out = await withLock(() => applyBoardAction({ action: 'create', projectId: project.id, taskId: task.id, title: a.title }))
+        return { ok: true, action, ...out.result }
+      }
+      if (action === 'add' || action === 'update' || action === 'delete') {
+        if (!a.boardId) throw new Error('ai_creation_board ' + action + ' requires boardId')
+        const body = { action, boardId: a.boardId, title: a.title }
+        if (action !== 'delete') body.elements = a.elements
+        const out = await withLock(() => applyBoardAction(body))
+        return { ok: true, action, ...out.result }
+      }
+      throw new Error('unknown action: ' + action + ' (use list | get | create | add | update | delete)')
+    },
+  }
+  try {
+    ctx.effect(() => ctx.tools.register(boardTool), 'ai-creation-studio: board tool')
+  } catch (error) {
+    ctx.logger?.warn?.('ai-creation-studio: board tool registration failed: ' + (error && error.message ? error.message : String(error)))
   }
 }
