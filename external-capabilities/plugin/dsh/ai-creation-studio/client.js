@@ -181,7 +181,45 @@ window.__ModuleLoader__.load({
       'platform.douyin': '抖音',
       'body.add': '添加素材',
       'confirm.deleteProject': '删除项目「{name}」？',
-      'confirm.deleteTask': '删除任务「{name}」？',
+     'confirm.deleteTask': '删除任务「{name}」？',
+      'board.title': '画板',
+      'board.new': '＋ 画板',
+      'board.empty': '还没有画板，点「＋ 画板」新建一块（人物结构、拍摄走位都能画）',
+      'board.meta': '{n} 个元素',
+      'board.rename': '改名',
+      'board.delete': '删除',
+      'board.renamePrompt': '画板名称',
+      'board.titlePlaceholder': '画板名称，比如：人物结构 / B镜头蹦跶走位',
+      'board.confirmDelete': '删除画板「{name}」？',
+      'board.confirmClear': '清空画板上的所有内容？',
+      'board.close': '关闭',
+      'board.saving': '保存中…',
+      'board.saved': '已保存',
+      'board.dirty': '未保存',
+      'board.saveFailed': '保存失败：{msg}',
+      'board.reload': '刷新画板',
+      'board.export': '存为图片素材',
+      'board.exporting': '正在生成图片…',
+      'board.exported': '画板已存为图片素材（当前任务草稿区）',
+      'board.exportFailed': '存为图片失败：{msg}',
+      'board.tool.select': '选择',
+      'board.tool.pen': '画笔',
+      'board.tool.line': '直线',
+      'board.tool.arrow': '箭头',
+      'board.tool.rect': '矩形',
+      'board.tool.ellipse': '椭圆',
+      'board.tool.text': '文字',
+      'board.tool.image': '图片',
+      'board.undo': '撤销',
+      'board.redo': '重做',
+      'board.deleteSel': '删除所选',
+      'board.clear': '清空',
+      'board.width': '粗细',
+      'board.imagePicker': '选一张项目里的图片',
+      'board.imageEmpty': '这个项目还没有图片素材（母版或本任务图片）',
+      'board.imageClose': '收起',
+      'board.textPrompt': '输入要放到画板上的文字',
+      'board.hint': '「选择」下可拖动元素、双击文字改字、拖图片右下角缩放，Delete 删除所选；Ctrl/⌘+Z 撤销。',
     }
 
     const EN = {
@@ -342,7 +380,45 @@ window.__ModuleLoader__.load({
       'platform.douyin': 'Douyin',
       'body.add': 'Add assets',
       'confirm.deleteProject': 'Delete project "{name}"? A project with assets cannot be deleted.',
-      'confirm.deleteTask': 'Delete task "{name}"? A task with assets cannot be deleted.',
+     'confirm.deleteTask': 'Delete task "{name}"? A task with assets cannot be deleted.',
+      'board.title': 'Board',
+      'board.new': '+ Board',
+      'board.empty': 'No board yet. Click "+ Board" to create one (character structure, shot blocking…).',
+      'board.meta': '{n} elements',
+      'board.rename': 'Rename',
+      'board.delete': 'Delete',
+      'board.renamePrompt': 'Board name',
+      'board.titlePlaceholder': 'Board name, e.g. Character structure',
+      'board.confirmDelete': 'Delete board "{name}"?',
+      'board.confirmClear': 'Clear everything on this board?',
+      'board.close': 'Close',
+      'board.saving': 'Saving…',
+      'board.saved': 'Saved',
+      'board.dirty': 'Unsaved',
+      'board.saveFailed': 'Save failed: {msg}',
+      'board.reload': 'Reload board',
+      'board.export': 'Save as image asset',
+      'board.exporting': 'Rendering image…',
+      'board.exported': 'Board saved as an image asset (draft zone of this task)',
+      'board.exportFailed': 'Save as image failed: {msg}',
+      'board.tool.select': 'Select',
+      'board.tool.pen': 'Pen',
+      'board.tool.line': 'Line',
+      'board.tool.arrow': 'Arrow',
+      'board.tool.rect': 'Rect',
+      'board.tool.ellipse': 'Ellipse',
+      'board.tool.text': 'Text',
+      'board.tool.image': 'Image',
+      'board.undo': 'Undo',
+      'board.redo': 'Redo',
+      'board.deleteSel': 'Delete',
+      'board.clear': 'Clear',
+      'board.width': 'Width',
+      'board.imagePicker': 'Pick a project image',
+      'board.imageEmpty': 'This project has no image assets yet (masters or this task).',
+      'board.imageClose': 'Hide',
+      'board.textPrompt': 'Text to place on the board',
+      'board.hint': 'In Select: drag elements, double-click text to edit, drag an image corner to resize, Delete removes the selection; Ctrl/⌘+Z undoes.',
     }
 
     /* -------------------------------- helpers -------------------------------- */
@@ -601,6 +677,35 @@ window.__ModuleLoader__.load({
       '.dsh-ai-creation-studio-danger{all:unset;cursor:pointer;height:24px;padding:0 8px;border-radius:var(--dsw-radius-sm,8px);font-size:12px;color:var(--dsw-alias-state-error-primary,#f56c6c)}',
       '.dsh-ai-creation-studio-danger:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
       '.dsh-ai-creation-studio-saved{font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2)}',
+      '.dsh-ai-creation-studio-boardZone{flex:none;margin:0 0 6px}',
+      '.dsh-ai-creation-studio-boardList{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 6px}',
+      '.dsh-ai-creation-studio-boardCard{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:2px 4px 2px 2px;border-radius:10px;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);background:var(--dsw-alias-bg-layer-1,#1f1f22)}',
+      '.dsh-ai-creation-studio-boardCardMain{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-width:0;padding:2px 6px;border-radius:8px}',
+      '.dsh-ai-creation-studio-boardCardMain:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14)}',
+      '.dsh-ai-creation-studio-boardCardTitle{font-size:12px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.dsh-ai-creation-studio-boardCardMeta{font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap}',
+      '.dsh-ai-creation-studio-boardOverlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:12px;background:#000000a6}',
+      '.dsh-ai-creation-studio-boardWin{box-sizing:border-box;width:min(1360px,97vw);height:min(92vh,920px);display:flex;flex-direction:column;border-radius:14px;background:var(--dsw-alias-bg-layer-2,#16161a);border:0.5px solid var(--dsw-alias-border-l3,#ffffff26);overflow:hidden;color:var(--dsw-alias-label-primary,#e8e8ea);box-shadow:0 20px 60px #0009}',
+      '.dsh-ai-creation-studio-boardTop{flex:none;display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);flex-wrap:wrap}',
+      '.dsh-ai-creation-studio-boardLabel{flex:none;font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary,#b9b9c0);white-space:nowrap}',
+      '.dsh-ai-creation-studio-boardTitleInput{box-sizing:border-box;min-width:120px;max-width:260px;height:26px;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;padding:0 8px;outline:0}',
+      '.dsh-ai-creation-studio-boardStatus{font-size:11.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);white-space:nowrap}',
+      '.dsh-ai-creation-studio-boardBar{flex:none;display:flex;align-items:center;gap:4px;padding:6px 10px;flex-wrap:wrap;border-bottom:0.5px solid var(--dsw-alias-border-l3,#ffffff1f)}',
+      '.dsh-ai-creation-studio-boardTool{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:26px;padding:0 8px;border-radius:8px;font-size:12px;color:var(--dsw-alias-label-secondary,#b9b9c0);border:0.5px solid transparent;white-space:nowrap}',
+      '.dsh-ai-creation-studio-boardTool:hover{background:var(--dsw-alias-interactive-bg-hover,#ffffff14);color:var(--dsw-alias-label-primary,#e8e8ea)}',
+      '.dsh-ai-creation-studio-boardTool[data-active="true"]{background:var(--dsw-alias-interactive-bg-hover,#ffffff1f);border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff);color:var(--dsw-alias-label-primary,#e8e8ea);font-weight:600}',
+      '.dsh-ai-creation-studio-boardTool[disabled]{opacity:.4;cursor:default}',
+      '.dsh-ai-creation-studio-boardSep{flex:none;width:1px;height:18px;margin:0 4px;background:var(--dsw-alias-border-l3,#ffffff1f)}',
+      '.dsh-ai-creation-studio-boardSwatch{all:unset;cursor:pointer;flex:none;width:20px;height:20px;border-radius:50%;box-sizing:border-box;border:2px solid transparent}',
+      '.dsh-ai-creation-studio-boardSwatch[data-active="true"]{border-color:var(--dsw-alias-label-primary,#e8e8ea);box-shadow:0 0 0 1px #0006}',
+      '.dsh-ai-creation-studio-boardImagePicker{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);max-height:150px;overflow:auto}',
+      '.dsh-ai-creation-studio-boardImageItem{all:unset;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:3px;border-radius:8px;border:0.5px solid var(--dsw-alias-border-l3,#ffffff1f)}',
+      '.dsh-ai-creation-studio-boardImageItem:hover{border-color:var(--dsw-alias-brand-primary-new-colorprimary-new-color,#4d8dff)}',
+      '.dsh-ai-creation-studio-boardImageItem img{width:64px;height:64px;object-fit:cover;border-radius:4px;display:block;background:#0003}',
+      '.dsh-ai-creation-studio-boardImageItem span{font-size:10.5px;color:var(--dsw-alias-label-tertiary,#9a9aa2);max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.dsh-ai-creation-studio-boardStage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;background:#0c0c0f}',
+      '.dsh-ai-creation-studio-boardSvg{width:100%;height:100%;display:block;background:#f7f4ec;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}',
+      '.dsh-ai-creation-studio-boardHint{flex:none;padding:5px 10px;font-size:11px;color:var(--dsw-alias-label-tertiary,#9a9aa2);border-top:0.5px solid var(--dsw-alias-border-l3,#ffffff1f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '@media (prefers-color-scheme: light){.dsh-ai-creation-studio-primary{color:#fff}}',
     ].join('\n')
 
@@ -936,6 +1041,8 @@ window.__ModuleLoader__.load({
       const [taskForm, setTaskForm] = useState(null)
       const [linksEditor, setLinksEditor] = useState(null)
       const [coverPicker, setCoverPicker] = useState(null)
+      const [boards, setBoards] = useState([])
+      const [boardId, setBoardId] = useState('')
       const [busy, setBusy] = useState('')
       const [dragOver, setDragOver] = useState(false)
       const fileInput = useRef(null)
@@ -1022,6 +1129,7 @@ window.__ModuleLoader__.load({
           if (!response.ok || payload.ok !== true) throw new Error(payload.message || ('HTTP ' + response.status))
           if (!live.current) return
           setLib(payload.library)
+          if (Array.isArray(payload.boards)) setBoards(payload.boards)
           if (loadFailed.current) { loadFailed.current = false; setError('') }
         } catch (e) {
           if (live.current && !silent) { loadFailed.current = true; setError(tRef.current('error.network') + '：' + String((e && e.message) || e)) }
@@ -1068,6 +1176,33 @@ window.__ModuleLoader__.load({
       const project = projects.find((p) => p.id === projectId) || null
       const projectTasks = lib ? tasksOfLib(lib).filter((n) => n.projectId === (project ? project.id : '')) : []
       const task = taskId ? (projectTasks.find((n) => n.id === taskId) || null) : null
+      useEffect(() => { setBoardId('') }, [taskId, projectId])
+
+      const boardAct = useCallback(async (body) => {
+        const response = await fetch(API + '/boards', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        const payload = await response.json().catch(() => ({}))
+        if (!response.ok || payload.ok !== true) throw new Error(payload.message || ('HTTP ' + response.status))
+        await load(true)
+        return payload
+      }, [load])
+      const createBoard = useCallback(async () => {
+        if (!project || !task) return
+        try {
+          const count = boards.filter((b) => b.taskId === task.id).length
+          const payload = await boardAct({ action: 'create', projectId: project.id, taskId: task.id, title: '画板 ' + String(count + 1) })
+          setBoardId(payload.result.board.id)
+        } catch (e) { setError(String((e && e.message) || e)) }
+      }, [project, task, boards, boardAct])
+      const renameBoard = useCallback(async (b) => {
+        const title = window.prompt(tRef.current('board.renamePrompt'), b.title || '')
+        if (title === null || title.trim() === '') return
+        try { await boardAct({ action: 'rename', boardId: b.id, title: title.trim() }) } catch (e) { setError(String((e && e.message) || e)) }
+      }, [boardAct])
+      const deleteBoard = useCallback(async (b) => {
+        if (!window.confirm(fill(tRef.current, 'board.confirmDelete', { name: b.title || '' }))) return
+        try { await boardAct({ action: 'delete', boardId: b.id }) } catch (e) { setError(String((e && e.message) || e)) }
+      }, [boardAct])
+
       const bucketId = task ? task.id : ''
 
       const scopeAssets = useMemo(() => {
@@ -1536,6 +1671,25 @@ window.__ModuleLoader__.load({
         }),
       ]) : null
 
+      const taskBoards = task ? boards.filter((b) => b.taskId === task.id) : []
+      const boardSection = task ? h('div', { key: 'boardZone', className: ROOT + '-boardZone' }, [
+        h('div', { key: 'h', className: ROOT + '-zoneHead' }, [
+          h('span', { key: 't' }, t('board.title')),
+          h('span', { key: 'c', className: ROOT + '-zoneCount' }, String(taskBoards.length)),
+          h('button', { key: 'new', type: 'button', className: ROOT + '-mini', onClick: () => { void createBoard() } }, t('board.new')),
+        ]),
+        taskBoards.length === 0
+          ? h('div', { key: 'e', className: ROOT + '-zoneEmpty' }, t('board.empty'))
+          : h('div', { key: 'g', className: ROOT + '-boardList' }, taskBoards.map((b) => h('div', { key: b.id, className: ROOT + '-boardCard' }, [
+              h('button', { key: 'open', type: 'button', className: ROOT + '-boardCardMain', title: b.title, onClick: () => setBoardId(b.id) }, [
+                h('span', { key: 'n', className: ROOT + '-boardCardTitle' }, b.title || ''),
+                h('span', { key: 'm', className: ROOT + '-boardCardMeta' }, fill(t, 'board.meta', { n: String(b.elementCount || 0) })),
+              ]),
+              h('button', { key: 'rn', type: 'button', className: ROOT + '-mini', onClick: () => { void renameBoard(b) } }, t('board.rename')),
+              h('button', { key: 'del', type: 'button', className: ROOT + '-mini', onClick: () => { void deleteBoard(b) } }, t('board.delete')),
+            ]))),
+      ]) : null
+
       const taskPageHead = task ? h('div', { key: 'taskHead', className: ROOT + '-projectHead' }, [
         h('button', { key: 'back', type: 'button', className: ROOT + '-ghost', onClick: () => { if (audioRef.current) stopAudio(); setTaskId(null); setTaskForm(null); setKindFilter('all'); setSearch(''); setError(''); setDetailId(''); setPreviewId('') } }, t('task.back')),
         h('div', { key: 'cover', className: ROOT + '-projectCover' }, taskCover ? h('img', { src: MEDIA + taskCover.id, alt: '', draggable: false }) : h('span', { key: 'e', className: ROOT + '-coverEmpty' }, '—')),
@@ -1578,6 +1732,7 @@ window.__ModuleLoader__.load({
         const draftVisible = visible.filter((a) => a.status !== 'approved')
         const finalVisible = visible.filter((a) => a.status === 'approved')
         body = h('div', { key: 'zones' }, [
+          boardSection,
           zone('final', t('zone.final'), finalVisible, t('zone.emptyFinal')),
           zone('draft', t('zone.draft'), draftVisible, t('zone.emptyDraft')),
           scopeAssets.length === 0 ? h('div', { key: 'zoneHint', className: ROOT + '-zoneEmpty' }, t('empty.body')) : null,
@@ -1682,6 +1837,468 @@ window.__ModuleLoader__.load({
             setScriptEditor(null)
           },
         }) : null,
+        boardId !== '' && lib && project && task ? h(BoardEditor, {
+          key: 'board_' + boardId,
+          boardId: boardId, t: t, project: project, task: task,
+          images: lib.assets.filter((a) => a.kind === 'image' && a.projectId === project.id && (a.taskId === '' || a.taskId === task.id)),
+          onToast: flash,
+          onExported: (payload) => { if (live.current && payload.library) setLib(payload.library); if (live.current && Array.isArray(payload.boards)) setBoards(payload.boards) },
+          onClose: () => { setBoardId(''); void load(true) },
+        }) : null,
+      ])
+    }
+
+    /* --------------------------------- board --------------------------------- */
+
+    const BOARD_TOOLS = ['select', 'pen', 'line', 'arrow', 'rect', 'ellipse', 'text', 'image']
+    const BOARD_COLORS = ['#1f2328', '#e5484d', '#3b82f6', '#16a34a', '#f59e0b']
+
+    function boardNewElId() { return 'e_' + Math.random().toString(36).slice(2, 10) }
+    function boardHitPoint(svg, event, vw, vh) {
+      const rect = svg.getBoundingClientRect()
+      const scale = Math.min(rect.width / vw, rect.height / vh) || 1
+      const offX = (rect.width - vw * scale) / 2
+      const offY = (rect.height - vh * scale) / 2
+      const x = (event.clientX - rect.left - offX) / scale
+      const y = (event.clientY - rect.top - offY) / scale
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10]
+    }
+    function boardArrowHead(el) {
+      const a = Math.atan2(el.y2 - el.y1, el.x2 - el.x1)
+      const len = Math.max(16, (el.width || 4) * 4.5)
+      return [[el.x2, el.y2], [el.x2 - len * Math.cos(a - 0.42), el.y2 - len * Math.sin(a - 0.42)], [el.x2 - len * Math.cos(a + 0.42), el.y2 - len * Math.sin(a + 0.42)]]
+    }
+    function boardBBox(el) {
+      if (!el) return null
+      if (el.type === 'stroke') {
+        let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity
+        for (const p of el.points || []) { x1 = Math.min(x1, p[0]); y1 = Math.min(y1, p[1]); x2 = Math.max(x2, p[0]); y2 = Math.max(y2, p[1]) }
+        if (!Number.isFinite(x1)) return null
+        return { x: x1, y: y1, w: Math.max(2, x2 - x1), h: Math.max(2, y2 - y1) }
+      }
+      if (el.type === 'line' || el.type === 'arrow') return { x: Math.min(el.x1, el.x2), y: Math.min(el.y1, el.y2), w: Math.abs(el.x2 - el.x1), h: Math.abs(el.y2 - el.y1) }
+      if (el.type === 'rect' || el.type === 'ellipse' || el.type === 'image') return { x: el.x, y: el.y, w: el.w, h: el.h }
+      if (el.type === 'text') return { x: el.x, y: el.y, w: Math.max(el.size, String(el.text || '').length * el.size * 0.96), h: el.size * 1.25 }
+      return null
+    }
+    function boardMove(el, dx, dy) {
+      if (el.type === 'stroke') return { ...el, points: el.points.map((p) => [Math.round((p[0] + dx) * 10) / 10, Math.round((p[1] + dy) * 10) / 10]) }
+      if (el.type === 'line' || el.type === 'arrow') return { ...el, x1: el.x1 + dx, y1: el.y1 + dy, x2: el.x2 + dx, y2: el.y2 + dy }
+      return { ...el, x: (el.x || 0) + dx, y: (el.y || 0) + dy }
+    }
+    function boardRenderEl(el) {
+      if (el.type === 'stroke') return [h('polyline', { key: el.id, points: (el.points || []).map((p) => p[0] + ',' + p[1]).join(' '), fill: 'none', stroke: el.color, strokeWidth: el.width, strokeLinecap: 'round', strokeLinejoin: 'round', pointerEvents: 'none' })]
+      if (el.type === 'line') return [h('line', { key: el.id, x1: el.x1, y1: el.y1, x2: el.x2, y2: el.y2, stroke: el.color, strokeWidth: el.width, strokeLinecap: 'round', pointerEvents: 'none' })]
+      if (el.type === 'arrow') {
+        return [
+          h('line', { key: el.id + '_l', x1: el.x1, y1: el.y1, x2: el.x2, y2: el.y2, stroke: el.color, strokeWidth: el.width, strokeLinecap: 'round', pointerEvents: 'none' }),
+          h('polygon', { key: el.id + '_h', points: boardArrowHead(el).map((p) => p[0] + ',' + p[1]).join(' '), fill: el.color, pointerEvents: 'none' }),
+        ]
+      }
+      if (el.type === 'rect') return [h('rect', { key: el.id, x: el.x, y: el.y, width: el.w, height: el.h, rx: 8, fill: el.fill || 'none', stroke: el.color, strokeWidth: el.width, pointerEvents: 'none' })]
+      if (el.type === 'ellipse') return [h('ellipse', { key: el.id, cx: el.x + el.w / 2, cy: el.y + el.h / 2, rx: el.w / 2, ry: el.h / 2, fill: el.fill || 'none', stroke: el.color, strokeWidth: el.width, pointerEvents: 'none' })]
+      if (el.type === 'text') return [h('text', { key: el.id, x: el.x, y: el.y, fill: el.color, fontSize: el.size, fontFamily: '-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif', fontWeight: 600, dominantBaseline: 'hanging', pointerEvents: 'none' }, el.text)]
+      if (el.type === 'image') return [h('image', { key: el.id, href: MEDIA + el.assetId, x: el.x, y: el.y, width: el.w, height: el.h, preserveAspectRatio: 'xMidYMid meet', pointerEvents: 'none' })]
+      return []
+    }
+
+    function BoardEditor(props) {
+      const t = props.t
+      const boardId = props.boardId
+      const [board, setBoard] = useState(null)
+      const [title, setTitle] = useState('')
+      const [els, setEls] = useState([])
+      const [tool, setTool] = useState('select')
+      const [color, setColor] = useState('#e5484d')
+      const [strokeW, setStrokeW] = useState(4)
+      const [selectedId, setSelectedId] = useState('')
+      const [draft, setDraft] = useState(null)
+      const [rev, setRev] = useState(0)
+      const [status, setStatus] = useState('')
+      const [error, setError] = useState('')
+      const [pickImage, setPickImage] = useState(false)
+      const [exporting, setExporting] = useState(false)
+      const svgRef = useRef(null)
+      const undoRef = useRef([])
+      const redoRef = useRef([])
+      const dragRef = useRef(null)
+      const elsRef = useRef([])
+      elsRef.current = els
+      const titleRef = useRef('')
+      titleRef.current = title
+      const draftRef = useRef(null)
+      draftRef.current = draft
+      const baseRef = useRef('')
+      const saveTimer = useRef(null)
+      const savingRef = useRef(false)
+      const vw = board ? board.width : 1600
+      const vh = board ? board.height : 1000
+
+      const bump = useCallback(() => setRev((x) => x + 1), [])
+      const applyLoaded = useCallback((b) => {
+        undoRef.current = []
+        redoRef.current = []
+        setBoard(b)
+        setTitle(b.title || '')
+        setEls(b.elements || [])
+        baseRef.current = b.updatedAt || ''
+        setSelectedId('')
+        setDraft(null)
+        setStatus('saved')
+        setError('')
+        dragRef.current = null
+      }, [])
+      const loadBoard = useCallback(async () => {
+        const res = await fetch(API + '/boards?boardId=' + encodeURIComponent(boardId))
+        const p = await res.json().catch(() => ({}))
+        if (!res.ok || p.ok !== true) throw new Error(p.message || ('HTTP ' + res.status))
+        applyLoaded(p.board)
+      }, [boardId, applyLoaded])
+      const reload = useCallback(async () => { try { await loadBoard() } catch (e) { setError(String((e && e.message) || e)) } }, [loadBoard])
+
+      useEffect(() => {
+        let alive = true
+        fetch(API + '/boards?boardId=' + encodeURIComponent(boardId)).then((res) => res.json()).then((p) => {
+          if (!alive) return
+          if (p.ok !== true) throw new Error(p.message || 'load failed')
+          applyLoaded(p.board)
+        }).catch((e) => { if (alive) setError(String((e && e.message) || e)) })
+        return () => {
+          alive = false
+          if (saveTimer.current) clearTimeout(saveTimer.current)
+        }
+      }, [boardId, applyLoaded])
+
+      const doSave = useCallback(async () => {
+        if (savingRef.current) return
+        savingRef.current = true
+        setStatus('saving')
+        try {
+          const res = await fetch(API + '/boards', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'save', boardId: boardId, title: titleRef.current, elements: elsRef.current, baseUpdatedAt: baseRef.current }) })
+          const p = await res.json().catch(() => ({}))
+          if (!res.ok || p.ok !== true) throw new Error(p.message || ('HTTP ' + res.status))
+          baseRef.current = p.result.board.updatedAt
+          setStatus('saved')
+        } catch (e) {
+          setStatus('error:' + String((e && e.message) || e))
+        } finally {
+          savingRef.current = false
+        }
+      }, [boardId])
+
+      useEffect(() => {
+        if (rev === 0) return undefined
+        if (saveTimer.current) clearTimeout(saveTimer.current)
+        setStatus('dirty')
+        const run = () => {
+          if (savingRef.current) { saveTimer.current = setTimeout(run, 300); return }
+          void doSave()
+        }
+        saveTimer.current = setTimeout(run, 900)
+        return () => { if (saveTimer.current) clearTimeout(saveTimer.current) }
+      }, [rev, doSave])
+
+      const commit = useCallback((next, nextSelected) => {
+        undoRef.current.push(elsRef.current)
+        if (undoRef.current.length > 60) undoRef.current.shift()
+        redoRef.current = []
+        setEls(next)
+        if (nextSelected !== undefined) setSelectedId(nextSelected)
+        bump()
+      }, [bump])
+      const undo = useCallback(() => {
+        if (undoRef.current.length === 0) return
+        const prev = undoRef.current.pop()
+        redoRef.current.push(elsRef.current)
+        setEls(prev)
+        setSelectedId('')
+        bump()
+      }, [bump])
+      const redo = useCallback(() => {
+        if (redoRef.current.length === 0) return
+        const next = redoRef.current.pop()
+        undoRef.current.push(elsRef.current)
+        setEls(next)
+        setSelectedId('')
+        bump()
+      }, [bump])
+      const deleteSelected = useCallback(() => {
+        if (!selectedId) return
+        commit(elsRef.current.filter((el) => el.id !== selectedId), '')
+      }, [selectedId, commit])
+      const clearBoard = useCallback(() => {
+        if (elsRef.current.length === 0) return
+        if (!window.confirm(t('board.confirmClear'))) return
+        commit([], '')
+      }, [commit, t])
+
+      const placeText = (x, y) => {
+        const text = window.prompt(t('board.textPrompt'), '')
+        if (text === null) return
+        const trimmed = text.trim()
+        if (trimmed === '') return
+        const el = { id: boardNewElId(), type: 'text', x: x, y: y, text: trimmed, color: color, size: 36 }
+        commit(elsRef.current.concat([el]), el.id)
+      }
+      const addImage = (asset) => {
+        const aw = asset.width || 0
+        const ah = asset.height || 0
+        const w = 460
+        const h = aw > 0 && ah > 0 ? Math.round(w * ah / aw) : 320
+        const count = elsRef.current.length
+        const el = { id: boardNewElId(), type: 'image', assetId: asset.id, x: 100 + (count % 5) * 28, y: 60 + (count % 4) * 28, w: w, h: h }
+        commit(elsRef.current.concat([el]), el.id)
+        setPickImage(false)
+        setTool('select')
+      }
+
+      const onSvgPointerDown = (event) => {
+        if (event.button !== undefined && event.button !== 0) return
+        if (!board) return
+        const [x, y] = boardHitPoint(svgRef.current, event, vw, vh)
+        if (tool === 'select') { setSelectedId(''); return }
+        if (tool === 'text') { placeText(x, y); return }
+        if (tool === 'pen') {
+          dragRef.current = { mode: 'pen', points: [[x, y]], color: color, width: strokeW }
+          setDraft({ id: 'draft', type: 'stroke', points: [[x, y]], color: color, width: strokeW })
+        } else if (tool === 'line' || tool === 'arrow') {
+          dragRef.current = { mode: 'shape', type: tool, x1: x, y1: y, color: color, width: strokeW }
+          setDraft({ id: 'draft', type: tool, x1: x, y1: y, x2: x, y2: y, color: color, width: strokeW })
+        } else if (tool === 'rect' || tool === 'ellipse') {
+          dragRef.current = { mode: 'box', type: tool, x: x, y: y, color: color, width: strokeW }
+          setDraft({ id: 'draft', type: tool, x: x, y: y, w: 1, h: 1, fill: '', color: color, width: strokeW })
+        }
+        try { svgRef.current.setPointerCapture(event.pointerId) } catch {}
+      }
+
+      const startMove = (event, el) => {
+        if (tool !== 'select') return
+        event.stopPropagation()
+        const [x, y] = boardHitPoint(svgRef.current, event, vw, vh)
+        if (selectedId !== el.id) setSelectedId(el.id)
+        dragRef.current = { mode: 'move', id: el.id, lastX: x, lastY: y, before: elsRef.current }
+        try { svgRef.current.setPointerCapture(event.pointerId) } catch {}
+      }
+      const startResize = (event, el) => {
+        if (tool !== 'select' || el.type !== 'image') return
+        event.stopPropagation()
+        const [x, y] = boardHitPoint(svgRef.current, event, vw, vh)
+        dragRef.current = { mode: 'resize', id: el.id, startX: x, startY: y, w: el.w, h: el.h, before: elsRef.current }
+        try { svgRef.current.setPointerCapture(event.pointerId) } catch {}
+      }
+      const editText = (event, el) => {
+        if (tool !== 'select' || el.type !== 'text') return
+        event.stopPropagation()
+        const text = window.prompt(t('board.textPrompt'), el.text || '')
+        if (text === null) return
+        const trimmed = text.trim()
+        if (trimmed === '') return
+        commit(elsRef.current.map((x) => (x.id === el.id ? { ...x, text: trimmed } : x)), el.id)
+      }
+
+      const onPointerMove = (event) => {
+        const d = dragRef.current
+        if (!d) return
+        const [x, y] = boardHitPoint(svgRef.current, event, vw, vh)
+        if (d.mode === 'pen') {
+          const last = d.points[d.points.length - 1]
+          if (Math.abs(x - last[0]) + Math.abs(y - last[1]) < 2) return
+          d.points = d.points.concat([[x, y]])
+          setDraft({ id: 'draft', type: 'stroke', points: d.points, color: d.color, width: d.width })
+        } else if (d.mode === 'shape') {
+          setDraft({ id: 'draft', type: d.type, x1: d.x1, y1: d.y1, x2: x, y2: y, color: d.color, width: d.width })
+        } else if (d.mode === 'box') {
+          setDraft({ id: 'draft', type: d.type, x: Math.min(x, d.x), y: Math.min(y, d.y), w: Math.max(2, Math.abs(x - d.x)), h: Math.max(2, Math.abs(y - d.y)), fill: '', color: d.color, width: d.width })
+        } else if (d.mode === 'move') {
+          const dx = x - d.lastX
+          const dy = y - d.lastY
+          if (dx === 0 && dy === 0) return
+          d.lastX = x
+          d.lastY = y
+          setEls(elsRef.current.map((el) => (el.id === d.id ? boardMove(el, dx, dy) : el)))
+        } else if (d.mode === 'resize') {
+          const nextW = Math.max(40, d.w + (x - d.startX))
+          const nextH = Math.max(40, d.h + (y - d.startY))
+          setEls(elsRef.current.map((el) => (el.id === d.id ? { ...el, w: Math.round(nextW), h: Math.round(nextH) } : el)))
+        }
+      }
+      const onPointerUp = () => {
+        const d = dragRef.current
+        if (!d) return
+        dragRef.current = null
+        if (d.mode === 'pen' || d.mode === 'shape' || d.mode === 'box') {
+          const el = draftRef.current
+          setDraft(null)
+          if (el && (d.mode !== 'pen' || (el.points && el.points.length > 1))) {
+            const added = { ...el, id: boardNewElId() }
+            commit(elsRef.current.concat([added]), added.id)
+          }
+        } else if (d.mode === 'move' || d.mode === 'resize') {
+          undoRef.current.push(d.before)
+          if (undoRef.current.length > 60) undoRef.current.shift()
+          redoRef.current = []
+          setSelectedId(d.id)
+          bump()
+        }
+      }
+
+      useEffect(() => {
+        const onKey = (event) => {
+          const target = event.target
+          const tag = target && target.tagName ? String(target.tagName).toLowerCase() : ''
+          const editing = tag === 'input' || tag === 'textarea' || (target && target.isContentEditable)
+          if (event.key === 'Escape') {
+            if (dragRef.current) { dragRef.current = null; setDraft(null) } else if (selectedId) setSelectedId('')
+            return
+          }
+          if (editing) return
+          if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); if (event.shiftKey) redo(); else undo(); return }
+          if ((event.key === 'Delete' || event.key === 'Backspace') && selectedId) { event.preventDefault(); deleteSelected() }
+        }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+      }, [selectedId, undo, redo, deleteSelected])
+
+      const requestClose = async () => {
+        if (saveTimer.current) clearTimeout(saveTimer.current)
+        let wait = 0
+        while (savingRef.current && wait < 1500) { await new Promise((r) => setTimeout(r, 100)); wait += 100 }
+        if (rev > 0 && status !== 'saved') { try { await doSave() } catch (e) {} }
+        props.onClose()
+      }
+
+      const exportPng = async () => {
+        if (!board || exporting) return
+        setExporting(true)
+        setError('')
+        try {
+          const canvas = document.createElement('canvas')
+          canvas.width = vw
+          canvas.height = vh
+          const ctx = canvas.getContext('2d')
+          ctx.fillStyle = '#f7f4ec'
+          ctx.fillRect(0, 0, vw, vh)
+          ctx.lineCap = 'round'
+          ctx.lineJoin = 'round'
+          for (const el of elsRef.current) {
+            if (el.type === 'stroke') {
+              ctx.strokeStyle = el.color
+              ctx.lineWidth = el.width
+              ctx.beginPath()
+              el.points.forEach((p, i) => { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]) })
+              ctx.stroke()
+            } else if (el.type === 'line' || el.type === 'arrow') {
+              ctx.strokeStyle = el.color
+              ctx.lineWidth = el.width
+              ctx.beginPath()
+              ctx.moveTo(el.x1, el.y1)
+              ctx.lineTo(el.x2, el.y2)
+              ctx.stroke()
+              if (el.type === 'arrow') {
+                const head = boardArrowHead(el)
+                ctx.fillStyle = el.color
+                ctx.beginPath()
+                head.forEach((p, i) => { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]) })
+                ctx.closePath()
+                ctx.fill()
+              }
+            } else if (el.type === 'rect') {
+              if (el.fill) { ctx.fillStyle = el.fill; ctx.fillRect(el.x, el.y, el.w, el.h) }
+              ctx.strokeStyle = el.color
+              ctx.lineWidth = el.width
+              ctx.strokeRect(el.x, el.y, el.w, el.h)
+            } else if (el.type === 'ellipse') {
+              ctx.beginPath()
+              ctx.ellipse(el.x + el.w / 2, el.y + el.h / 2, el.w / 2, el.h / 2, 0, 0, Math.PI * 2)
+              if (el.fill) { ctx.fillStyle = el.fill; ctx.fill() }
+              ctx.strokeStyle = el.color
+              ctx.lineWidth = el.width
+              ctx.stroke()
+            } else if (el.type === 'text') {
+              ctx.fillStyle = el.color
+              ctx.font = '600 ' + el.size + 'px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif'
+              ctx.textBaseline = 'top'
+              ctx.fillText(el.text, el.x, el.y)
+            } else if (el.type === 'image') {
+              const img = await new Promise((resolve, reject) => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(new Error('image load failed')); im.src = MEDIA + el.assetId })
+              const iw = img.naturalWidth || img.width || 1
+              const ih = img.naturalHeight || img.height || 1
+              const sc = Math.min(el.w / iw, el.h / ih)
+              const dw = iw * sc
+              const dh = ih * sc
+              ctx.drawImage(img, el.x + (el.w - dw) / 2, el.y + (el.h - dh) / 2, dw, dh)
+            }
+          }
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+          if (!blob) throw new Error('toBlob failed')
+          const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14)
+          const safeTitle = (titleRef.current || '画板').replace(/[\\/:*?"<>|]/g, '_').slice(0, 40)
+          const filename = '画板_' + safeTitle + '_' + stamp + '.png'
+          const q = new URLSearchParams({ projectId: props.project.id, taskId: props.task.id, filename: filename, title: '画板｜' + (titleRef.current || '未命名画板'), kind: 'image' })
+          const res = await fetch(API + '/upload?' + q.toString(), { method: 'POST', headers: { 'content-type': 'image/png' }, body: blob })
+          const p = await res.json().catch(() => ({}))
+          if (!res.ok || p.ok !== true) throw new Error(p.message || ('HTTP ' + res.status))
+          if (props.onExported) props.onExported(p)
+          if (props.onToast) props.onToast(t('board.exported'))
+        } catch (e) {
+          setError(t('board.exportFailed').replace('{msg}', String((e && e.message) || e)))
+        } finally {
+          setExporting(false)
+        }
+      }
+
+      const selectedEl = selectedId ? els.find((el) => el.id === selectedId) || null : null
+      const statusText = status === 'saving' ? t('board.saving') : status === 'saved' ? t('board.saved') : status === 'dirty' ? t('board.dirty') : status.indexOf('error:') === 0 ? t('board.saveFailed').replace('{msg}', status.slice(6)) : ''
+      const selBox = selectedEl ? boardBBox(selectedEl) : null
+
+      return h('div', { className: ROOT + '-boardOverlay', onClick: (e) => { if (e.target === e.currentTarget) void requestClose() } }, [
+        h('div', { key: 'win', className: ROOT + '-boardWin', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('board.title') }, [
+          h('div', { key: 'top', className: ROOT + '-boardTop' }, [
+            h('span', { key: 'lbl', className: ROOT + '-boardLabel' }, t('board.title')),
+            h('input', { key: 'title', className: ROOT + '-boardTitleInput', value: title, placeholder: t('board.titlePlaceholder'), onChange: (e) => { setTitle(e.target.value); bump() } }),
+            h('span', { key: 'st', className: ROOT + '-boardStatus' }, statusText),
+            status.indexOf('error:') === 0 ? h('button', { key: 'reload', type: 'button', className: ROOT + '-mini', onClick: () => { void reload() } }, t('board.reload')) : null,
+            h('span', { key: 'sp', style: { flex: 1 } }),
+            h('button', { key: 'exp', type: 'button', className: ROOT + '-primary', disabled: exporting || !board, onClick: () => { void exportPng() } }, exporting ? t('board.exporting') : t('board.export')),
+            h('button', { key: 'close', type: 'button', className: ROOT + '-ghost', onClick: () => { void requestClose() } }, t('board.close')),
+          ]),
+          h('div', { key: 'bar', className: ROOT + '-boardBar' }, [
+            ...BOARD_TOOLS.map((k) => h('button', { key: k, type: 'button', className: ROOT + '-boardTool', 'data-active': tool === k ? 'true' : 'false', onClick: () => { setTool(k); setSelectedId(''); setPickImage(k === 'image') } }, t('board.tool.' + k))),
+            h('span', { key: 'sep1', className: ROOT + '-boardSep' }),
+            ...BOARD_COLORS.map((c) => h('button', { key: c, type: 'button', className: ROOT + '-boardSwatch', 'data-active': color === c ? 'true' : 'false', style: { background: c }, title: c, onClick: () => setColor(c) })),
+            h('span', { key: 'sep2', className: ROOT + '-boardSep' }),
+            h('span', { key: 'wl', className: ROOT + '-boardLabel' }, t('board.width')),
+            ...[2, 4, 7, 11].map((w) => h('button', { key: 'w' + w, type: 'button', className: ROOT + '-boardTool', 'data-active': strokeW === w ? 'true' : 'false', onClick: () => setStrokeW(w) }, String(w))),
+            h('span', { key: 'sp', style: { flex: 1 } }),
+            h('button', { key: 'undo', type: 'button', className: ROOT + '-boardTool', disabled: undoRef.current.length === 0, onClick: undo }, t('board.undo')),
+            h('button', { key: 'redo', type: 'button', className: ROOT + '-boardTool', disabled: redoRef.current.length === 0, onClick: redo }, t('board.redo')),
+            h('button', { key: 'del', type: 'button', className: ROOT + '-boardTool', disabled: !selectedId, onClick: deleteSelected }, t('board.deleteSel')),
+            h('button', { key: 'clr', type: 'button', className: ROOT + '-boardTool', disabled: els.length === 0, onClick: clearBoard }, t('board.clear')),
+          ]),
+          pickImage ? h('div', { key: 'picker', className: ROOT + '-boardImagePicker' }, [
+            h('span', { key: 'l', className: ROOT + '-boardLabel' }, t('board.imagePicker')),
+            props.images.length === 0 ? h('span', { key: 'e', className: ROOT + '-boardStatus' }, t('board.imageEmpty')) :
+              props.images.map((a) => h('button', { key: a.id, type: 'button', className: ROOT + '-boardImageItem', title: a.title || a.filename, onClick: () => addImage(a) }, [
+                h('img', { key: 't', src: MEDIA + a.id, alt: '', draggable: false }),
+                h('span', { key: 'n' }, String(a.title || a.filename || '').slice(0, 12)),
+              ])),
+            h('button', { key: 'x', type: 'button', className: ROOT + '-mini', onClick: () => setPickImage(false) }, t('board.imageClose')),
+          ]) : null,
+          error !== '' ? h('div', { key: 'err', className: ROOT + '-err', role: 'alert' }, error) : null,
+          h('div', { key: 'stage', className: ROOT + '-boardStage' }, [
+            board ? h('svg', {
+              key: 'svg', ref: svgRef, className: ROOT + '-boardSvg', viewBox: '0 0 ' + vw + ' ' + vh, preserveAspectRatio: 'xMidYMid meet',
+              style: { cursor: tool === 'select' ? 'default' : tool === 'text' ? 'text' : 'crosshair' },
+              onPointerDown: onSvgPointerDown, onPointerMove: onPointerMove, onPointerUp: onPointerUp, onPointerCancel: onPointerUp,
+            }, [
+              ...els.map((el) => h('g', { key: el.id, style: { pointerEvents: tool === 'select' ? 'auto' : 'none', cursor: tool === 'select' ? 'move' : 'default' }, onPointerDown: (ev) => startMove(ev, el), onDoubleClick: (ev) => editText(ev, el) }, boardRenderEl(el))),
+              draft ? h('g', { key: 'draft', style: { pointerEvents: 'none' } }, boardRenderEl(draft)) : null,
+              selBox ? h('rect', { key: 'selbox', x: selBox.x - 8, y: selBox.y - 8, width: Math.max(20, selBox.w + 16), height: Math.max(20, selBox.h + 16), fill: 'none', stroke: '#2563eb', strokeWidth: 2, strokeDasharray: '8 6', pointerEvents: 'none' }) : null,
+              selectedEl && selectedEl.type === 'image' ? h('rect', { key: 'handle', x: selectedEl.x + selectedEl.w - 9, y: selectedEl.y + selectedEl.h - 9, width: 18, height: 18, rx: 3, fill: '#2563eb', stroke: '#ffffff', strokeWidth: 2, style: { cursor: 'nwse-resize' }, onPointerDown: (ev) => startResize(ev, selectedEl) }) : null,
+            ]) : h('div', { key: 'loading', className: ROOT + '-boardStatus' }, '…'),
+          ]),
+          h('div', { key: 'hint', className: ROOT + '-boardHint' }, t('board.hint')),
+        ]),
       ])
     }
 
