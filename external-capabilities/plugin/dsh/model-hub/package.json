@@ -1,7 +1,7 @@
 {
   "name": "@lyra_wang/dsh-model-hub",
-  "version": "0.1.0",
-  "description": "模型汇总台：在 DSH 右侧栏按「本机模型 / 云端模型 / 模型评测」收录本机在用的和未用的模型，记录评分、优劣势与场景推荐。",
+  "version": "0.2.0",
+  "description": "模型汇总台：在 DSH 右侧栏嵌入飞书多维表格「模型库」的三个固定视图（本地模型 / 云端模型 / 模型评测）。",
   "license": "MIT",
   "type": "module",
   "keywords": [
@@ -10,7 +10,10 @@
     "client-plugin",
     "models",
     "evaluation",
-    "catalog"
+    "catalog",
+    "feishu",
+    "bitable",
+    "iframe"
   ],
   "repository": {
     "type": "git",

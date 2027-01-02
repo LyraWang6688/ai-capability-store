@@ -460,10 +460,10 @@ capabilities:
     type: plugin
     status: limited
     provider_path: external-capabilities/providers/lyrawang/README.md
-    version: 0.1.0
+    version: 0.2.0
     implementation_path: external-capabilities/plugin/dsh/model-hub
-    auth: "无凭据入仓，不需要账号或 API Key；不联网、不调用模型 API。只读取本机 DSH 默认模型、本机配置文件/环境变量中是否存在模型凭证（只看有无，不返回或保存密钥值）、本地模型服务端口。"
-    capabilities: "DSH 右侧栏「模型台」tab（guide 与面板标题「模型汇总台」）：首页 3 张卡片——本机模型（本地部署：Ollama / LM Studio / llama.cpp 等）、云端模型（DeepSeek、Kimi、阿里云百炼、火山方舟等）、模型评测。模型按模态分 6 类：文本 / 图片 / 音频 / 视频 / 向量·检索 / 3D·世界（参考阿里云百炼与火山方舟公开分类；3D/世界先留位）；状态标签：在用 / 已接入未用 / 未接入；每张模型记录名称、厂商、平台、位置、模态、状态、模型/接入点、在哪用、说明、评分（综合 + 质量/速度/成本/中文/工具调用/多模态，0–5）、优点、缺点、推荐/不推荐场景、来源、备注与更新时间。支持在详情/弹窗中新增模型与编辑评测（保存到 <DSH_HOME>/storages/model-hub/library.json，写入前按时间戳备份保留最近 5 份）。首页底部显示本机只读检测：DSH 默认模型、4 家 provider 凭证有无、本地模型服务。"
-    permissions: "只读检测 + 本地编辑：路由 GET /plugins/model-hub/library、POST /plugins/model-hub/action（由 DSH webServer 连接准入保护）。不联网、不调用模型 API、不读取/展示密钥值、不修改 DSH 默认模型或其他软件配置。编辑器写入白名单字段，限制文本长度与列表条数（最多 8 条、每条 200 字）；库文件损坏时拒绝读取和写入，不会静默覆盖；只写本插件自己的 <DSH_HOME>/storages/model-hub/library.json 及备份。"
+    auth: "无凭据入仓，不需要账号或 API Key；不调用模型 API。界面通过 iframe 加载固定飞书多维表格视图（my.feishu.cn，需用户自己的飞书登录态）；Host 端原只读检测仅在调用本地库接口时读取本机 DSH 默认模型、凭证有无与本地模型服务端口，不返回或保存密钥值。"
+    capabilities: "DSH 右侧栏「模型台」tab（guide 与面板标题「模型汇总台」）：一页纵向展示三个固定飞书多维表格「模型库」视图（iframe，高 520px）——本地模型（筛选 位置=本地）、云端模型（筛选 位置=云端）、模型评测（按综合分降序）；每块有「在飞书打开 ↗」链接，顶部「刷新」重建 iframe。表格为 personal agent养成系 base 的「模型库」表（33 字段：位置/使用状态/模态/厂商/模型类型/档位定位/核心能力/平台运行方式/模型ID接入点/在哪用/上下文/价格/链接/说明/备注/综合分+质量速度成本中文工具调用多模态评分/优缺点/推荐与不推荐场景/评测来源/评测日期/更新时间），已导入原「国内大模型API选型」23 条（位置=云端、模态=文本），新增与编辑均在飞书多维表格中完成。"
+    permissions: "界面只读展示：client 以 iframe 加载 https://my.feishu.cn 的固定多维表格视图（页面由飞书提供，可能使用自己的 Cookie/本地存储；插件代码不读取、不保存飞书数据或凭证，不调用模型 API）。Host 端保留 GET /plugins/model-hub/library 与 POST /plugins/model-hub/action（原本地库/只读检测接口，向后兼容，当前界面不再调用；由 DSH webServer 连接准入保护，不读取/展示密钥值，不写飞书）。"
     commerce: {charge: free}
-    notes: "自研、Store-managed。2026-12-30 首次登记（全新资产，未进过版本控制，按 first-publish §0② 直接复制）。Host/Client 参照 agent-toolbox / ai-creation-studio 的 sidebar.right.pane.tab 注册方式与 --dsw-* 主题 token。初始种子 4 个云端模型基于本机检测：DeepSeek（DSH 默认 deepseek-flash）、豆包（teaming-bot/.env.local 的火山方舟接入点）、Kimi（~/.zshrc KIMI_API_KEY，已接入未用）、阿里云百炼（~/.bailian API Key + OAuth，已接入未用）；本机模型为 0。UI 评审后修复：库损坏不覆盖、保存与轮询竞态、详情失效回退、编辑器上限与分数校验、Esc 关闭、tabs/chips aria、检测缓存/并行端口探测/DSH_HOME 一致、3D 预留空态。已验证：Host mock 测试（GET/POST/损坏拒绝/备份）、validate_store、tag-audit --package、slots active。视觉截图未取得（新建浏览器 401、桌面窗口被占用），故 status 取 limited。"
+    notes: "自研、Store-managed。2026-12-30 首次登记 0.1.0（3 张卡片 + 本地库编辑）。2027-01-02 0.2.0 改版：按用户要求改为一个页面嵌入飞书多维表格「模型库」的三个固定视图（iframe），原本地库数据模型与 Host 接口保留但界面不再使用；在 personal agent养成系 Base 新建「模型库」表（33 字段，位于「模型」文件夹），从「国内大模型API选型」导入 23 条云端模型，建 3 个视图（云端模型 vew6iwQwPf / 本地模型 vewvHFbvZH / 模型评测 vewIdzFaZR）。iframe 嵌入可行性已用 Chrome 登录态实测（本地页面 iframe 打开飞书 Base 正常显示）。"
