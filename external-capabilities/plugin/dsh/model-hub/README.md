@@ -1,60 +1,44 @@
 # 模型汇总台（model-hub）
 
-DSH 右侧栏「模型台」tab（guide 与面板标题「模型汇总台」）：收录本机**在用的和未用的模型**，记录评测、优劣势与场景推荐。
+DSH 右侧栏「模型台」tab（guide 与面板标题「模型汇总台」）：**一个页面直接嵌入飞书多维表格「模型库」的三个固定视图（iframe）**：
 
-## 分类结构
+| 区块 | 视图 | 内容 |
+|---|---|---|
+| 本地模型 | 筛选 `位置 = 本地` | 本机部署（Ollama / LM Studio / llama.cpp 等） |
+| 云端模型 | 筛选 `位置 = 云端` | API 接入（DeepSeek / 豆包 / 通义千问 / 智谱 / Kimi 等） |
+| 模型评测 | 不筛选，按 `综合分` 降序 | 评分 + 优点 / 缺点 + 推荐 / 不推荐场景 |
 
-### 首页 3 张卡
-| 卡片 | 含义 |
-|---|---|
-| **本机模型** | 本地部署的模型（Ollama / LM Studio / llama.cpp 等），不经过厂商 API、不用 API Key |
-| **云端模型** | 通过 API Key / 账号调用厂商云端模型（DeepSeek、Kimi、阿里云百炼、火山方舟等） |
-| **模型评测** | 汇总所有已收录模型的评分、优劣势、推荐 / 不推荐场景 |
+## 数据与视图
 
-### 模态分类（模型层面）
-参考阿里云百炼、火山方舟的公开分类，共 6 个模态 tab：
-- **文本**：文本生成 / 对话 / 推理 / 代码 / 视觉理解（图进文出，归文本并可用「多模态」评分）
-- **图片**：图像生成 / 编辑
-- **音频**：语音识别 / 语音合成 / 音频理解 / 音频生成
-- **视频**：视频生成 / 编辑
-- **向量 / 检索**：Embedding、重排序
-- **3D / 世界**：3D 生成、世界模型（先留位置）
+- 多维表格：personal agent养成系（base token `ZNjDb9TrpalLuCsw0macCeVdnld`），表「模型库」`tbltzojrU0qGT8OO`（位于「模型」文件夹）
+- 固定视图链接：
+  - 本地模型：`https://my.feishu.cn/base/ZNjDb9TrpalLuCsw0macCeVdnld?table=tbltzojrU0qGT8OO&view=vewvHFbvZH`
+  - 云端模型：`https://my.feishu.cn/base/ZNjDb9TrpalLuCsw0macCeVdnld?table=tbltzojrU0qGT8OO&view=vew6iwQwPf`
+  - 模型评测：`https://my.feishu.cn/base/ZNjDb9TrpalLuCsw0macCeVdnld?table=tbltzojrU0qGT8OO&view=vewIdzFaZR`
+- 字段（33 个）：模型名称、位置（本地 / 云端）、使用状态（在用 / 已接入未用 / 未接入）、模态（文本 / 图片 / 音频 / 视频 / 向量·检索 / 3D·世界）、厂商、模型类型、档位定位、核心能力、平台/运行方式、模型ID/接入点、在哪用、上下文窗口_K、最大输出token、输入价格_元每百万token、输出价格_元每百万token、高并发低延迟特点、官方定价链接、说明、备注、综合分、质量、速度、成本、中文、工具调用、多模态、优点、缺点、推荐场景、不推荐场景、评测来源、评测日期、更新时间
+- 初始把原「国内大模型API选型」的 23 条导入「模型库」（`位置=云端`、`模态=文本`，原表的厂商 / 类型 / 档位 / 核心能力 / 上下文 / 价格 / 链接 / 备注都保留）；使用状态、评分、优缺点等留空待补
+- 数据的新增 / 编辑都在飞书多维表格里完成；插件只展示，不写飞书
 
-### 使用状态（标签，不是位置分类）
-- **在用**：当前项目 / DSH 在用（如 DeepSeek 为 DSH 默认、豆包在 teaming-bot 项目在用）
-- **已接入未用**：有凭证或账号但未发现实际使用（如 Kimi、百炼）
-- **未接入**：仅收录观察
+## 界面行为
 
-## 每张模型卡记录
-- 基本信息：名称、厂商、平台、位置（本机 / 云端）、模态、状态、模型 / 接入点、在哪用、说明
-- 评测：综合分 + 质量、速度、成本、中文、工具调用、多模态（0–5 分，0 表示未评）
-- 优点、缺点、推荐场景、不推荐场景、评测来源、备注、更新时间
-
-## 入口与用法
-- 右侧栏 tab 名：**模型台**；guide 与面板标题「模型汇总台」。
-- 首页 3 张卡片显示数量（云端卡片附在用 / 已接入未用 / 未接入统计）；底部有本机检测（只读）。
-- 点「本机模型」/「云端模型」进入对应列表：模态 tab（全部 / 文本 / 图片 / 音频 / 视频 / 向量·检索 / 3D·世界）+ 状态筛选（全部状态 / 在用 / 已接入未用 / 未接入）。
-- 点「模型评测」按综合分排序，卡片直接显示评分、优缺点与推荐 / 不推荐场景。
-- 点任意模型打开详情；点「编辑评测」或「＋ 新增模型」打开编辑弹窗，保存后写入本地库。
-- 面板每 15 秒静默刷新（失败时提示显示的是上次数据）；顶部「刷新」立即拉取。
-
-## 本机只读检测
-Host 侧检测（不显示任何密钥内容）：
-- **DSH 默认模型**：Host 服务 agentDefaultModel.currentSelection()（回退读 profile 的 cordis.patch.yml）
-- **凭证有无**：DSH ~/.dsh/.credentials.yaml 中 DEEPSEEK_API_KEY / 账号记录；~/.zshrc / ~/.zprofile 中 DEEPSEEK_API_KEY、KIMI_API_KEY 是否非空
-- **阿里云百炼**：~/.bailian/config.json 是否有 api_key，~/.bailian/oauth 下账号数
-- **火山方舟（豆包）**：~/Documents/workplace/teaming-bot/.env.local 中 DOUBAO_API_KEY、DOUBAO_MODEL、DOUBAO_BASE_URL host
-- **本地模型服务**：本机 PATH 是否有 ollama / lmstudio（lms）/ llama-cli，以及 127.0.0.1:11434（Ollama）、127.0.0.1:1234（LM Studio）是否监听
-
-检测只是辅助；「在用 / 已接入未用 / 未接入」以模型条目的状态字段为准，可在编辑弹窗手动改。
-
-## 数据存储
-- 索引：<DSH_HOME>/storages/model-hub/library.json（默认 ~/.dsh/storages/model-hub/library.json）
-- 首次打开使用内置种子（当前本机 4 个云端条目：DeepSeek、豆包、Kimi、百炼；本机模型为空）；首次保存时创建文件，写入前按时间戳备份为 library.json.bak-<时间>（保留最近 5 份）。
-- 库文件损坏或格式不对时会拒绝读取与写入（不静默回退种子覆盖原文件），界面会显示错误信息；修复或删除文件后再保存。
-- 初始评测为「初版参考（待核实，可编辑）」，可在面板中修改。
+- 一页纵向排 3 个区块，每个 `<iframe>` 高 520px，外层可滚动；每块标题右侧「在飞书打开 ↗」可新标签打开对应固定视图
+- 顶部「刷新」会重建 3 个 iframe 重新加载；不轮询、不保存本地数据
+- 飞书登录：DSH 桌面端与 Chrome 的登录态不共享；首次打开若在 iframe 里显示飞书登录页，在面板内登录一次飞书即可
+- 主题：外层容器 / 标题 / 链接沿用 DSH `--dsw-*` 变量；表格内部样式由飞书决定（浅色）
 
 ## 权限与边界
-- 只读检测 + 本地编辑；路由：GET /plugins/model-hub/library、POST /plugins/model-hub/action（由 DSH webServer 连接准入保护）。
-- 不联网、不调用模型 API、不读取/展示密钥值；不修改 DSH 默认模型或其他软件配置。
-- 面板只保存模型目录与评测文本。
+
+- 插件自身不读取、不保存飞书数据或凭证，不调用模型 API；iframe 内容与可编辑性由用户飞书账号权限决定（飞书页面可能设置自己的 Cookie / 本地存储）
+- Host 端保留 `GET /plugins/model-hub/library` 与 `POST /plugins/model-hub/action`（原本地库 / 只读检测接口，向后兼容；当前界面不再调用），仍由 DSH webServer 连接准入保护，不读取 / 展示任何密钥值
+
+## 文件
+
+- `client.js`：右侧栏 tab（三个嵌入视图 + 刷新 + 在飞书打开）
+- `index.js`：Host 端保留的本地库 / 只读检测路由
+- `locale/zh.json`、`locale/en.json`：插件详情页元信息
+- `cordis.patch.yml`、`icon.svg`、`package.json`、`README.md`
+
+## 已知限制
+
+- iframe 依赖飞书页面允许被嵌入（2027-01-02 用 Chrome 登录态实测可正常显示）；DSH 作为独立桌面 WebView 的登录态需首次登录
+- 右侧栏较窄，飞书表格内可能出现横向滚动；固定视图用 `?table=...&view=...` 锁定

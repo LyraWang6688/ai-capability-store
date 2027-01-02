@@ -1,5 +1,5 @@
-# 模型汇总台：Host 路由 /plugins/model-hub/library|action + Client 右侧栏 tab（本机模型 / 云端模型 / 模型评测）。
-# 本机检测只读，评测与状态保存在 <DSH_HOME>/storages/model-hub/library.json。
+# 模型汇总台：Client 右侧栏 tab，一页嵌入飞书多维表格「模型库」的三个固定视图（本地模型 / 云端模型 / 模型评测）。
+# Host 保留本地库 / 只读检测路由（向后兼容，当前界面不再调用）。
 - insert:
     - id: model-hub
       name: "@lyra_wang/dsh-model-hub"

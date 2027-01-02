@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Model Hub",
-    "description": "Organize models in use and not in use on this machine behind three cards: Local models (Ollama / LM Studio / llama.cpp), Cloud models (DeepSeek, Kimi, Alibaba Bailian, Volcengine Ark and more), and Model reviews (overall + quality/speed/cost/Chinese/tool calls/multimodal scores, pros/cons, recommended and avoid scenarios). Models are grouped by modality — text / image / audio / video / embedding-retrieval / 3D-world (following Alibaba Bailian and Volcengine Ark public categories) — with usage status tags: in use / connected, unused / not connected. Includes read-only local detection (DSH default model, credential presence, local model services; never shows secret values) and lets you add or edit models and reviews locally in <DSH_HOME>/storages/model-hub/library.json. No network calls."
+    "description": "Embeds three fixed views of the Feishu Bitable 「模型库」 in the DSH right sidebar: Local models (Ollama / LM Studio / llama.cpp), Cloud models (DeepSeek / Doubao / Qwen / GLM / Kimi etc. via API) and Model reviews (sorted by overall score, with scores, pros & cons and recommended / avoid scenarios). Data lives in Feishu; the plugin only displays it via iframes and never reads or stores Feishu credentials or calls model APIs."
   }
 }
